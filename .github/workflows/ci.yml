@@ -7,6 +7,16 @@ on:
     tags: ['v*']
   pull_request:
 
+# Mínimo por padrão: só o job da release escreve (cria a release e anexa os arquivos).
+permissions:
+  contents: read
+
+# bash também no Windows: lá o padrão (pwsh) só confere o código de saída do último comando
+# de um bloco, e `npm run gerar` falhando passaria despercebido antes do `git diff`.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   teste:
     strategy:
@@ -15,8 +25,8 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: npm test
@@ -32,10 +42,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
+          fetch-depth: 0 # todas as tags: a ferramenta compara com a tag anterior
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: a tag sobe o que a mudança pede (docs/versoes.md)
@@ -48,4 +58,4 @@ jobs:
         run: |
           (cd dist && zip -q -r "../identidade-$GITHUB_REF_NAME.zip" .)
           gh release create "$GITHUB_REF_NAME" dist/* "identidade-$GITHUB_REF_NAME.zip" \
-            --title "$GITHUB_REF_NAME" --generate-notes
+            --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

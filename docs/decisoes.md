@@ -68,4 +68,4 @@ A Open Sans é livre, mas embutir arquivos de fonte aumentaria o `dist/` e decid
 
 ## 12. CI em três sistemas (12/11/2026)
 
-Os alunos usam Linux, macOS e Windows; o workflow roda os testes nos três, como o `agent-harness`. Localmente, só o Linux foi exercitado antes da primeira versão.
+Os alunos usam Linux, macOS e Windows; o workflow roda os testes nos três, com `bash` em todos (no Windows, o `pwsh` padrão só confere o código de saída do último comando de um bloco). Permissão padrão só de leitura; o job da release pede `contents: write`. Localmente, só o Linux foi exercitado (Node 22 e 26); macOS e Windows dependem da primeira execução no GitHub.
