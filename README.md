@@ -49,7 +49,7 @@ Na pasta da aplicação, com um clone do modelo (do grupo) ao lado:
 node ../identidade/ferramentas/instalar.mjs . --versao v0.1.0
 ```
 
-Isso copia o `dist/` da tag `v0.1.0` para `identidade/` e grava `identidade.trava.json` (versão, commit da tag, sha256 de cada arquivo). Faça commit dos dois na aplicação. Opções: `--destino <pasta>` (padrão `identidade`), `--origem <clone ou URL do git>` (padrão: o clone onde o instalador está), `--forcar` (sobrescreve arquivo alterado à mão).
+Isso copia o `dist/` da tag `v0.1.0` para `identidade/` e grava `identidade.trava.json` (versão, commit da tag, sha256 de cada arquivo). Faça commit dos dois na aplicação. A aplicação não precisa ser repositório git, e o caminho pode ser relativo ou ter espaço (entre aspas). Opções: `--destino <pasta>` (padrão `identidade`), `--origem <clone ou URL do git>` (padrão: o clone do modelo onde o instalador está; se você copiou o `instalar.mjs` para dentro da aplicação, `--origem` é obrigatório), `--forcar` (sobrescreve arquivo alterado à mão ou trava ilegível).
 
 Uso na aplicação:
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Leva o dist/ de uma tag do modelo para uma aplicação e trava a versão.
-// Arquivo único e sem dependências: pode ser copiado para a aplicação ou rodado do clone do modelo.
+// Arquivo único e sem dependências: roda do clone do modelo, ou copiado para a aplicação com --origem.
 //
 //   node instalar.mjs [<aplicação>] --versao vX.Y.Z [--origem <repositório>] [--destino <pasta>] [--forcar]
 //   node instalar.mjs [<aplicação>] --conferir [--versao vX.Y.Z] [--origem <repositório>]
 //
 // <aplicação>  pasta da aplicação (padrão: a pasta atual)
-// --origem     clone local ou URL do git do modelo (padrão: o repositório onde este arquivo está,
-//              ou a origem gravada na trava)
+// --origem     clone local ou URL do git do modelo (padrão: a URL gravada na trava, ou o clone do
+//              modelo onde este arquivo está; uma cópia fora do modelo precisa de --origem)
 // --destino    pasta, dentro da aplicação, que recebe os arquivos (padrão: identidade)
 //
 // Saída: 0 em dia ou instalado; 1 divergência ou recusa; 2 uso errado.
@@ -29,10 +29,13 @@ class Falha extends Error {
 
 const hash = buf => 'sha256-' + crypto.createHash('sha256').update(buf).digest('hex');
 
+const SEM_GIT = 'git não encontrado: instale o git e confira que o comando git funciona neste terminal';
+
 function git(args, cwd) {
   try {
     return execFileSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
   } catch (e) {
+    if (e.code === 'ENOENT') throw new Falha(SEM_GIT, 2);
     throw new Falha(`git ${args.join(' ')}: ${String(e.stderr || e.message).trim()}`);
   }
 }
@@ -48,6 +51,35 @@ function raizGit(pasta) {
 
 const ehUrl = s => /^[a-z][a-z0-9+.-]*:\/\//i.test(s) || /^[\w.-]+@[\w.-]+:/.test(s);
 
+// Origem local dada pela pessoa: precisa existir e estar num repositório git.
+function origemLocal(dir) {
+  const abs = path.resolve(dir);
+  if (!fs.existsSync(abs)) throw new Falha(`a origem não existe: ${abs}\nuse --origem <pasta do clone do modelo ou URL do git>`, 2);
+  if (!raizGit(abs)) throw new Falha(`a origem não é um repositório git: ${abs}\nuse --origem <pasta do clone do modelo ou URL do git>`, 2);
+  return abs;
+}
+
+const real = p => { try { return fs.realpathSync(p); } catch { return path.resolve(p); } };
+
+// Sem --origem: o clone do modelo onde este arquivo está, mas só se for mesmo o modelo
+// (<raiz>/ferramentas/instalar.mjs, com geradores/). Uma cópia dentro da aplicação apontaria
+// para o repositório da aplicação, com tags e dist/ que não são da identidade.
+function clonePadrao() {
+  const raiz = raizGit(AQUI);
+  const ehModelo = raiz && path.relative(real(raiz), real(AQUI)) === 'ferramentas' && fs.existsSync(path.join(raiz, 'geradores', 'gerar.mjs'));
+  if (ehModelo) return raiz;
+  throw new Falha(`este instalar.mjs não está num clone do modelo (${AQUI})\ndiga de onde vem a identidade com --origem <pasta do clone do modelo ou URL do git>`, 2);
+}
+
+const resolverOrigem = (dada, trava) => {
+  if (dada !== undefined) return ehUrl(dada) ? dada : origemLocal(dada);
+  return trava?.origem ?? clonePadrao();
+};
+
+// Sha256 do arquivo como está, ou com CRLF trocado por LF (git no Windows com core.autocrlf).
+const semCR = buf => Buffer.from(buf.toString('latin1').replace(/\r\n/g, '\n'), 'latin1');
+const confere = (buf, h) => hash(buf) === h || hash(semCR(buf)) === h;
+
 /**
  * Lê os arquivos de dist/ na tag `versao` da origem.
  * Devolve { commit, arquivos: { nome: Buffer } }.
@@ -61,6 +93,7 @@ function lerTag(origem, versao) {
       try {
         execFileSync('git', ['clone', '--quiet', '--depth', '1', '--branch', versao, origem, temporario], { stdio: ['ignore', 'pipe', 'pipe'] });
       } catch (e) {
+        if (e.code === 'ENOENT') throw new Falha(SEM_GIT, 2);
         const tags = listarTagsRemotas(origem);
         throw new Falha(`a versão ${versao} não existe em ${origem}${tags ? ` (tags: ${tags})` : ''}: ${String(e.stderr || '').trim()}`);
       }
@@ -75,7 +108,7 @@ function lerTag(origem, versao) {
     }
     const commit = git(['rev-parse', `${versao}^{commit}`], repo).toString().trim();
     const nomes = git(['ls-tree', '-r', '--name-only', versao, '--', 'dist/'], repo).toString().split('\n').filter(Boolean);
-    if (nomes.length === 0) throw new Falha(`a tag ${versao} não tem dist/`);
+    if (!nomes.includes('dist/identidade.css')) throw new Falha(`a tag ${versao} de ${origem} não tem dist/identidade.css: a origem é mesmo o modelo de identidade?`);
     const arquivos = {};
     for (const n of nomes.sort()) arquivos[n.slice('dist/'.length)] = git(['show', `${versao}:${n}`], repo);
     return { commit, arquivos };
@@ -99,14 +132,14 @@ function lerTrava(app) {
   try {
     return JSON.parse(fs.readFileSync(f, 'utf8'));
   } catch (e) {
-    throw new Falha(`${TRAVA} ilegível: ${e.message}`);
+    throw new Falha(`${TRAVA} ilegível: ${e.message}\nrestaure o arquivo pelo git (git checkout -- ${TRAVA}) ou reinstale com --versao vX.Y.Z --forcar`);
   }
 }
 
 function pastaDestino(app, destino) {
   const abs = path.resolve(app, destino);
   const rel = path.relative(app, abs);
-  if (rel === '' || rel.startsWith('..') || path.isAbsolute(rel)) throw new Falha(`--destino precisa ser uma pasta dentro da aplicação: ${destino}`, 2);
+  if (rel === '' || rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel)) throw new Falha(`--destino precisa ser uma pasta dentro da aplicação: ${destino}`, 2);
   return abs;
 }
 
@@ -116,7 +149,7 @@ function diferencas(pasta, esperados) {
   for (const [nome, h] of Object.entries(esperados)) {
     const f = path.join(pasta, nome);
     if (!fs.existsSync(f)) problemas.push(`${nome}: falta`);
-    else if (hash(fs.readFileSync(f)) !== h) problemas.push(`${nome}: alterado à mão`);
+    else if (!confere(fs.readFileSync(f), h)) problemas.push(`${nome}: alterado à mão`);
   }
   if (fs.existsSync(pasta)) {
     const sobra = d => fs.readdirSync(path.join(pasta, d), { withFileTypes: true }).flatMap(e => {
@@ -128,27 +161,27 @@ function diferencas(pasta, esperados) {
   return problemas;
 }
 
-function origemPadrao(trava) {
-  if (trava?.origem) return trava.origem;
-  const r = raizGit(AQUI);
-  if (r) return r;
-  throw new Falha('diga de onde vem a identidade com --origem <clone ou URL do modelo>', 2);
-}
-
 function instalar(app, o) {
   if (!VERSAO.test(o.versao)) throw new Falha(`--versao precisa ser uma tag vMAIOR.MENOR.CORRECAO (por exemplo v1.2.0), não "${o.versao}"`, 2);
   const destino = o.destino ?? 'identidade';
   const pasta = pastaDestino(app, destino);
-  const anterior = lerTrava(app);
+  let anterior;
+  try {
+    anterior = lerTrava(app);
+  } catch (e) {
+    if (!o.forcar) throw e; // com --forcar, a trava ilegível é substituída
+  }
   if (anterior && !o.forcar) {
     const problemas = diferencas(pastaDestino(app, anterior.destino ?? 'identidade'), anterior.arquivos ?? {});
     if (problemas.length > 0) {
       throw new Falha(`a aplicação mudou desde a ${anterior.versao}:\n  ${problemas.join('\n  ')}\nleve a mudança para os tokens do modelo, ou use --forcar para sobrescrever`);
     }
   }
-  const origem = o.origem ?? (raizGit(AQUI) || undefined);
-  if (!origem) throw new Falha('diga de onde vem a identidade com --origem <clone ou URL do modelo>', 2);
-  const { commit, arquivos } = lerTag(ehUrl(origem) ? origem : path.resolve(origem), o.versao);
+  const origem = resolverOrigem(o.origem);
+  if (!ehUrl(origem) && real(raizGit(app) ?? app) === real(raizGit(origem) ?? origem)) {
+    throw new Falha(`a pasta da aplicação (${app}) é o próprio modelo: rode na pasta da aplicação, ou diga qual é: node instalar.mjs <aplicação> --versao ${o.versao}`, 2);
+  }
+  const { commit, arquivos } = lerTag(origem, o.versao);
 
   if (anterior) {
     const pastaAntiga = pastaDestino(app, anterior.destino ?? 'identidade');
@@ -163,7 +196,7 @@ function instalar(app, o) {
   }
   const trava = { versao: o.versao, commit };
   if (ehUrl(origem)) trava.origem = origem;
-  trava.destino = destino.split(path.sep).join('/');
+  trava.destino = path.relative(app, pasta).split(path.sep).join('/');
   trava.arquivos = hashes;
   fs.writeFileSync(path.join(app, TRAVA), JSON.stringify(trava, null, 2) + '\n');
   const de = anterior ? `${anterior.versao} → ` : '';
@@ -175,10 +208,10 @@ function conferir(app, o) {
   if (!trava) throw new Falha(`sem ${TRAVA} em ${app}: instale antes com --versao vX.Y.Z`);
   if (o.versao && trava.versao !== o.versao) throw new Falha(`a aplicação está travada em ${trava.versao}, esperada ${o.versao}`);
   const problemas = diferencas(pastaDestino(app, trava.destino ?? 'identidade'), trava.arquivos ?? {});
-  const origem = o.origem ?? origemPadrao(trava);
+  const origem = resolverOrigem(o.origem, trava);
   let tag;
   try {
-    tag = lerTag(ehUrl(origem) ? origem : path.resolve(origem), trava.versao);
+    tag = lerTag(origem, trava.versao);
   } catch (e) {
     problemas.push(e.message);
   }

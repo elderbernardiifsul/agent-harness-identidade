@@ -49,6 +49,11 @@ Alternativas descartadas: pacote npm (exige registro e publicação, fora do esc
 
 Atualizar por cima de arquivo alterado à mão é recusado, salvo com `--forcar`: a mudança tem de voltar para os tokens do modelo.
 
+Acréscimos de 12/11/2026, depois da revisão:
+
+- Sem `--origem`, o instalador só usa o repositório onde está se ele for mesmo o modelo (`<raiz>/ferramentas/instalar.mjs`, com `geradores/`). Uma cópia dentro da aplicação apontaria para o git da aplicação, cujas tags e `dist/` não são da identidade; agora ela pede `--origem`. Instalar no próprio modelo também é recusado.
+- O hash confere o arquivo como está ou com CRLF trocado por LF: no Windows, o git com `core.autocrlf=true` devolve os arquivos da identidade com CRLF, e isso não é edição à mão.
+
 ## 9. Versão só pela tag (12/11/2026)
 
 Não há `version` no `package.json`: duas fontes de versão divergem. `ferramentas/mudanca.mjs` diz o mínimo que a mudança pede, e a CI recusa a release de uma tag que sobe menos que isso. Regras em [versoes.md](versoes.md).

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { criarModelo, node, editarJson, EXTRA_CSS } from './apoio/modelo.mjs';
+import { criarModelo, node, rodar, editarJson, EXTRA_CSS } from './apoio/modelo.mjs';
 
 let m;
 before(() => { m = criarModelo(); });
@@ -114,4 +114,71 @@ test('origem por URL do git: clona a tag, grava a origem na trava e confere por 
   assert.ok(fs.existsSync(path.join(app2, 'estilo/marca/identidade.css')));
   r = node([copia, app2, '--conferir'], m.base);
   assert.equal(r.status, 0, r.erro);
+});
+
+test('--origem que não existe ou não é repositório git: diz o que fazer, sem erro do git', () => {
+  const app3 = path.join(m.base, 'loja 3');
+  fs.mkdirSync(app3);
+  let r = node([path.join(m.raiz, 'ferramentas/instalar.mjs'), app3, '--versao', 'v0.1.0', '--origem', path.join(m.base, 'nao-existe')], m.base);
+  assert.equal(r.status, 2);
+  assert.match(r.erro, /a origem não existe: .*nao-existe/);
+  assert.doesNotMatch(r.erro, /ENOENT/);
+  r = node([path.join(m.raiz, 'ferramentas/instalar.mjs'), app3, '--versao', 'v0.1.0', '--origem', app3], m.base);
+  assert.equal(r.status, 2);
+  assert.match(r.erro, /não é um repositório git/);
+});
+
+test('instalador copiado para uma aplicação git com tag e dist/ próprios: pede --origem, não instala o dist/ da aplicação', () => {
+  const app4 = path.join(m.base, 'loja-com-copia');
+  fs.mkdirSync(path.join(app4, 'dist'), { recursive: true });
+  fs.mkdirSync(path.join(app4, 'ferramentas'));
+  fs.writeFileSync(path.join(app4, 'dist/app.js'), 'console.log(1)\n');
+  fs.copyFileSync(path.join(m.raiz, 'ferramentas/instalar.mjs'), path.join(app4, 'ferramentas/instalar.mjs'));
+  const git = args => assert.equal(rodar('git', args, app4).status, 0);
+  git(['init', '-q', '-b', 'main']);
+  git(['add', '-A']);
+  git(['commit', '-q', '-m', 'aplicação']);
+  git(['tag', 'v0.1.0']);
+  let r = node([path.join(app4, 'ferramentas/instalar.mjs'), '.', '--versao', 'v0.1.0'], app4);
+  assert.equal(r.status, 2, r.saida);
+  assert.match(r.erro, /--origem/);
+  assert.ok(!fs.existsSync(path.join(app4, 'identidade')));
+  r = node([path.join(app4, 'ferramentas/instalar.mjs'), '.', '--versao', 'v0.1.0', '--origem', m.raiz], app4);
+  assert.equal(r.status, 0, r.erro);
+});
+
+test('arquivo com fim de linha CRLF (git no Windows com autocrlf) não conta como alterado à mão', () => {
+  const app5 = path.join(m.base, 'loja-windows');
+  fs.mkdirSync(app5);
+  const inst = (...args) => node([path.join(m.raiz, 'ferramentas/instalar.mjs'), app5, ...args], m.base);
+  assert.equal(inst('--versao', 'v0.1.0').status, 0);
+  const css = path.join(app5, 'identidade/identidade.css');
+  fs.writeFileSync(css, fs.readFileSync(css, 'utf8').replace(/\n/g, '\r\n'));
+  let r = inst('--conferir');
+  assert.equal(r.status, 0, r.erro);
+  r = inst('--versao', 'v0.2.0');
+  assert.equal(r.status, 0, r.erro);
+});
+
+test('trava ilegível diz como sair; --destino com ./ e barra final grava o caminho limpo', () => {
+  const app6 = path.join(m.base, 'loja-trava');
+  fs.mkdirSync(app6);
+  const inst = (...args) => node([path.join(m.raiz, 'ferramentas/instalar.mjs'), app6, ...args], m.base);
+  let r = inst('--versao', 'v0.1.0', '--destino', './estilo/marca/');
+  assert.equal(r.status, 0, r.erro);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(app6, 'identidade.trava.json'), 'utf8')).destino, 'estilo/marca');
+  assert.match(r.saida, / estilo\/marca\/ /);
+  fs.writeFileSync(path.join(app6, 'identidade.trava.json'), '{');
+  r = inst('--conferir');
+  assert.equal(r.status, 1);
+  assert.match(r.erro, /ilegível.*\n.*--forcar/);
+  r = inst('--versao', 'v0.1.0', '--forcar');
+  assert.equal(r.status, 0, r.erro);
+});
+
+test('rodar sem <aplicação> de dentro do próprio modelo é recusado (não instala no modelo)', () => {
+  const r = node([path.join(m.raiz, 'ferramentas/instalar.mjs'), '--versao', 'v0.1.0'], m.raiz);
+  assert.equal(r.status, 2);
+  assert.match(r.erro, /é o próprio modelo/);
+  assert.ok(!fs.existsSync(path.join(m.raiz, 'identidade.trava.json')));
 });
