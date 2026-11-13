@@ -1,0 +1,111 @@
+{
+  "$description": "Tema escuro. Mesmos nomes do claro, outros alvos.",
+  "fundo": {
+    "$type": "color",
+    "base": {
+      "$value": "{cor.cinza.950}"
+    },
+    "elevado": {
+      "$value": "{cor.cinza.900}"
+    },
+    "sutil": {
+      "$value": "{cor.cinza.800}"
+    }
+  },
+  "texto": {
+    "$type": "color",
+    "principal": {
+      "$value": "{cor.cinza.50}"
+    },
+    "secundario": {
+      "$value": "{cor.cinza.300}"
+    },
+    "link": {
+      "$value": "{cor.verde.300}"
+    }
+  },
+  "borda": {
+    "$type": "color",
+    "padrao": {
+      "$value": "{cor.cinza.700}"
+    },
+    "foco": {
+      "$value": "{cor.azul.300}",
+      "$description": "Contorno de foco do teclado; contraste mínimo de 3:1 com o fundo (WCAG 1.4.11)."
+    }
+  },
+  "acao": {
+    "$type": "color",
+    "primaria": {
+      "$description": "Ação principal: botão de confirmar, salvar, avançar.",
+      "fundo": {
+        "$value": "{cor.verde.400}"
+      },
+      "fundo-hover": {
+        "$value": "{cor.verde.300}"
+      },
+      "texto": {
+        "$value": "{cor.cinza.950}"
+      }
+    },
+    "destaque": {
+      "$description": "Ação de destaque ou destrutiva, no vermelho da marca.",
+      "fundo": {
+        "$value": "{cor.vermelho.300}"
+      },
+      "fundo-hover": {
+        "$value": "{cor.vermelho.200}"
+      },
+      "texto": {
+        "$value": "{cor.cinza.950}"
+      }
+    }
+  },
+  "estado": {
+    "$type": "color",
+    "sucesso": {
+      "fundo": {
+        "$value": "{cor.verde.900}"
+      },
+      "texto": {
+        "$value": "{cor.verde.100}"
+      },
+      "borda": {
+        "$value": "{cor.verde.700}"
+      }
+    },
+    "erro": {
+      "fundo": {
+        "$value": "{cor.vermelho.900}"
+      },
+      "texto": {
+        "$value": "{cor.vermelho.100}"
+      },
+      "borda": {
+        "$value": "{cor.vermelho.700}"
+      }
+    },
+    "aviso": {
+      "fundo": {
+        "$value": "{cor.amarelo.900}"
+      },
+      "texto": {
+        "$value": "{cor.amarelo.100}"
+      },
+      "borda": {
+        "$value": "{cor.amarelo.700}"
+      }
+    },
+    "info": {
+      "fundo": {
+        "$value": "{cor.azul.900}"
+      },
+      "texto": {
+        "$value": "{cor.azul.100}"
+      },
+      "borda": {
+        "$value": "{cor.azul.700}"
+      }
+    }
+  }
+}

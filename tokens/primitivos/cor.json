@@ -1,0 +1,218 @@
+{
+  "cor": {
+    "$type": "color",
+    "$description": "Cores primitivas. Use pelos semânticos; os primitivos não têm papel na interface.",
+    "verde": {
+      "50": {
+        "$value": "#eef7f0",
+        "$description": "Escolha do modelo: mistura com branco de 92% sobre o 500."
+      },
+      "100": {
+        "$value": "#deefe1",
+        "$description": "Escolha do modelo: mistura com branco de 84% sobre o 500."
+      },
+      "200": {
+        "$value": "#b8debe",
+        "$description": "Escolha do modelo: mistura com branco de 66% sobre o 500."
+      },
+      "300": {
+        "$value": "#8fcb98",
+        "$description": "Escolha do modelo: mistura com branco de 46% sobre o 500."
+      },
+      "400": {
+        "$value": "#5db36b",
+        "$description": "Escolha do modelo: mistura com branco de 22% sobre o 500."
+      },
+      "500": {
+        "$value": "#2f9e41",
+        "$description": "Verde oficial do IF (HEX #2f9e41, Pantone 362 C). Fonte: Manual de aplicação da marca IFSul, v. 01 (dez. 2023), p. 24; o mesmo valor do Manual de Aplicação da Marca IF (MEC, 2015). Sozinho, com texto branco, tem contraste 3,45:1: não serve para texto pequeno."
+      },
+      "600": {
+        "$value": "#278235",
+        "$description": "Escolha do modelo: mistura com preto de 18% sobre o 500."
+      },
+      "700": {
+        "$value": "#1f682b",
+        "$description": "Escolha do modelo: mistura com preto de 34% sobre o 500."
+      },
+      "800": {
+        "$value": "#174c1f",
+        "$description": "Escolha do modelo: mistura com preto de 52% sobre o 500."
+      },
+      "900": {
+        "$value": "#0e2f14",
+        "$description": "Escolha do modelo: mistura com preto de 70% sobre o 500."
+      }
+    },
+    "vermelho": {
+      "50": {
+        "$value": "#fbeded",
+        "$description": "Escolha do modelo: mistura com branco de 92% sobre o 500."
+      },
+      "100": {
+        "$value": "#f7dadb",
+        "$description": "Escolha do modelo: mistura com branco de 84% sobre o 500."
+      },
+      "200": {
+        "$value": "#eeb1b3",
+        "$description": "Escolha do modelo: mistura com branco de 66% sobre o 500."
+      },
+      "300": {
+        "$value": "#e48386",
+        "$description": "Escolha do modelo: mistura com branco de 46% sobre o 500."
+      },
+      "400": {
+        "$value": "#d84c50",
+        "$description": "Escolha do modelo: mistura com branco de 22% sobre o 500."
+      },
+      "500": {
+        "$value": "#cd191e",
+        "$description": "Vermelho oficial do IF (HEX #cd191e, Pantone 187 C). Fonte: Manual de aplicação da marca IFSul, v. 01 (dez. 2023), p. 24; o mesmo valor do Manual de Aplicação da Marca IF (MEC, 2015)."
+      },
+      "600": {
+        "$value": "#a81519",
+        "$description": "Escolha do modelo: mistura com preto de 18% sobre o 500."
+      },
+      "700": {
+        "$value": "#871114",
+        "$description": "Escolha do modelo: mistura com preto de 34% sobre o 500."
+      },
+      "800": {
+        "$value": "#620c0e",
+        "$description": "Escolha do modelo: mistura com preto de 52% sobre o 500."
+      },
+      "900": {
+        "$value": "#3e0809",
+        "$description": "Escolha do modelo: mistura com preto de 70% sobre o 500."
+      }
+    },
+    "amarelo": {
+      "50": {
+        "$value": "#fcf7eb",
+        "$description": "Escolha do modelo: mistura com branco de 92% sobre o 500."
+      },
+      "100": {
+        "$value": "#f9efd6",
+        "$description": "Escolha do modelo: mistura com branco de 84% sobre o 500."
+      },
+      "200": {
+        "$value": "#f2dda8",
+        "$description": "Escolha do modelo: mistura com branco de 66% sobre o 500."
+      },
+      "300": {
+        "$value": "#eac875",
+        "$description": "Escolha do modelo: mistura com branco de 46% sobre o 500."
+      },
+      "400": {
+        "$value": "#e1b038",
+        "$description": "Escolha do modelo: mistura com branco de 22% sobre o 500."
+      },
+      "500": {
+        "$value": "#d99a00",
+        "$description": "Escolha do modelo: o manual não define cor de aviso."
+      },
+      "600": {
+        "$value": "#b27e00",
+        "$description": "Escolha do modelo: mistura com preto de 18% sobre o 500."
+      },
+      "700": {
+        "$value": "#8f6600",
+        "$description": "Escolha do modelo: mistura com preto de 34% sobre o 500."
+      },
+      "800": {
+        "$value": "#684a00",
+        "$description": "Escolha do modelo: mistura com preto de 52% sobre o 500."
+      },
+      "900": {
+        "$value": "#412e00",
+        "$description": "Escolha do modelo: mistura com preto de 70% sobre o 500."
+      }
+    },
+    "azul": {
+      "50": {
+        "$value": "#edf3f9",
+        "$description": "Escolha do modelo: mistura com branco de 92% sobre o 500."
+      },
+      "100": {
+        "$value": "#dbe8f3",
+        "$description": "Escolha do modelo: mistura com branco de 84% sobre o 500."
+      },
+      "200": {
+        "$value": "#b3cee5",
+        "$description": "Escolha do modelo: mistura com branco de 66% sobre o 500."
+      },
+      "300": {
+        "$value": "#86b1d5",
+        "$description": "Escolha do modelo: mistura com branco de 46% sobre o 500."
+      },
+      "400": {
+        "$value": "#508fc3",
+        "$description": "Escolha do modelo: mistura com branco de 22% sobre o 500."
+      },
+      "500": {
+        "$value": "#1f6fb2",
+        "$description": "Escolha do modelo: o manual não define cor de informação nem de foco."
+      },
+      "600": {
+        "$value": "#195b92",
+        "$description": "Escolha do modelo: mistura com preto de 18% sobre o 500."
+      },
+      "700": {
+        "$value": "#144975",
+        "$description": "Escolha do modelo: mistura com preto de 34% sobre o 500."
+      },
+      "800": {
+        "$value": "#0f3555",
+        "$description": "Escolha do modelo: mistura com preto de 52% sobre o 500."
+      },
+      "900": {
+        "$value": "#092135",
+        "$description": "Escolha do modelo: mistura com preto de 70% sobre o 500."
+      }
+    },
+    "cinza": {
+      "50": {
+        "$value": "#f7f8f7"
+      },
+      "100": {
+        "$value": "#eef0ef"
+      },
+      "200": {
+        "$value": "#dde1df"
+      },
+      "300": {
+        "$value": "#c3c9c6"
+      },
+      "400": {
+        "$value": "#9aa29e"
+      },
+      "500": {
+        "$value": "#6f7773"
+      },
+      "600": {
+        "$value": "#555c58"
+      },
+      "700": {
+        "$value": "#3f4542"
+      },
+      "800": {
+        "$value": "#2a2f2c"
+      },
+      "900": {
+        "$value": "#1a1d1b"
+      },
+      "950": {
+        "$value": "#111312"
+      },
+      "$description": "Escolha do modelo: cinzas levemente esverdeados, para conversar com o verde oficial."
+    },
+    "preto": {
+      "$value": "#000000",
+      "$description": "Preto oficial do IF (HEX #000000, Pantone Process Black C). Fonte: Manual de aplicação da marca IFSul, v. 01 (dez. 2023), p. 24; o mesmo valor do Manual de Aplicação da Marca IF (MEC, 2015)."
+    },
+    "branco": {
+      "$value": "#ffffff",
+      "$description": "Branco. O manual usa o branco nas versões negativas da marca."
+    }
+  }
+}
