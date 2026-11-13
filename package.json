@@ -1,0 +1,12 @@
+{
+  "name": "identidade-modelo",
+  "private": true,
+  "description": "Repositório-modelo de identidade visual: tokens de design, geradores, CI e versão por tag.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test teste/",
+    "gerar": "node geradores/gerar.mjs"
+  }
+}
