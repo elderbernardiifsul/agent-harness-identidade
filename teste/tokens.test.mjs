@@ -53,7 +53,8 @@ for (const tema of ['claro', 'escuro']) {
       const r = contraste(id.valores[tema].get(p.texto), id.valores[tema].get(p.fundo));
       if (r < p.minimo) falhas.push(`${p.texto} sobre ${p.fundo}: ${r.toFixed(2)} < ${p.minimo}`);
     }
-    assert.deepEqual(falhas, []);
+    assert.ok(falhas.length === 0, `contraste abaixo do mínimo no tema ${tema}:\n  ${falhas.join('\n  ')}\n`
+      + `troque o alvo do alias em tokens/semanticos/${tema}.json por um tom mais distante (não baixe o mínimo)`);
   });
 }
 

@@ -2,7 +2,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { classificar, salto, proxima } from '../ferramentas/mudanca.mjs';
-import { criarModelo, node, editarJson } from './apoio/modelo.mjs';
+import { criarModelo, node, editarJson, EXTRA } from './apoio/modelo.mjs';
 
 const d = (primitivos, claro, escuro = claro) => ({ primitivos, temas: { claro, escuro } });
 
@@ -46,18 +46,18 @@ test('--tag aceita a v0.2.0 (acrescentou token, salto menor)', () => {
 
 test('sem argumento compara a última tag com os tokens atuais e sugere a versão', () => {
   for (const tema of ['claro', 'escuro']) {
-    editarJson(path.join(m.raiz, `tokens/semanticos/${tema}.json`), x => { delete x.fundo.destaque; });
+    editarJson(path.join(m.raiz, `tokens/semanticos/${tema}.json`), x => { delete x[EXTRA.split('.')[0]]; });
   }
   const r = mudanca();
   assert.equal(r.status, 0, r.erro);
   assert.match(r.saida, /desde v0\.2\.0: maior/);
-  assert.match(r.saida, /removidos: fundo\.destaque/);
+  assert.match(r.saida, new RegExp(`removidos: ${EXTRA.replace('.', '\\.')}`));
   assert.match(r.saida, /próxima versão: v1\.0\.0/);
 });
 
 test('--tag recusa remover token numa correção', () => {
   m.gerar();
-  m.git(['commit', '-q', '-am', 'remove fundo.destaque']);
+  m.git(['commit', '-q', '-am', `remove ${EXTRA}`]);
   m.git(['tag', 'v0.2.1']);
   const r = mudanca('--tag', 'v0.2.1');
   assert.equal(r.status, 1);

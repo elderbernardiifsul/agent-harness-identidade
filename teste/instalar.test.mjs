@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { criarModelo, node, editarJson } from './apoio/modelo.mjs';
+import { criarModelo, node, editarJson, EXTRA_CSS } from './apoio/modelo.mjs';
 
 let m;
 before(() => { m = criarModelo(); });
@@ -27,7 +27,7 @@ test('instala a v0.1.0 a partir da aplicação, com trava de versão, commit e h
   assert.deepEqual(Object.keys(t.arquivos), ['amostra.html', 'identidade.css', 'identidade.json', 'identidade.mjs']);
   for (const [nome, h] of Object.entries(t.arquivos)) assert.equal(sha(arq(nome)), h);
   assert.equal(fs.readFileSync(arq('identidade.css'), 'utf8'), m.git(['show', 'v0.1.0:dist/identidade.css']));
-  assert.ok(!fs.readFileSync(arq('identidade.css'), 'utf8').includes('--fundo-destaque'));
+  assert.ok(!fs.readFileSync(arq('identidade.css'), 'utf8').includes(EXTRA_CSS));
 });
 
 test('--conferir passa com a aplicação em dia e com a versão esperada', () => {
@@ -60,7 +60,7 @@ test('atualizar recusa sobrescrever arquivo alterado à mão, a não ser com --f
   r = instalar('.', '--versao', 'v0.2.0', '--forcar');
   assert.equal(r.status, 0, r.erro);
   assert.equal(trava().versao, 'v0.2.0');
-  assert.match(fs.readFileSync(arq('identidade.css'), 'utf8'), /--fundo-destaque/);
+  assert.ok(fs.readFileSync(arq('identidade.css'), 'utf8').includes(EXTRA_CSS));
   assert.equal(instalar('--conferir').status, 0);
 });
 

@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { carregar } from '../../geradores/lib/carregar.mjs';
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -28,9 +29,14 @@ export function editarJson(arquivo, f) {
   fs.writeFileSync(arquivo, JSON.stringify(d, null, 2) + '\n');
 }
 
+/** Token semântico que a v0.2.0 do modelo de teste acrescenta (nome que nenhuma identidade usa). */
+export const EXTRA = 'teste-extra.fundo';
+export const EXTRA_CSS = '--teste-extra-fundo';
+
 /**
  * Cópia do modelo (sem .git) com dois commits marcados:
- * v0.1.0 = tokens atuais; v0.2.0 = mais um token semântico (fundo.destaque).
+ * v0.1.0 = tokens atuais; v0.2.0 = mais um token semântico (EXTRA), que aponta para a primeira
+ * cor primitiva. Não depende dos nomes da identidade de exemplo: vale depois da troca.
  */
 export function criarModelo() {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'identidade-teste-'));
@@ -50,8 +56,11 @@ export function criarModelo() {
   git(['add', '-A']);
   git(['commit', '-q', '-m', 'v0.1.0']);
   git(['tag', 'v0.1.0']);
+  const cor = [...carregar(raiz).primitivos.values()].find(t => t.tipo === 'color')?.nome;
+  if (!cor) throw new Error('o modelo de teste precisa de pelo menos uma cor primitiva');
+  const [grupo, nome] = EXTRA.split('.');
   for (const tema of ['claro', 'escuro']) {
-    editarJson(path.join(raiz, `tokens/semanticos/${tema}.json`), d => { d.fundo.destaque = { $value: '{cor.verde.50}' }; });
+    editarJson(path.join(raiz, `tokens/semanticos/${tema}.json`), d => { d[grupo] = { $type: 'color', [nome]: { $value: `{${cor}}` } }; });
   }
   gerar();
   git(['commit', '-q', '-am', 'v0.2.0']);
