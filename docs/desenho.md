@@ -33,7 +33,7 @@ teste/             node --test
 - Cada token é um objeto com `$value`; `$type` vem do próprio token ou do grupo mais próximo. Sem tipo, o token é inválido.
 - Alias: `{grupo.token}`. Resolve-se recursivamente; ciclo e alvo inexistente são erro com a cadeia no texto.
 - Semânticos enxergam os primitivos; os dois temas precisam ter exatamente os mesmos nomes.
-- Nomes: minúsculas, dígitos e hífen, sem acento (viram nomes de variável CSS); o nome CSS é o caminho unido por hífen (`cor.verde.500` → `--cor-verde-500`), e o teste recusa colisões.
+- Nomes: minúsculas, dígitos e hífen, sem acento (viram nomes de variável CSS); o nome CSS é o caminho unido por hífen (`cor.verde.500` → `--cor-verde-500`), e o leitor recusa colisões (`a.b-c` e `a-b.c`), então o gerador não escreve variável repetida.
 
 ## Saídas
 

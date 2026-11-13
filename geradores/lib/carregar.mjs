@@ -1,7 +1,7 @@
 // Lê tokens/ e identidade.config.json a partir da raiz do repositório.
 import fs from 'node:fs';
 import path from 'node:path';
-import { achatar, resolver } from './tokens.mjs';
+import { achatar, resolver, nomeCss } from './tokens.mjs';
 
 export const TEMAS = ['claro', 'escuro'];
 
@@ -29,6 +29,14 @@ export function carregar(raiz) {
   const config = lerJson(raiz, 'identidade.config.json', erros) ?? {};
   if (typeof config.nome !== 'string' || config.nome.trim() === '') erros.push('identidade.config.json: "nome" precisa ser texto');
 
+  // Nome CSS → nome do token: `a.b-c` e `a-b.c` viram a mesma variável `--a-b-c`.
+  const colide = (css, rel, nome) => {
+    const css1 = nomeCss(nome);
+    if (css.has(css1)) { erros.push(`${rel}: ${nome}: vira ${css1}, como ${css.get(css1)}; renomeie um dos dois`); return true; }
+    css.set(css1, nome);
+    return false;
+  };
+  const cssPrimitivos = new Map();
   const primitivos = new Map();
   for (const rel of jsonsDa(raiz, 'tokens/primitivos')) {
     const arvore = lerJson(raiz, rel, erros);
@@ -37,7 +45,7 @@ export function carregar(raiz) {
     erros.push(...r.erros);
     for (const [nome, t] of r.tokens) {
       if (primitivos.has(nome)) erros.push(`${rel}: ${nome}: já definido em ${primitivos.get(nome).origem}`);
-      else primitivos.set(nome, t);
+      else if (!colide(cssPrimitivos, rel, nome)) primitivos.set(nome, t);
     }
   }
   const rp = resolver(primitivos);
@@ -54,9 +62,10 @@ export function carregar(raiz) {
     if (arvore === undefined) continue;
     const r = achatar(arvore, rel);
     erros.push(...r.erros);
+    const css = new Map(cssPrimitivos);
     for (const [nome, t] of r.tokens) {
       if (primitivos.has(nome)) erros.push(`${rel}: ${nome}: já existe nos primitivos`);
-      else temas[tema].set(nome, t);
+      else if (!colide(css, rel, nome)) temas[tema].set(nome, t);
     }
     const juntos = new Map([...primitivos, ...temas[tema]]);
     const rs = resolver(juntos);

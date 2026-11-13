@@ -22,7 +22,7 @@ Tipos suportados: `color`, `dimension`, `fontFamily`, `fontWeight`, `number`, `s
 
 ## 4. Nomes sem acento, unidos por hífen no CSS (12/11/2026)
 
-Segmentos com minúsculas, dígitos e hífen (`medio`, `pilula`, `secundario`). Viram nomes de variável CSS e chaves de JS, onde acento atrapalha a digitação e a busca. O nome CSS é o caminho unido por hífen (`acao.primaria.fundo-hover` → `--acao-primaria-fundo-hover`); o teste recusa colisões.
+Segmentos com minúsculas, dígitos e hífen (`medio`, `pilula`, `secundario`). Viram nomes de variável CSS e chaves de JS, onde acento atrapalha a digitação e a busca. O nome CSS é o caminho unido por hífen (`acao.primaria.fundo-hover` → `--acao-primaria-fundo-hover`); o leitor recusa colisões (`a.b-c` e `a-b.c` virariam a mesma variável), e o gerador para com o erro.
 
 ## 5. Contraste conferido por lista explícita de pares (12/11/2026)
 

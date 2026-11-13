@@ -92,3 +92,24 @@ test('semântico com o mesmo nome de um primitivo é erro', () => {
     fs.rmSync(raiz, { recursive: true, force: true });
   }
 });
+
+test('nomes que viram a mesma variável CSS são erro no carregamento (o gerador recusa)', () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'identidade-'));
+  try {
+    fs.mkdirSync(path.join(raiz, 'tokens/primitivos'), { recursive: true });
+    fs.mkdirSync(path.join(raiz, 'tokens/semanticos'), { recursive: true });
+    fs.writeFileSync(path.join(raiz, 'tokens/primitivos/cor.json'), JSON.stringify({
+      cor: { $type: 'color', 'x-y': { $value: '#000000' }, x: { y: { $value: '#ffffff' } } },
+    }));
+    for (const t of ['claro', 'escuro']) {
+      fs.writeFileSync(path.join(raiz, `tokens/semanticos/${t}.json`), JSON.stringify({ 'cor-x': { y: { $type: 'color', $value: '{cor.x.y}' } } }));
+    }
+    fs.writeFileSync(path.join(raiz, 'tokens/pares-de-contraste.json'), JSON.stringify({ pares: [] }));
+    fs.writeFileSync(path.join(raiz, 'identidade.config.json'), JSON.stringify({ nome: 'T' }));
+    const texto = carregar(raiz).erros.join('\n');
+    assert.match(texto, /cor\.x\.y: vira --cor-x-y, como cor\.x-y/);
+    assert.match(texto, /claro\.json: cor-x\.y: vira --cor-x-y, como cor\.x-y/);
+  } finally {
+    fs.rmSync(raiz, { recursive: true, force: true });
+  }
+});
