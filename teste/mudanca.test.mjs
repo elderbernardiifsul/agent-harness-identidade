@@ -1,5 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { classificar, salto, proxima } from '../ferramentas/mudanca.mjs';
 import { criarModelo, node, editarJson, EXTRA } from './apoio/modelo.mjs';
@@ -62,4 +63,13 @@ test('--tag recusa remover token numa correção', () => {
   const r = mudanca('--tag', 'v0.2.1');
   assert.equal(r.status, 1);
   assert.match(r.erro, /v0\.2\.0 → v0\.2\.1 é correção, mas a mudança pede maior/);
+});
+
+test('fora de um clone git (modelo baixado em zip) diz o que fazer, sem pilha do Node', () => {
+  const solto = path.join(m.base, 'sem-git');
+  fs.cpSync(m.raiz, solto, { recursive: true, filter: f => path.basename(f) !== '.git' });
+  const r = node([path.join(solto, 'ferramentas/mudanca.mjs')], solto);
+  assert.equal(r.status, 2);
+  assert.match(r.erro, /clone git do modelo/);
+  assert.doesNotMatch(r.erro, /at .*node:internal/);
 });

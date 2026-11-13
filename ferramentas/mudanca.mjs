@@ -65,8 +65,20 @@ function relatorio(r) {
 async function principal() {
   const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const git = args => execFileSync('git', args, { cwd: RAIZ, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
-  const tags = git(['tag', '--list', 'v*', '--sort=v:refname']).split('\n').filter(t => VERSAO.test(t));
-  const naTag = t => JSON.parse(git(['show', `${t}:dist/identidade.json`]));
+  let tags;
+  try {
+    tags = git(['tag', '--list', 'v*', '--sort=v:refname']).split('\n').filter(t => VERSAO.test(t));
+  } catch (e) {
+    console.error(`a ferramenta precisa de um clone git do modelo, com as tags (${RAIZ}): ${String(e.stderr || e.message).trim()}`);
+    return 2;
+  }
+  const naTag = t => {
+    try {
+      return JSON.parse(git(['show', `${t}:dist/identidade.json`]));
+    } catch {
+      throw new Error(`a tag ${t} não tem um dist/identidade.json legível`);
+    }
+  };
 
   let o;
   try {
@@ -110,5 +122,10 @@ async function principal() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exitCode = await principal();
+  try {
+    process.exitCode = await principal();
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 2;
+  }
 }
