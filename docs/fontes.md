@@ -23,7 +23,8 @@ Consulta feita em 12/11/2026. A identidade de exemplo usa só **valores** (cores
 | `cor.verde.*`, `cor.vermelho.*` fora do 500 | derivados | Escolha do modelo: mistura do oficial com branco ou preto |
 | `cor.amarelo.*`, `cor.azul.*`, `cor.cinza.*` | | Escolha do modelo: o manual não define cores de aviso, informação, foco nem cinzas |
 | `fonte.familia.base` | Open Sans e a pilha do sistema | Open Sans: oficial (IFSul p. 26). Pilha de reserva: escolha do modelo |
-| `fonte.peso.*` | 400, 600, 700 | Pesos da Open Sans citados no manual (regular, semibold, bold) |
+| `fonte.peso.regular`, `fonte.peso.bold` | 400, 700 | Oficial: regular e bold, os pesos da marca (IFSul p. 26) |
+| `fonte.peso.semibold` | 600 | Escolha do modelo, dentro da família que o manual libera para textos complementares (IFSul p. 26) |
 | `fonte.familia.mono`, `fonte.tamanho.*`, `fonte.altura-linha.*`, `espaco.*`, `raio.*`, `sombra.*` | | Escolha do modelo: o manual não define |
 | todos os semânticos | | Escolha do modelo, conferida pelo teste de contraste |
 

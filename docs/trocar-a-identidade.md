@@ -15,7 +15,8 @@ Precisa do Node 22 ou mais novo. Não há `npm install`: o modelo não tem depen
 Crie o repositório do grupo (GitHub) e aponte o `origin` para ele (`git remote set-url origin <url do grupo>`). Apague as tags que vieram do modelo, porque as versões do grupo começam do zero e a ferramenta de versão compara com a última tag:
 
 ```
-git tag -l 'v*' | xargs git tag -d
+git tag -l 'v*' | xargs git tag -d                     # bash, Git Bash, macOS
+git tag -l "v*" | ForEach-Object { git tag -d $_ }    # PowerShell
 ```
 
 (Criar pelo botão "Use this template" do GitHub já vem sem tags.)
@@ -63,7 +64,7 @@ Abra `dist/amostra.html` e confira os dois temas pelos botões do topo. Nunca ed
 - `$description` que citam o manual do IFSul.
 - O README: a seção "Identidade de exemplo".
 
-Confira com `grep -ri ifsul .` (sobra a licença e este passo a passo, se quiser mantê-los).
+Rode `npm run gerar` e confira com `git grep -i ifsul` (funciona em qualquer terminal). Sobram `docs/decisoes.md`, `docs/desenho.md` e este passo a passo, que falam do modelo; mantenha-os ou adapte.
 
 ## 8. Commit e primeira versão
 

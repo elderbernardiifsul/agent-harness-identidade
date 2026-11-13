@@ -22,7 +22,7 @@ npm run gerar          # reescreve dist/ a partir de tokens/
 
 Abra `dist/amostra.html` no navegador: paleta, tipos, espaço, raio, sombra, componentes e a tabela de contraste, com botões para os temas claro e escuro.
 
-Troque uma cor para ver o ciclo: em `tokens/semanticos/claro.json`, mude `acao.primaria.fundo` de `{cor.verde.700}` para `{cor.verde.500}` e rode `npm test`. O teste falha e diz o par e a razão de contraste (3,45:1, abaixo de 4,5:1). Desfaça.
+Troque uma cor para ver o ciclo: em `tokens/semanticos/claro.json`, mude `acao.primaria.fundo` de `{cor.verde.700}` para `{cor.verde.500}`, rode `npm run gerar` e `npm test`. O teste de contraste falha e diz o par, a razão e o que fazer (`acao.primaria.texto sobre acao.primaria.fundo: 3.45 < 4.5`). Desfaça com `git checkout -- tokens dist`. (Sem o `npm run gerar`, falha também o teste que confere se `dist/` está em dia.)
 
 ## Como trocar a identidade
 
