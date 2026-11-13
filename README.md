@@ -86,6 +86,6 @@ O modelo vem com as cores e a tipografia do manual de aplicação da marca do IF
 - [docs/decisoes.md](docs/decisoes.md): o que foi decidido e por quê.
 - [AGENTS.md](AGENTS.md): regras para agentes de código.
 
-Testes: `npm test` (o mesmo que `node --test teste/`).
+Testes: `npm test` (o mesmo que `node --test "teste/*.test.mjs"`; no Node 22, `node --test teste/` não acha os arquivos).
 
 Licença: MIT, em [LICENSE](LICENSE).

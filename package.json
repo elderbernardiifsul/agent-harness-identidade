@@ -6,7 +6,7 @@
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test teste/",
+    "test": "node --test \"teste/*.test.mjs\"",
     "gerar": "node geradores/gerar.mjs"
   }
 }
