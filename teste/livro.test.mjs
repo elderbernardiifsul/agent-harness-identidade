@@ -211,16 +211,23 @@ test('o livro com os capítulos reais monta sem faltas', () => {
   assert.match(html, /<nav class="sumario"[^>]*>[\s\S]*href="#cor"/);
 });
 
-test('o nome da marca vem de identidade.config.json: os capítulos 2 e 4 dizem o nome configurado, não o do exemplo', () => {
-  const nome = 'Padaria Aurora';
-  const { html, faltas } = montarLivro(entradas({ config: { ...id.config, nome }, capitulos: capitulosDoDisco(), cliente: clienteDeMentira }));
-  assert.deepEqual(faltas, []);
-  const secao = ancora => new RegExp(`<section class="capitulo" id="${ancora}">[\\s\\S]*?</section>`).exec(html)[0];
+test('o nome da marca vem de identidade.config.json: os capítulos 2 e 4 dizem o nome configurado, e nada além dele muda com o nome', () => {
+  // Monta o livro com dois nomes inventados: trocando cada nome por um marcador, os capítulos saem iguais.
+  // Assim o nome só pode vir da configuração, qualquer que seja o nome atual do repositório (um grupo
+  // que chame a marca de "Loja" não quebra o teste por causa de um texto de exemplo com a palavra loja).
+  const montar = nome => montarLivro(entradas({ config: { ...id.config, nome }, capitulos: capitulosDoDisco(), cliente: clienteDeMentira }));
+  const secao = (html, ancora) => new RegExp(`<section class="capitulo" id="${ancora}">[\\s\\S]*?</section>`).exec(html)[0];
+  const [a, b] = ['Padaria Aurora', 'Oficina Boreal'];
+  const livroA = montar(a), livroB = montar(b);
+  assert.deepEqual(livroA.faltas, []);
   for (const ancora of ['simbolo-e-logotipo', 'tipografia']) {
-    assert.ok(secao(ancora).includes(nome), `${ancora}: o nome configurado`);
-    assert.ok(!secao(ancora).includes(id.config.nome), `${ancora}: ${id.config.nome} escrito à mão`);
+    const sa = secao(livroA.html, ancora), sb = secao(livroB.html, ancora);
+    assert.ok(sa.includes(a), `${ancora}: o nome configurado`);
+    assert.equal(sa.replaceAll(a, '§'), sb.replaceAll(b, '§'), `${ancora}: o nome vem só da configuração`);
+    // No modelo, o nome dele escrito à mão também é pego (os dois livros o teriam igual).
+    if (id.config.nome === 'Agent Harness') assert.ok(!sa.includes(id.config.nome), `${ancora}: ${id.config.nome} escrito à mão`);
   }
-  assert.ok(secao('simbolo-e-logotipo').includes(`"${nome}" em `), 'o capítulo 2 diz o nome na frase do logotipo');
+  assert.ok(secao(livroA.html, 'simbolo-e-logotipo').includes(`"${a}" em `), 'o capítulo 2 diz o nome na frase do logotipo');
 });
 
 test('o livro.css não tem cor escrita à mão', () => {
