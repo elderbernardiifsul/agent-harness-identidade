@@ -79,3 +79,22 @@ test('resolver acusa alvo inexistente, ciclo com a cadeia e tipo trocado', () =>
 test('nomeCss une o caminho com hífen', () => {
   assert.equal(nomeCss('acao.primaria.fundo-hover'), '--acao-primaria-fundo-hover');
 });
+
+test('duration: { value, unit } com ms ou s; outra unidade, negativo ou texto é erro; alias de outro tipo também', () => {
+  const ok = achatar({ duracao: { $type: 'duration', rapida: { $value: { value: 120, unit: 'ms' } }, lenta: { $value: { value: 0.32, unit: 's' } } } }, 't');
+  assert.deepEqual(ok.erros, []);
+  assert.deepEqual(ok.tokens.get('duracao.rapida').valor, { value: 120, unit: 'ms' });
+  const ruim = achatar({ d: { $type: 'duration', a: { $value: { value: 1, unit: 'min' } }, b: { $value: { value: -1, unit: 'ms' } }, c: { $value: '120ms' } } }, 'arq.json');
+  assert.equal(ruim.erros.length, 3);
+  for (const e of ruim.erros) assert.match(e, /duração inválida \(use \{ "value": 120, "unit": "ms" \} ou "s"\)/);
+  const misto = achatar({ espaco: { $type: 'dimension', um: { $value: { value: 4, unit: 'px' } } }, duracao: { $type: 'duration', x: { $value: '{espaco.um}' } } }, 't');
+  assert.match(resolver(misto.tokens).erros.join('\n'), /duracao\.x: alias \{espaco\.um\} é dimension, esperado duration/);
+});
+
+test('achatar guarda $extensions do token', () => {
+  const ext = { 'io.github.elderbernardiifsul': { mistura: { base: '{cor.a.500}', com: 'branco', proporcao: 0.5 } } };
+  const { tokens, erros } = achatar({ cor: { $type: 'color', a: { 50: { $value: '#ffffff', $extensions: ext }, 500: { $value: '#000000' } } } }, 't');
+  assert.deepEqual(erros, []);
+  assert.deepEqual(tokens.get('cor.a.50').extensoes, ext);
+  assert.deepEqual(tokens.get('cor.a.500').extensoes, {});
+});

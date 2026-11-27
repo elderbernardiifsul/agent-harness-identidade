@@ -7,8 +7,8 @@
         "$description": "Open Sans é a família do manual (Manual de aplicação da marca IFSul, v. 01, p. 26); é livre (SIL Open Font License 1.1). O restante da lista é escolha do modelo: a pilha do sistema, para quando a Open Sans não estiver carregada."
       },
       "mono": {
-        "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"],
-        "$description": "Escolha do modelo: o manual não define fonte monoespaçada."
+        "$value": ["Source Code Pro", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"],
+        "$description": "Escolha do modelo: o manual não define fonte monoespaçada. Source Code Pro (SIL Open Font License 1.1), embutida em dist/fontes/ (docs/fontes.md); o restante da lista é a pilha do sistema, para quando ela não estiver carregada."
       }
     },
     "peso": {

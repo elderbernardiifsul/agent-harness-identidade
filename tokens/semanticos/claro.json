@@ -49,7 +49,19 @@
       }
     },
     "destaque": {
-      "$description": "Ação de destaque ou destrutiva, no vermelho da marca.",
+      "$description": "Ação de destaque, no vermelho da marca: no máximo uma por tela (docs/interface.md).",
+      "fundo": {
+        "$value": "{cor.vermelho.500}"
+      },
+      "fundo-hover": {
+        "$value": "{cor.vermelho.600}"
+      },
+      "texto": {
+        "$value": "{cor.branco}"
+      }
+    },
+    "destrutiva": {
+      "$description": "Ação destrutiva (apagar, cancelar de vez): pode repetir, por exemplo em toda linha de uma tabela, sempre com a confirmação que mostra o efeito.",
       "fundo": {
         "$value": "{cor.vermelho.500}"
       },
@@ -106,6 +118,49 @@
       "borda": {
         "$value": "{cor.azul.300}"
       }
+    }
+  },
+  "interacao": {
+    "$type": "color",
+    "$description": "Fundos dos estados de interação de linhas, itens de menu e controles sem cor própria.",
+    "hover": {
+      "$value": "{cor.cinza.100}"
+    },
+    "pressionado": {
+      "$value": "{cor.cinza.200}"
+    },
+    "esqueleto": {
+      "$value": "{cor.cinza.200}",
+      "$description": "Bloco de esqueleto enquanto o conteúdo carrega."
+    }
+  },
+  "agente": {
+    "$type": "color",
+    "$description": "Participação de agente num conteúdo (sugestão, texto, análise), na família do azul de estado.info: participação de agente é informação, não aviso nem aprovação (docs/normas/participacao-de-agente.md).",
+    "fundo": {
+      "$value": "{cor.azul.50}"
+    },
+    "texto": {
+      "$value": "{cor.azul.700}"
+    },
+    "borda": {
+      "$value": "{cor.azul.300}"
+    }
+  },
+  "simbolo": {
+    "$type": "color",
+    "$description": "Cores do símbolo da marca (marca/). Objeto gráfico: 3:1 contra os fundos (WCAG 1.4.11), nunca texto.",
+    "cor": {
+      "$value": "{cor.verde.700}",
+      "$description": "Os cantos e a peça, nos estados livre e pessoa."
+    },
+    "agente": {
+      "$value": "{cor.azul.500}",
+      "$description": "A peça em losango do estado de agente."
+    },
+    "trava": {
+      "$value": "{cor.vermelho.500}",
+      "$description": "A moldura fechada do estado em que uma trava recusou."
     }
   }
 }

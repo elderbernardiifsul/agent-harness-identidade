@@ -1,4 +1,4 @@
-/* IFSul: variáveis de design. Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar. */
+/* Agent Harness: variáveis de design. Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar. */
 
 :root {
   color-scheme: light dark;
@@ -55,6 +55,10 @@
   --cor-cinza-950: #111312;
   --cor-preto: #000000;
   --cor-branco: #ffffff;
+  --duracao-rapida: 120ms;
+  --duracao-media: 200ms;
+  --duracao-lenta: 320ms;
+  --duracao-espera-agente: 2400ms;
   --espaco-0: 0rem;
   --espaco-1: 0.25rem;
   --espaco-2: 0.5rem;
@@ -63,6 +67,15 @@
   --espaco-6: 1.5rem;
   --espaco-8: 2rem;
   --espaco-12: 3rem;
+  --layout-alvo-toque: 44px;
+  --layout-linha-densa: 36px;
+  --layout-menu-largura: 232px;
+  --layout-menu-largura-compacta: 64px;
+  --layout-painel-largura: 468px;
+  --layout-barra-altura: 52px;
+  --layout-corte-estreito: 640px;
+  --layout-corte-medio: 1024px;
+  --layout-corte-largo: 1280px;
   --raio-nenhum: 0px;
   --raio-pequeno: 4px;
   --raio-medio: 8px;
@@ -71,7 +84,7 @@
   --sombra-baixa: 0px 1px 3px 0px #0000001f;
   --sombra-media: 0px 4px 8px -2px #0000001a, 0px 2px 4px -2px #0000000f;
   --fonte-familia-base: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fonte-familia-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --fonte-familia-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --fonte-peso-regular: 400;
   --fonte-peso-semibold: 600;
   --fonte-peso-bold: 700;
@@ -99,6 +112,9 @@
   --acao-destaque-fundo: var(--cor-vermelho-500);
   --acao-destaque-fundo-hover: var(--cor-vermelho-600);
   --acao-destaque-texto: var(--cor-branco);
+  --acao-destrutiva-fundo: var(--cor-vermelho-500);
+  --acao-destrutiva-fundo-hover: var(--cor-vermelho-600);
+  --acao-destrutiva-texto: var(--cor-branco);
   --estado-sucesso-fundo: var(--cor-verde-50);
   --estado-sucesso-texto: var(--cor-verde-700);
   --estado-sucesso-borda: var(--cor-verde-300);
@@ -111,6 +127,15 @@
   --estado-info-fundo: var(--cor-azul-50);
   --estado-info-texto: var(--cor-azul-700);
   --estado-info-borda: var(--cor-azul-300);
+  --interacao-hover: var(--cor-cinza-100);
+  --interacao-pressionado: var(--cor-cinza-200);
+  --interacao-esqueleto: var(--cor-cinza-200);
+  --agente-fundo: var(--cor-azul-50);
+  --agente-texto: var(--cor-azul-700);
+  --agente-borda: var(--cor-azul-300);
+  --simbolo-cor: var(--cor-verde-700);
+  --simbolo-agente: var(--cor-azul-500);
+  --simbolo-trava: var(--cor-vermelho-500);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -130,6 +155,9 @@
     --acao-destaque-fundo: var(--cor-vermelho-300);
     --acao-destaque-fundo-hover: var(--cor-vermelho-200);
     --acao-destaque-texto: var(--cor-cinza-950);
+    --acao-destrutiva-fundo: var(--cor-vermelho-300);
+    --acao-destrutiva-fundo-hover: var(--cor-vermelho-200);
+    --acao-destrutiva-texto: var(--cor-cinza-950);
     --estado-sucesso-fundo: var(--cor-verde-900);
     --estado-sucesso-texto: var(--cor-verde-100);
     --estado-sucesso-borda: var(--cor-verde-700);
@@ -142,6 +170,15 @@
     --estado-info-fundo: var(--cor-azul-900);
     --estado-info-texto: var(--cor-azul-100);
     --estado-info-borda: var(--cor-azul-700);
+    --interacao-hover: var(--cor-cinza-800);
+    --interacao-pressionado: var(--cor-cinza-700);
+    --interacao-esqueleto: var(--cor-cinza-800);
+    --agente-fundo: var(--cor-azul-900);
+    --agente-texto: var(--cor-azul-100);
+    --agente-borda: var(--cor-azul-700);
+    --simbolo-cor: var(--cor-verde-400);
+    --simbolo-agente: var(--cor-azul-300);
+    --simbolo-trava: var(--cor-vermelho-300);
   }
 }
 
@@ -161,6 +198,9 @@
   --acao-destaque-fundo: var(--cor-vermelho-300);
   --acao-destaque-fundo-hover: var(--cor-vermelho-200);
   --acao-destaque-texto: var(--cor-cinza-950);
+  --acao-destrutiva-fundo: var(--cor-vermelho-300);
+  --acao-destrutiva-fundo-hover: var(--cor-vermelho-200);
+  --acao-destrutiva-texto: var(--cor-cinza-950);
   --estado-sucesso-fundo: var(--cor-verde-900);
   --estado-sucesso-texto: var(--cor-verde-100);
   --estado-sucesso-borda: var(--cor-verde-700);
@@ -173,6 +213,15 @@
   --estado-info-fundo: var(--cor-azul-900);
   --estado-info-texto: var(--cor-azul-100);
   --estado-info-borda: var(--cor-azul-700);
+  --interacao-hover: var(--cor-cinza-800);
+  --interacao-pressionado: var(--cor-cinza-700);
+  --interacao-esqueleto: var(--cor-cinza-800);
+  --agente-fundo: var(--cor-azul-900);
+  --agente-texto: var(--cor-azul-100);
+  --agente-borda: var(--cor-azul-700);
+  --simbolo-cor: var(--cor-verde-400);
+  --simbolo-agente: var(--cor-azul-300);
+  --simbolo-trava: var(--cor-vermelho-300);
 }
 
 :root[data-tema="claro"] {

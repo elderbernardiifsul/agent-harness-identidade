@@ -1,27 +1,67 @@
 {
   "cor": {
     "$type": "color",
-    "$description": "Cores primitivas. Use pelos semânticos; os primitivos não têm papel na interface.",
+    "$description": "Cores primitivas. Use pelos semânticos; os primitivos não têm papel na interface. Os tons fora da âncora de cada família declaram a mistura em $extensions (\"io.github.elderbernardiifsul\".mistura: a âncora, branco ou preto e a proporção), e o teste recalcula cada um.",
     "verde": {
       "50": {
         "$value": "#eef7f0",
-        "$description": "Escolha do modelo: mistura com branco de 92% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
       },
       "100": {
         "$value": "#deefe1",
-        "$description": "Escolha do modelo: mistura com branco de 84% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
       },
       "200": {
         "$value": "#b8debe",
-        "$description": "Escolha do modelo: mistura com branco de 66% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
       },
       "300": {
         "$value": "#8fcb98",
-        "$description": "Escolha do modelo: mistura com branco de 46% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
       },
       "400": {
         "$value": "#5db36b",
-        "$description": "Escolha do modelo: mistura com branco de 22% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
       },
       "500": {
         "$value": "#2f9e41",
@@ -29,41 +69,113 @@
       },
       "600": {
         "$value": "#278235",
-        "$description": "Escolha do modelo: mistura com preto de 18% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
       },
       "700": {
         "$value": "#1f682b",
-        "$description": "Escolha do modelo: mistura com preto de 34% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
       },
       "800": {
         "$value": "#174c1f",
-        "$description": "Escolha do modelo: mistura com preto de 52% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
       },
       "900": {
         "$value": "#0e2f14",
-        "$description": "Escolha do modelo: mistura com preto de 70% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.verde.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
       }
     },
     "vermelho": {
       "50": {
         "$value": "#fbeded",
-        "$description": "Escolha do modelo: mistura com branco de 92% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
       },
       "100": {
         "$value": "#f7dadb",
-        "$description": "Escolha do modelo: mistura com branco de 84% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
       },
       "200": {
         "$value": "#eeb1b3",
-        "$description": "Escolha do modelo: mistura com branco de 66% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
       },
       "300": {
         "$value": "#e48386",
-        "$description": "Escolha do modelo: mistura com branco de 46% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
       },
       "400": {
         "$value": "#d84c50",
-        "$description": "Escolha do modelo: mistura com branco de 22% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
       },
       "500": {
         "$value": "#cd191e",
@@ -71,41 +183,113 @@
       },
       "600": {
         "$value": "#a81519",
-        "$description": "Escolha do modelo: mistura com preto de 18% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
       },
       "700": {
         "$value": "#871114",
-        "$description": "Escolha do modelo: mistura com preto de 34% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
       },
       "800": {
         "$value": "#620c0e",
-        "$description": "Escolha do modelo: mistura com preto de 52% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
       },
       "900": {
         "$value": "#3e0809",
-        "$description": "Escolha do modelo: mistura com preto de 70% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.vermelho.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
       }
     },
     "amarelo": {
       "50": {
         "$value": "#fcf7eb",
-        "$description": "Escolha do modelo: mistura com branco de 92% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
       },
       "100": {
         "$value": "#f9efd6",
-        "$description": "Escolha do modelo: mistura com branco de 84% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
       },
       "200": {
         "$value": "#f2dda8",
-        "$description": "Escolha do modelo: mistura com branco de 66% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
       },
       "300": {
         "$value": "#eac875",
-        "$description": "Escolha do modelo: mistura com branco de 46% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
       },
       "400": {
         "$value": "#e1b038",
-        "$description": "Escolha do modelo: mistura com branco de 22% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
       },
       "500": {
         "$value": "#d99a00",
@@ -113,41 +297,113 @@
       },
       "600": {
         "$value": "#b27e00",
-        "$description": "Escolha do modelo: mistura com preto de 18% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
       },
       "700": {
         "$value": "#8f6600",
-        "$description": "Escolha do modelo: mistura com preto de 34% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
       },
       "800": {
         "$value": "#684a00",
-        "$description": "Escolha do modelo: mistura com preto de 52% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
       },
       "900": {
         "$value": "#412e00",
-        "$description": "Escolha do modelo: mistura com preto de 70% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.amarelo.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
       }
     },
     "azul": {
       "50": {
         "$value": "#edf3f9",
-        "$description": "Escolha do modelo: mistura com branco de 92% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
       },
       "100": {
         "$value": "#dbe8f3",
-        "$description": "Escolha do modelo: mistura com branco de 84% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
       },
       "200": {
         "$value": "#b3cee5",
-        "$description": "Escolha do modelo: mistura com branco de 66% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
       },
       "300": {
         "$value": "#86b1d5",
-        "$description": "Escolha do modelo: mistura com branco de 46% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
       },
       "400": {
         "$value": "#508fc3",
-        "$description": "Escolha do modelo: mistura com branco de 22% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
       },
       "500": {
         "$value": "#1f6fb2",
@@ -155,19 +411,51 @@
       },
       "600": {
         "$value": "#195b92",
-        "$description": "Escolha do modelo: mistura com preto de 18% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
       },
       "700": {
         "$value": "#144975",
-        "$description": "Escolha do modelo: mistura com preto de 34% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
       },
       "800": {
         "$value": "#0f3555",
-        "$description": "Escolha do modelo: mistura com preto de 52% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
       },
       "900": {
         "$value": "#092135",
-        "$description": "Escolha do modelo: mistura com preto de 70% sobre o 500."
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.azul.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
       }
     },
     "cinza": {

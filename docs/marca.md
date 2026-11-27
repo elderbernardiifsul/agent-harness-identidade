@@ -1,0 +1,82 @@
+# A marca Agent Harness
+
+O exemplo deste modelo traz uma marca própria, a do Agent Harness, nas cores e na fonte do manual do IFSul. O logotipo do IFSul não está aqui (é marca da instituição; veja [fontes.md](fontes.md)). Este documento diz como a marca é construída, o que se gera dela e como trocá-la.
+
+## Conceito: o gabarito
+
+Em engenharia, *harness* é também o gabarito de teste: a moldura que prende a peça para que ela seja medida sem se mexer. Quatro cantos seguram uma peça; a forma da peça diz quem trabalha; a moldura só se fecha quando uma trava recusa. É o princípio do harness desenhado: os cantos sugerem e registram, e só a trava fecha.
+
+## Construção
+
+Grade 16 × 16 (`viewBox="0 0 16 16"`), coordenadas inteiras, margem 1. As partes ficam em `marca/fonte/`, um caminho por arquivo, escritas à mão:
+
+| Parte | Arquivo | Caminho |
+|---|---|---|
+| quatro cantos em L, braço 5 e traço 2 | `cantos.svg` | `M1 1h5v2H3v3H1z` e os três espelhos, até 15 |
+| a peça "pessoa": quadrado de 5 a 11 | `pessoa.svg` | `M5 5h6v6H5z` |
+| a peça "agente": losango (8,4), (12,8), (8,12), (4,8) | `agente.svg` | `M8 4l4 4-4 4-4-4z` |
+| a moldura de trava: contorno fechado de traço 2, de 1 a 15 | `moldura.svg` | `M1 1h14v14H1z M3 3v10h10V3z` (par-ímpar) |
+| o colchete da sigla: a moldura alongada | `colchetes.svg` | `M1 1h5v2H3v10h3v2H1z`; o direito é o espelho |
+
+## Estados
+
+| Estado | Forma | Cor (token) | Arquivo |
+|---|---|---|---|
+| livre | só os cantos | `simbolo.cor` | `simbolo-livre.svg` |
+| pessoa (o padrão, o do logotipo) | cantos e quadrado | `simbolo.cor` | `simbolo.svg` |
+| agente | cantos e losango | cantos `simbolo.cor`, losango `simbolo.agente` | `simbolo-agente.svg` |
+| trava recusou | moldura e quadrado | moldura `simbolo.trava`, quadrado `simbolo.cor` | `simbolo-trava.svg` |
+
+Os quatro estados se distinguem pela forma, também em uma cor. A cor só reforça: azul contra verde dá 1,29:1, e vermelho contra verde, 1,22:1; o losango é separado dos cantos pelo fundo e é julgado contra o fundo. Cada estado sai em cor (tema claro), `-negativo` (cores do tema escuro) e `-mono` (`currentColor`). O símbolo não tem fundo: o fundo é de quem o usa.
+
+As partes têm nome, para o CSS de quem põe o SVG inline (o livro, por exemplo) destacar ou animar uma delas sem depender da ordem dos caminhos: a peça central (quadrado ou losango) leva `class="ah-peca"`, e os cantos ou a moldura da trava levam `class="ah-moldura"`. Vale em todo `simbolo*.svg`, nas três variantes, e no símbolo dentro de cada `logotipo*.svg`; o teste confere parte a parte.
+
+## Sigla e logotipo
+
+- **Sigla** `[ah]`: os colchetes em volta de `ah` na Source Code Pro Semibold, a 11 unidades na altura 16, centrada na horizontal. A linha de base é fixa: a altura das maiúsculas fica centrada em 8, o meio dos colchetes, e não a caixa da tinta; assim uma sigla com descendente (`ag`) fica na mesma linha de base que uma sem ele (`ah`). A largura é 14 mais a largura das letras, arredondada para cima. Arquivos: `sigla.svg`, `sigla-negativo.svg`, `sigla-mono.svg`. Usos: selo no README, cabeçalho no terminal, marca de extensão.
+- **Logotipo**: o símbolo (estado pessoa) à esquerda e o nome em Open Sans Bold 700, espacamento −0,01 em, numa linha. Tudo se mede na tinta do símbolo, de 1 a 15 na grade (14/16 da caixa), e não na caixa de 16, que tem uma unidade vazia em volta:
+  - a tinta do símbolo mede 1,25 vez a altura das maiúsculas e fica centrada nelas;
+  - o espaço entre a tinta do símbolo e a tinta da primeira letra é metade da largura da tinta do símbolo;
+  - a margem do `viewBox` é a mesma nos quatro lados, uma unidade da grade do símbolo (1/14 da tinta), contada da tinta mais externa (o símbolo, a letra mais alta, o descendente, a última letra).
+
+  O teste confere as três razões no `viewBox` e no `transform` gerados. A palavra fica em `texto.principal`. Arquivos: `logotipo.svg`, `logotipo-negativo.svg`, `logotipo-mono.svg`. Os parâmetros ficam em `marca/marca.json`; o nome, em `identidade.config.json`.
+- **Respiro**: em volta do símbolo e do logotipo, livre de outro elemento, no mínimo a largura de um braço de canto: 5 unidades da grade, cerca de um terço do símbolo.
+- **Redução mínima**: o símbolo e o favicon, 16 px; o logotipo, 24 px de altura.
+
+A palavra e a sigla são compostas em Node a partir de `marca/fonte/glifos.json`, o atlas com o contorno, o avanço, a caixa e o kerning de cada caractere (o ASCII e as letras acentuadas do português) das duas fontes. Caractere fora do atlas faz o gerador parar e dizer qual é. O atlas é obra derivada das fontes, sob a SIL Open Font License 1.1, com os avisos de copyright delas ([`marca/fonte/LEIA-ME.md`](../marca/fonte/LEIA-ME.md)).
+
+## Ícones
+
+| Arquivo | Construção |
+|---|---|
+| `icone.svg` ("any") | grade 32: ladrilho de 32 com `rx 7` em `simbolo.cor` do tema claro; o símbolo em `cor.branco` com `translate(6 6) scale(1.25)` |
+| `icone-maskable.svg` | o mesmo, com o ladrilho sangrado (sem `rx`): a plataforma recorta. O canto mais distante do símbolo fica a 12,37 do centro, dentro do círculo de 80 % do lado (raio 12,8), a zona segura |
+| `icone-mono.svg` | o ladrilho em `currentColor`, com o símbolo vazado por máscara (`purpose: monochrome`) |
+| `favicon.svg` | grade nativa 16: ladrilho de 16 com `rx 1.5` e o símbolo nas coordenadas inteiras, nítido a 16 px |
+
+O símbolo branco sobre o ladrilho dá 6,83:1. Os PNG (`icone-180.png`, o apple-touch, do maskable; `icone-192.png` e `icone-512.png`; `icone-maskable-512.png`) e o `favicon.ico` (16, 32 e 48) são feitos por `node ferramentas/rasterizar.mjs` (decisão 22).
+
+## Cores e contraste
+
+Só tokens, nunca hex num gerador (o teste confere o código-fonte). O critério é o de objeto gráfico, 3:1 (WCAG 1.4.11), sobre `fundo.base`, `fundo.elevado` e `fundo.sutil` dos dois temas, conferido pelo teste de contraste. O verde oficial `#2f9e41` dá 3,01:1 sobre `fundo.sutil` e por isso não é a cor do símbolo: ela é o `verde.700` no claro e o `verde.400` no escuro.
+
+## Usos errados
+
+- O símbolo nunca leva círculo, nunca repete quadrados em grade e nunca aparece ao lado da assinatura do IFSul como se fosse parte dela (a assinatura é uma grade de quadrados verdes com um círculo vermelho).
+- A palavra não usa dois pesos: lembraria a assinatura institucional.
+- Não mude a cor de uma parte do símbolo fora dos tokens, nem a distinga de outra só pela cor.
+- Não deforme nem gire o símbolo; não acrescente contorno nem sombra.
+
+## Trocar a marca
+
+O que pede só Node (`npm run gerar`, `npm test`):
+
+- o nome: `nome` em `identidade.config.json`. O logotipo se recompõe com o atlas. Dois testes prendem o nome: o logotipo e o título de cada SVG da marca seguem o `identidade.config.json`, e o nome nunca é o da instituição do manual;
+- a sigla e as proporções do logotipo: `marca/marca.json`;
+- as cores: os tokens `simbolo.*` (e os primitivos que eles apontam);
+- o símbolo: os caminhos em `marca/fonte/`, na grade 16, com coordenadas inteiras. Os testes que pinam os caminhos do Gabarito mudam junto, porque são da marca de exemplo.
+
+O que pede ferramenta de sistema (opcional; os arquivos commitados continuam valendo):
+
+- os PNG e o ICO, depois de mudar um ícone: `node ferramentas/rasterizar.mjs`. Sem rodar, o `npm test` e o `gerar --conferir` avisam que o PNG ou o ICO está desatualizado; só a release da tag recusa;
+- outra fonte da palavra ou da sigla: vendorizar a fonte (`ferramentas/vendorizar-fontes.mjs`, com a lista em `geradores/fontes.mjs`) e extrair o atlas de novo (`python3 ferramentas/extrair-glifos.py`).

@@ -1,5 +1,5 @@
 // Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar.
-export const nome = "IFSul";
+export const nome = "Agent Harness";
 export const primitivos = {
   "cor.verde.50": "#eef7f0",
   "cor.verde.100": "#deefe1",
@@ -54,6 +54,10 @@ export const primitivos = {
   "cor.cinza.950": "#111312",
   "cor.preto": "#000000",
   "cor.branco": "#ffffff",
+  "duracao.rapida": "120ms",
+  "duracao.media": "200ms",
+  "duracao.lenta": "320ms",
+  "duracao.espera-agente": "2400ms",
   "espaco.0": "0rem",
   "espaco.1": "0.25rem",
   "espaco.2": "0.5rem",
@@ -62,6 +66,15 @@ export const primitivos = {
   "espaco.6": "1.5rem",
   "espaco.8": "2rem",
   "espaco.12": "3rem",
+  "layout.alvo-toque": "44px",
+  "layout.linha-densa": "36px",
+  "layout.menu.largura": "232px",
+  "layout.menu.largura-compacta": "64px",
+  "layout.painel.largura": "468px",
+  "layout.barra.altura": "52px",
+  "layout.corte.estreito": "640px",
+  "layout.corte.medio": "1024px",
+  "layout.corte.largo": "1280px",
   "raio.nenhum": "0px",
   "raio.pequeno": "4px",
   "raio.medio": "8px",
@@ -70,7 +83,7 @@ export const primitivos = {
   "sombra.baixa": "0px 1px 3px 0px #0000001f",
   "sombra.media": "0px 4px 8px -2px #0000001a, 0px 2px 4px -2px #0000000f",
   "fonte.familia.base": "\"Open Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
-  "fonte.familia.mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+  "fonte.familia.mono": "\"Source Code Pro\", ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
   "fonte.peso.regular": 400,
   "fonte.peso.semibold": 600,
   "fonte.peso.bold": 700,
@@ -100,6 +113,9 @@ export const temas = {
     "acao.destaque.fundo": "#cd191e",
     "acao.destaque.fundo-hover": "#a81519",
     "acao.destaque.texto": "#ffffff",
+    "acao.destrutiva.fundo": "#cd191e",
+    "acao.destrutiva.fundo-hover": "#a81519",
+    "acao.destrutiva.texto": "#ffffff",
     "estado.sucesso.fundo": "#eef7f0",
     "estado.sucesso.texto": "#1f682b",
     "estado.sucesso.borda": "#8fcb98",
@@ -111,7 +127,16 @@ export const temas = {
     "estado.aviso.borda": "#eac875",
     "estado.info.fundo": "#edf3f9",
     "estado.info.texto": "#144975",
-    "estado.info.borda": "#86b1d5"
+    "estado.info.borda": "#86b1d5",
+    "interacao.hover": "#eef0ef",
+    "interacao.pressionado": "#dde1df",
+    "interacao.esqueleto": "#dde1df",
+    "agente.fundo": "#edf3f9",
+    "agente.texto": "#144975",
+    "agente.borda": "#86b1d5",
+    "simbolo.cor": "#1f682b",
+    "simbolo.agente": "#1f6fb2",
+    "simbolo.trava": "#cd191e"
   },
   "escuro": {
     "fundo.base": "#111312",
@@ -128,6 +153,9 @@ export const temas = {
     "acao.destaque.fundo": "#e48386",
     "acao.destaque.fundo-hover": "#eeb1b3",
     "acao.destaque.texto": "#111312",
+    "acao.destrutiva.fundo": "#e48386",
+    "acao.destrutiva.fundo-hover": "#eeb1b3",
+    "acao.destrutiva.texto": "#111312",
     "estado.sucesso.fundo": "#0e2f14",
     "estado.sucesso.texto": "#deefe1",
     "estado.sucesso.borda": "#1f682b",
@@ -139,7 +167,16 @@ export const temas = {
     "estado.aviso.borda": "#8f6600",
     "estado.info.fundo": "#092135",
     "estado.info.texto": "#dbe8f3",
-    "estado.info.borda": "#144975"
+    "estado.info.borda": "#144975",
+    "interacao.hover": "#2a2f2c",
+    "interacao.pressionado": "#3f4542",
+    "interacao.esqueleto": "#2a2f2c",
+    "agente.fundo": "#092135",
+    "agente.texto": "#dbe8f3",
+    "agente.borda": "#144975",
+    "simbolo.cor": "#5db36b",
+    "simbolo.agente": "#86b1d5",
+    "simbolo.trava": "#e48386"
   }
 };
 export default { nome, primitivos, temas };

@@ -6,6 +6,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { criarModelo, node, rodar, editarJson, EXTRA_CSS } from './apoio/modelo.mjs';
+import { carregar } from '../geradores/lib/carregar.mjs';
+import { gerarTudo, lerBinarios } from '../geradores/lib/saidas.mjs';
 
 let m;
 before(() => { m = criarModelo(); });
@@ -24,7 +26,10 @@ test('instala a v0.1.0 a partir da aplicação, com trava de versão, commit e h
   assert.equal(t.versao, 'v0.1.0');
   assert.equal(t.commit, m.git(['rev-parse', 'v0.1.0^{commit}']).trim());
   assert.equal(t.destino, 'identidade');
-  assert.deepEqual(Object.keys(t.arquivos), ['amostra.html', 'identidade.css', 'identidade.json', 'identidade.mjs']);
+  // A trava lista o dist/ da tag, que é o que o registro de saídas gera mais os binários registrados.
+  const doRegistro = [...Object.keys(gerarTudo(carregar(m.raiz), { raiz: m.raiz })), ...Object.keys(lerBinarios(path.join(m.raiz, 'geradores/binarios.json')).arquivos)].sort();
+  assert.deepEqual(Object.keys(t.arquivos), doRegistro);
+  assert.deepEqual(Object.keys(t.arquivos), m.git(['ls-tree', '-r', '--name-only', 'v0.1.0', '--', 'dist/']).split('\n').filter(Boolean).map(f => f.slice('dist/'.length)).sort());
   for (const [nome, h] of Object.entries(t.arquivos)) assert.equal(sha(arq(nome)), h);
   assert.equal(fs.readFileSync(arq('identidade.css'), 'utf8'), m.git(['show', 'v0.1.0:dist/identidade.css']));
   assert.ok(!fs.readFileSync(arq('identidade.css'), 'utf8').includes(EXTRA_CSS));
@@ -176,9 +181,65 @@ test('trava ilegível diz como sair; --destino com ./ e barra final grava o cami
   assert.equal(r.status, 0, r.erro);
 });
 
+test('trava com caminho absoluto ou com .. em "arquivos" é ilegível: --conferir e atualizar recusam, e nada fora do destino é apagado', () => {
+  const app7 = path.join(m.base, 'loja-caminho');
+  fs.mkdirSync(app7);
+  const inst = (...args) => node([path.join(m.raiz, 'ferramentas/instalar.mjs'), app7, ...args], m.base);
+  assert.equal(inst('--versao', 'v0.1.0').status, 0);
+  const arqTrava = path.join(app7, 'identidade.trava.json');
+  const original = fs.readFileSync(arqTrava, 'utf8');
+  // Um arquivo fora da aplicação, com o hash certo na trava: sem a recusa, o atualizar o apagaria.
+  const vitima = path.join(m.base, 'vitima.txt');
+  fs.writeFileSync(vitima, 'não apague');
+  for (const chave of ['../../vitima.txt', '..\\..\\vitima.txt', 'marca/../../../vitima.txt', vitima, 'C:\\vitima.txt']) {
+    const t = JSON.parse(original);
+    t.arquivos[chave] = sha(vitima);
+    fs.writeFileSync(arqTrava, JSON.stringify(t, null, 2));
+    let r = inst('--conferir');
+    assert.equal(r.status, 1, chave);
+    assert.match(r.erro, /identidade\.trava\.json ilegível: .*fora da pasta de destino/, chave);
+    assert.ok(r.erro.includes(JSON.stringify(chave)), `${chave}: a mensagem diz qual chave`);
+    r = inst('--versao', 'v0.2.0');
+    assert.equal(r.status, 1, chave);
+    assert.match(r.erro, /ilegível/, chave);
+    assert.ok(fs.existsSync(vitima), `${chave}: o arquivo de fora continua lá`);
+  }
+  // Com --forcar, a trava ilegível é substituída, sem apagar o que ela listava.
+  const r = inst('--versao', 'v0.2.0', '--forcar');
+  assert.equal(r.status, 0, r.erro);
+  assert.ok(fs.existsSync(vitima));
+  assert.ok(!Object.keys(JSON.parse(fs.readFileSync(arqTrava, 'utf8')).arquivos).some(k => k.includes('..')));
+});
+
 test('rodar sem <aplicação> de dentro do próprio modelo é recusado (não instala no modelo)', () => {
   const r = node([path.join(m.raiz, 'ferramentas/instalar.mjs'), '--versao', 'v0.1.0'], m.raiz);
   assert.equal(r.status, 2);
   assert.match(r.erro, /é o próprio modelo/);
   assert.ok(!fs.existsSync(path.join(m.raiz, 'identidade.trava.json')));
+});
+
+test('arquivo em subpasta de dist/ (um binário registrado) é instalado na mesma subpasta e conferido', () => {
+  const m2 = criarModelo();
+  try {
+    // Um binário de teste no registro do modelo: dist/marca/teste.bin, feito "por ferramenta".
+    editarJson(path.join(m2.raiz, 'geradores/binarios.json'), d => { d.arquivos['marca/teste.bin'] = { ferramenta: 'ferramentas/teste.mjs' }; });
+    fs.mkdirSync(path.join(m2.raiz, 'dist/marca'), { recursive: true });
+    fs.writeFileSync(path.join(m2.raiz, 'dist/marca/teste.bin'), Buffer.from([0, 1, 2, 3]));
+    assert.equal(node(['geradores/gerar.mjs', '--conferir'], m2.raiz).status, 0);
+    m2.git(['add', '-A']);
+    m2.git(['commit', '-q', '-m', 'v0.3.0']);
+    m2.git(['tag', 'v0.3.0']);
+    const ins = (...args) => node([path.join(m2.raiz, 'ferramentas/instalar.mjs'), ...args], m2.app);
+    let r = ins('.', '--versao', 'v0.3.0');
+    assert.equal(r.status, 0, r.erro);
+    assert.deepEqual([...fs.readFileSync(path.join(m2.app, 'identidade/marca/teste.bin'))], [0, 1, 2, 3]);
+    assert.ok(Object.hasOwn(JSON.parse(fs.readFileSync(path.join(m2.app, 'identidade.trava.json'), 'utf8')).arquivos, 'marca/teste.bin'));
+    assert.equal(ins('--conferir').status, 0);
+    fs.writeFileSync(path.join(m2.app, 'identidade/marca/teste.bin'), 'mexido');
+    r = ins('--conferir');
+    assert.equal(r.status, 1);
+    assert.match(r.erro, /marca\/teste\.bin: alterado à mão/);
+  } finally {
+    m2.limpar();
+  }
 });

@@ -12,7 +12,8 @@ const umaSombra = s => `${s.inset ? 'inset ' : ''}${dimensao(s.offsetX)} ${dimen
 export function emCss(tipo, valor) {
   switch (tipo) {
     case 'color': return valor;
-    case 'dimension': return dimensao(valor);
+    case 'dimension':
+    case 'duration': return dimensao(valor);
     case 'fontFamily': return (Array.isArray(valor) ? valor : [valor]).map(familia).join(', ');
     case 'fontWeight':
     case 'number': return valor;

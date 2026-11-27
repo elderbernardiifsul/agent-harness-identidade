@@ -11,7 +11,24 @@ test('o workflow testa em push e PR e solta release com dist/ em tag v*', () => 
   assert.match(ci, /run: npm test/);
   assert.match(ci, /git diff --exit-code -- dist\//);
   assert.match(ci, /node ferramentas\/mudanca\.mjs --tag "\$GITHUB_REF_NAME"/);
-  assert.match(ci, /gh release create "\$GITHUB_REF_NAME" dist\/\*/);
+});
+
+test('a release confere o dist/ com --estrito e anexa um zip com o dist/ inteiro e o livro', () => {
+  const ci = fs.readFileSync(`${RAIZ}/.github/workflows/ci.yml`, 'utf8');
+  const release = ci.slice(ci.indexOf('  release:'));
+  assert.match(release, /node geradores\/gerar\.mjs --conferir --estrito/, 'PNG desatualizado não vai para uma versão publicada');
+  assert.match(release, /npm run livro --if-present/);
+  assert.match(release, /cp -R dist\/\. /, 'o dist/ inteiro, com as subpastas');
+  assert.match(release, /livro\/dist\/livro\.html/);
+  assert.match(release, /scripts\?\.livro[\s\S]*test -f livro\/dist\/livro\.html \|\| \{/, 'com o script livro, o livro.html tem de existir');
+  assert.match(release, /zip -q -r "\$GITHUB_WORKSPACE\/identidade-\$GITHUB_REF_NAME\.zip" \./);
+  assert.match(release, /gh release create "\$GITHUB_REF_NAME" "identidade-\$GITHUB_REF_NAME\.zip"/);
+  assert.doesNotMatch(release, /dist\/\*/, 'dist/* solto não anexa as subpastas');
+});
+
+test('.gitattributes marca os binários de dist/ como binários', () => {
+  const ga = fs.readFileSync(`${RAIZ}/.gitattributes`, 'utf8');
+  for (const ext of ['png', 'ico', 'woff2']) assert.match(ga, new RegExp(`^\\*\\.${ext} binary$`, 'm'), `*.${ext}`);
 });
 
 test('o workflow tem permissão mínima, bash nos três sistemas e actions atuais', () => {

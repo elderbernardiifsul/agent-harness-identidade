@@ -1,1 +1,5 @@
 * text=auto eol=lf
+# Arquivos de dist/ feitos por ferramenta de sistema (geradores/binarios.json): sem troca de fim de linha nem diff de texto.
+*.png binary
+*.ico binary
+*.woff2 binary

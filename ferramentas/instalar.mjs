@@ -126,14 +126,24 @@ function listarTagsRemotas(url) {
   }
 }
 
+// Chave de "arquivos" que sai da pasta de destino: absoluta (/x, C:\x, \\servidor) ou com um segmento `..`. O instalador
+// apaga e confere esses caminhos; uma trava mexida não pode levá-lo para fora do destino.
+const foraDoDestino = nome => nome === '' || path.posix.isAbsolute(nome) || path.win32.isAbsolute(nome) || /^[a-zA-Z]:/.test(nome)
+  || nome.split(/[\\/]/).includes('..');
+
 function lerTrava(app) {
   const f = path.join(app, TRAVA);
   if (!fs.existsSync(f)) return undefined;
+  const ilegivel = motivo => new Falha(`${TRAVA} ilegível: ${motivo}\nrestaure o arquivo pelo git (git checkout -- ${TRAVA}) ou reinstale com --versao vX.Y.Z --forcar`);
+  let trava;
   try {
-    return JSON.parse(fs.readFileSync(f, 'utf8'));
+    trava = JSON.parse(fs.readFileSync(f, 'utf8'));
   } catch (e) {
-    throw new Falha(`${TRAVA} ilegível: ${e.message}\nrestaure o arquivo pelo git (git checkout -- ${TRAVA}) ou reinstale com --versao vX.Y.Z --forcar`);
+    throw ilegivel(e.message);
   }
+  const fora = Object.keys(trava?.arquivos ?? {}).filter(foraDoDestino);
+  if (fora.length) throw ilegivel(`${fora.map(n => JSON.stringify(n)).join(', ')} em "arquivos" fica fora da pasta de destino (caminho absoluto ou com ..)`);
+  return trava;
 }
 
 function pastaDestino(app, destino) {

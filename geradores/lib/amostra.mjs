@@ -1,12 +1,18 @@
 // dist/amostra.html: a identidade à vista. Usa só o identidade.css gerado e os tokens semânticos.
 import { contraste } from './cor.mjs';
-import { nomeCss } from './tokens.mjs';
-import { AVISO } from './formato.mjs';
+import { EXTENSAO, nomeCss } from './tokens.mjs';
+import { AVISO, emCss } from './formato.mjs';
 import { TEMAS } from './carregar.mjs';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const v = nome => `var(${nomeCss(nome)})`;
 const n2 = x => x.toFixed(2).replace('.', ',');
+
+// A origem de um tom de escala, pela mistura declarada em $extensions (decisão 16).
+function origemDaMistura(t) {
+  const m = t.extensoes?.[EXTENSAO]?.mistura;
+  return m ? `Mistura com ${m.com} de ${Math.round(m.proporcao * 100)}% sobre ${m.base.slice(1, -1)}.` : '';
+}
 
 function paleta(id) {
   const grupos = new Map();
@@ -25,8 +31,9 @@ function paleta(id) {
           const opaco = hex.slice(0, 7);
           const tinta = contraste(opaco, '#000000') >= contraste(opaco, '#ffffff') ? '#000000' : '#ffffff';
           const oficial = /oficial/i.test(t.descricao);
+          const origem = t.descricao || origemDaMistura(t);
           return `
-          <li style="background: ${v(t.nome)}; color: ${tinta}"${t.descricao ? ` title="${esc(t.descricao)}"` : ''}>
+          <li style="background: ${v(t.nome)}; color: ${tinta}"${origem ? ` title="${esc(origem)}"` : ''}>
             <span class="rotulo">${esc(t.nome.split('.').at(-1))}${oficial ? ' ★' : ''}</span>
             <code>${esc(hex)}</code>
             <code class="nome">${esc(t.nome)}</code>
@@ -42,6 +49,12 @@ function tipos(id) {
         <code>${esc(t.nome)} · ${esc(id.valores.primitivos.get(t.nome).value)}${esc(id.valores.primitivos.get(t.nome).unit)}</code>
         <p style="font-size: ${v(t.nome)}">Programação agêntica, com identidade própria</p>
       </div>`).join('');
+}
+
+// Medidas sem desenho (layout, duração): o nome e o valor em CSS de cada token.
+function medidas(id, prefixo) {
+  return [...id.primitivos.values()].filter(t => t.nome.startsWith(prefixo)).map(t => `
+          <li><code>${esc(t.nome)}</code> · ${esc(emCss(t.tipo, id.valores.primitivos.get(t.nome)))}</li>`).join('');
 }
 
 function escala(id, prefixo, desenho) {
@@ -110,6 +123,10 @@ export function amostra(id) {
     .botao-primario:hover { background: var(--acao-primaria-fundo-hover); }
     .botao-destaque { background: var(--acao-destaque-fundo); color: var(--acao-destaque-texto); }
     .botao-destaque:hover { background: var(--acao-destaque-fundo-hover); }
+    .botao-destrutivo { background: var(--acao-destrutiva-fundo); color: var(--acao-destrutiva-texto); }
+    .botao-destrutivo:hover { background: var(--acao-destrutiva-fundo-hover); }
+    .agente { background: var(--agente-fundo); color: var(--agente-texto); border-color: var(--agente-borda); }
+    ul.medidas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-1); }
     .botao-neutro { background: transparent; color: var(--texto-principal); border: 1px solid var(--borda-padrao); }
     .cartao { background: var(--fundo-elevado); border: 1px solid var(--borda-padrao); border-radius: var(--raio-grande); padding: var(--espaco-6); box-shadow: var(--sombra-media); }
     .cartao p { color: var(--texto-secundario); }
@@ -183,6 +200,23 @@ export function amostra(id) {
       </div>
     </section>
 
+    <section aria-labelledby="t-layout">
+      <h2 id="t-layout">Layout e duração</h2>
+      <p class="sub">Medidas da norma de telas e durações de transição. Os cortes de largura não entram em media query (o CSS não lê variável ali): use o valor.</p>
+      <div class="grade">
+        <div>
+          <h3>Layout</h3>
+          <ul class="medidas">${medidas(id, 'layout.')}
+          </ul>
+        </div>
+        <div>
+          <h3>Duração</h3>
+          <ul class="medidas">${medidas(id, 'duracao.')}
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="t-comp">
       <h2 id="t-comp">Componentes</h2>
       <div class="grade">
@@ -192,6 +226,7 @@ export function amostra(id) {
           <div class="acoes">
             <button type="button" class="botao botao-primario">Confirmar</button>
             <button type="button" class="botao botao-destaque">Cancelar matrícula</button>
+            <button type="button" class="botao botao-destrutivo">Apagar rascunho</button>
             <button type="button" class="botao botao-neutro">Voltar</button>
           </div>
         </div>
@@ -206,6 +241,7 @@ export function amostra(id) {
           <div class="alerta estado-erro" role="alert">Erro: o arquivo não foi enviado.</div>
           <div class="alerta estado-aviso">Aviso: o prazo termina amanhã.</div>
           <div class="alerta estado-info">Informação: a aula de hoje é no laboratório.</div>
+          <div class="alerta agente">Sugerido por agente: resumo da entrega, para revisar antes de enviar.</div>
         </div>
       </div>
     </section>

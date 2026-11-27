@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Identidade IFSul</title>
+  <title>Identidade Agent Harness</title>
   <link rel="stylesheet" href="identidade.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -41,6 +41,10 @@
     .botao-primario:hover { background: var(--acao-primaria-fundo-hover); }
     .botao-destaque { background: var(--acao-destaque-fundo); color: var(--acao-destaque-texto); }
     .botao-destaque:hover { background: var(--acao-destaque-fundo-hover); }
+    .botao-destrutivo { background: var(--acao-destrutiva-fundo); color: var(--acao-destrutiva-texto); }
+    .botao-destrutivo:hover { background: var(--acao-destrutiva-fundo-hover); }
+    .agente { background: var(--agente-fundo); color: var(--agente-texto); border-color: var(--agente-borda); }
+    ul.medidas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-1); }
     .botao-neutro { background: transparent; color: var(--texto-principal); border: 1px solid var(--borda-padrao); }
     .cartao { background: var(--fundo-elevado); border: 1px solid var(--borda-padrao); border-radius: var(--raio-grande); padding: var(--espaco-6); box-shadow: var(--sombra-media); }
     .cartao p { color: var(--texto-secundario); }
@@ -68,8 +72,8 @@
   <main>
     <header class="topo">
       <div>
-        <h1>Identidade IFSul</h1>
-        <p class="sub">Identidade de exemplo a partir das cores e da tipografia do manual de aplicação da marca IFSul. Troque pela do seu projeto.</p>
+        <h1>Identidade Agent Harness</h1>
+        <p class="sub">Identidade de exemplo do Agent Harness: símbolo e palavra próprios, com as cores e a tipografia do manual de aplicação da marca IFSul. Troque pela do seu projeto.</p>
       </div>
       <div class="temas" role="group" aria-label="Tema">
         <button type="button" data-tema="" aria-pressed="true">Sistema</button>
@@ -85,27 +89,27 @@
       <div class="grupo-cor">
         <h3>verde</h3>
         <ul class="faixa">
-          <li style="background: var(--cor-verde-50); color: #000000" title="Escolha do modelo: mistura com branco de 92% sobre o 500.">
+          <li style="background: var(--cor-verde-50); color: #000000" title="Mistura com branco de 92% sobre cor.verde.500.">
             <span class="rotulo">50</span>
             <code>#eef7f0</code>
             <code class="nome">cor.verde.50</code>
           </li>
-          <li style="background: var(--cor-verde-100); color: #000000" title="Escolha do modelo: mistura com branco de 84% sobre o 500.">
+          <li style="background: var(--cor-verde-100); color: #000000" title="Mistura com branco de 84% sobre cor.verde.500.">
             <span class="rotulo">100</span>
             <code>#deefe1</code>
             <code class="nome">cor.verde.100</code>
           </li>
-          <li style="background: var(--cor-verde-200); color: #000000" title="Escolha do modelo: mistura com branco de 66% sobre o 500.">
+          <li style="background: var(--cor-verde-200); color: #000000" title="Mistura com branco de 66% sobre cor.verde.500.">
             <span class="rotulo">200</span>
             <code>#b8debe</code>
             <code class="nome">cor.verde.200</code>
           </li>
-          <li style="background: var(--cor-verde-300); color: #000000" title="Escolha do modelo: mistura com branco de 46% sobre o 500.">
+          <li style="background: var(--cor-verde-300); color: #000000" title="Mistura com branco de 46% sobre cor.verde.500.">
             <span class="rotulo">300</span>
             <code>#8fcb98</code>
             <code class="nome">cor.verde.300</code>
           </li>
-          <li style="background: var(--cor-verde-400); color: #000000" title="Escolha do modelo: mistura com branco de 22% sobre o 500.">
+          <li style="background: var(--cor-verde-400); color: #000000" title="Mistura com branco de 22% sobre cor.verde.500.">
             <span class="rotulo">400</span>
             <code>#5db36b</code>
             <code class="nome">cor.verde.400</code>
@@ -115,22 +119,22 @@
             <code>#2f9e41</code>
             <code class="nome">cor.verde.500</code>
           </li>
-          <li style="background: var(--cor-verde-600); color: #ffffff" title="Escolha do modelo: mistura com preto de 18% sobre o 500.">
+          <li style="background: var(--cor-verde-600); color: #ffffff" title="Mistura com preto de 18% sobre cor.verde.500.">
             <span class="rotulo">600</span>
             <code>#278235</code>
             <code class="nome">cor.verde.600</code>
           </li>
-          <li style="background: var(--cor-verde-700); color: #ffffff" title="Escolha do modelo: mistura com preto de 34% sobre o 500.">
+          <li style="background: var(--cor-verde-700); color: #ffffff" title="Mistura com preto de 34% sobre cor.verde.500.">
             <span class="rotulo">700</span>
             <code>#1f682b</code>
             <code class="nome">cor.verde.700</code>
           </li>
-          <li style="background: var(--cor-verde-800); color: #ffffff" title="Escolha do modelo: mistura com preto de 52% sobre o 500.">
+          <li style="background: var(--cor-verde-800); color: #ffffff" title="Mistura com preto de 52% sobre cor.verde.500.">
             <span class="rotulo">800</span>
             <code>#174c1f</code>
             <code class="nome">cor.verde.800</code>
           </li>
-          <li style="background: var(--cor-verde-900); color: #ffffff" title="Escolha do modelo: mistura com preto de 70% sobre o 500.">
+          <li style="background: var(--cor-verde-900); color: #ffffff" title="Mistura com preto de 70% sobre cor.verde.500.">
             <span class="rotulo">900</span>
             <code>#0e2f14</code>
             <code class="nome">cor.verde.900</code>
@@ -140,27 +144,27 @@
       <div class="grupo-cor">
         <h3>vermelho</h3>
         <ul class="faixa">
-          <li style="background: var(--cor-vermelho-50); color: #000000" title="Escolha do modelo: mistura com branco de 92% sobre o 500.">
+          <li style="background: var(--cor-vermelho-50); color: #000000" title="Mistura com branco de 92% sobre cor.vermelho.500.">
             <span class="rotulo">50</span>
             <code>#fbeded</code>
             <code class="nome">cor.vermelho.50</code>
           </li>
-          <li style="background: var(--cor-vermelho-100); color: #000000" title="Escolha do modelo: mistura com branco de 84% sobre o 500.">
+          <li style="background: var(--cor-vermelho-100); color: #000000" title="Mistura com branco de 84% sobre cor.vermelho.500.">
             <span class="rotulo">100</span>
             <code>#f7dadb</code>
             <code class="nome">cor.vermelho.100</code>
           </li>
-          <li style="background: var(--cor-vermelho-200); color: #000000" title="Escolha do modelo: mistura com branco de 66% sobre o 500.">
+          <li style="background: var(--cor-vermelho-200); color: #000000" title="Mistura com branco de 66% sobre cor.vermelho.500.">
             <span class="rotulo">200</span>
             <code>#eeb1b3</code>
             <code class="nome">cor.vermelho.200</code>
           </li>
-          <li style="background: var(--cor-vermelho-300); color: #000000" title="Escolha do modelo: mistura com branco de 46% sobre o 500.">
+          <li style="background: var(--cor-vermelho-300); color: #000000" title="Mistura com branco de 46% sobre cor.vermelho.500.">
             <span class="rotulo">300</span>
             <code>#e48386</code>
             <code class="nome">cor.vermelho.300</code>
           </li>
-          <li style="background: var(--cor-vermelho-400); color: #000000" title="Escolha do modelo: mistura com branco de 22% sobre o 500.">
+          <li style="background: var(--cor-vermelho-400); color: #000000" title="Mistura com branco de 22% sobre cor.vermelho.500.">
             <span class="rotulo">400</span>
             <code>#d84c50</code>
             <code class="nome">cor.vermelho.400</code>
@@ -170,22 +174,22 @@
             <code>#cd191e</code>
             <code class="nome">cor.vermelho.500</code>
           </li>
-          <li style="background: var(--cor-vermelho-600); color: #ffffff" title="Escolha do modelo: mistura com preto de 18% sobre o 500.">
+          <li style="background: var(--cor-vermelho-600); color: #ffffff" title="Mistura com preto de 18% sobre cor.vermelho.500.">
             <span class="rotulo">600</span>
             <code>#a81519</code>
             <code class="nome">cor.vermelho.600</code>
           </li>
-          <li style="background: var(--cor-vermelho-700); color: #ffffff" title="Escolha do modelo: mistura com preto de 34% sobre o 500.">
+          <li style="background: var(--cor-vermelho-700); color: #ffffff" title="Mistura com preto de 34% sobre cor.vermelho.500.">
             <span class="rotulo">700</span>
             <code>#871114</code>
             <code class="nome">cor.vermelho.700</code>
           </li>
-          <li style="background: var(--cor-vermelho-800); color: #ffffff" title="Escolha do modelo: mistura com preto de 52% sobre o 500.">
+          <li style="background: var(--cor-vermelho-800); color: #ffffff" title="Mistura com preto de 52% sobre cor.vermelho.500.">
             <span class="rotulo">800</span>
             <code>#620c0e</code>
             <code class="nome">cor.vermelho.800</code>
           </li>
-          <li style="background: var(--cor-vermelho-900); color: #ffffff" title="Escolha do modelo: mistura com preto de 70% sobre o 500.">
+          <li style="background: var(--cor-vermelho-900); color: #ffffff" title="Mistura com preto de 70% sobre cor.vermelho.500.">
             <span class="rotulo">900</span>
             <code>#3e0809</code>
             <code class="nome">cor.vermelho.900</code>
@@ -195,27 +199,27 @@
       <div class="grupo-cor">
         <h3>amarelo</h3>
         <ul class="faixa">
-          <li style="background: var(--cor-amarelo-50); color: #000000" title="Escolha do modelo: mistura com branco de 92% sobre o 500.">
+          <li style="background: var(--cor-amarelo-50); color: #000000" title="Mistura com branco de 92% sobre cor.amarelo.500.">
             <span class="rotulo">50</span>
             <code>#fcf7eb</code>
             <code class="nome">cor.amarelo.50</code>
           </li>
-          <li style="background: var(--cor-amarelo-100); color: #000000" title="Escolha do modelo: mistura com branco de 84% sobre o 500.">
+          <li style="background: var(--cor-amarelo-100); color: #000000" title="Mistura com branco de 84% sobre cor.amarelo.500.">
             <span class="rotulo">100</span>
             <code>#f9efd6</code>
             <code class="nome">cor.amarelo.100</code>
           </li>
-          <li style="background: var(--cor-amarelo-200); color: #000000" title="Escolha do modelo: mistura com branco de 66% sobre o 500.">
+          <li style="background: var(--cor-amarelo-200); color: #000000" title="Mistura com branco de 66% sobre cor.amarelo.500.">
             <span class="rotulo">200</span>
             <code>#f2dda8</code>
             <code class="nome">cor.amarelo.200</code>
           </li>
-          <li style="background: var(--cor-amarelo-300); color: #000000" title="Escolha do modelo: mistura com branco de 46% sobre o 500.">
+          <li style="background: var(--cor-amarelo-300); color: #000000" title="Mistura com branco de 46% sobre cor.amarelo.500.">
             <span class="rotulo">300</span>
             <code>#eac875</code>
             <code class="nome">cor.amarelo.300</code>
           </li>
-          <li style="background: var(--cor-amarelo-400); color: #000000" title="Escolha do modelo: mistura com branco de 22% sobre o 500.">
+          <li style="background: var(--cor-amarelo-400); color: #000000" title="Mistura com branco de 22% sobre cor.amarelo.500.">
             <span class="rotulo">400</span>
             <code>#e1b038</code>
             <code class="nome">cor.amarelo.400</code>
@@ -225,22 +229,22 @@
             <code>#d99a00</code>
             <code class="nome">cor.amarelo.500</code>
           </li>
-          <li style="background: var(--cor-amarelo-600); color: #000000" title="Escolha do modelo: mistura com preto de 18% sobre o 500.">
+          <li style="background: var(--cor-amarelo-600); color: #000000" title="Mistura com preto de 18% sobre cor.amarelo.500.">
             <span class="rotulo">600</span>
             <code>#b27e00</code>
             <code class="nome">cor.amarelo.600</code>
           </li>
-          <li style="background: var(--cor-amarelo-700); color: #ffffff" title="Escolha do modelo: mistura com preto de 34% sobre o 500.">
+          <li style="background: var(--cor-amarelo-700); color: #ffffff" title="Mistura com preto de 34% sobre cor.amarelo.500.">
             <span class="rotulo">700</span>
             <code>#8f6600</code>
             <code class="nome">cor.amarelo.700</code>
           </li>
-          <li style="background: var(--cor-amarelo-800); color: #ffffff" title="Escolha do modelo: mistura com preto de 52% sobre o 500.">
+          <li style="background: var(--cor-amarelo-800); color: #ffffff" title="Mistura com preto de 52% sobre cor.amarelo.500.">
             <span class="rotulo">800</span>
             <code>#684a00</code>
             <code class="nome">cor.amarelo.800</code>
           </li>
-          <li style="background: var(--cor-amarelo-900); color: #ffffff" title="Escolha do modelo: mistura com preto de 70% sobre o 500.">
+          <li style="background: var(--cor-amarelo-900); color: #ffffff" title="Mistura com preto de 70% sobre cor.amarelo.500.">
             <span class="rotulo">900</span>
             <code>#412e00</code>
             <code class="nome">cor.amarelo.900</code>
@@ -250,27 +254,27 @@
       <div class="grupo-cor">
         <h3>azul</h3>
         <ul class="faixa">
-          <li style="background: var(--cor-azul-50); color: #000000" title="Escolha do modelo: mistura com branco de 92% sobre o 500.">
+          <li style="background: var(--cor-azul-50); color: #000000" title="Mistura com branco de 92% sobre cor.azul.500.">
             <span class="rotulo">50</span>
             <code>#edf3f9</code>
             <code class="nome">cor.azul.50</code>
           </li>
-          <li style="background: var(--cor-azul-100); color: #000000" title="Escolha do modelo: mistura com branco de 84% sobre o 500.">
+          <li style="background: var(--cor-azul-100); color: #000000" title="Mistura com branco de 84% sobre cor.azul.500.">
             <span class="rotulo">100</span>
             <code>#dbe8f3</code>
             <code class="nome">cor.azul.100</code>
           </li>
-          <li style="background: var(--cor-azul-200); color: #000000" title="Escolha do modelo: mistura com branco de 66% sobre o 500.">
+          <li style="background: var(--cor-azul-200); color: #000000" title="Mistura com branco de 66% sobre cor.azul.500.">
             <span class="rotulo">200</span>
             <code>#b3cee5</code>
             <code class="nome">cor.azul.200</code>
           </li>
-          <li style="background: var(--cor-azul-300); color: #000000" title="Escolha do modelo: mistura com branco de 46% sobre o 500.">
+          <li style="background: var(--cor-azul-300); color: #000000" title="Mistura com branco de 46% sobre cor.azul.500.">
             <span class="rotulo">300</span>
             <code>#86b1d5</code>
             <code class="nome">cor.azul.300</code>
           </li>
-          <li style="background: var(--cor-azul-400); color: #000000" title="Escolha do modelo: mistura com branco de 22% sobre o 500.">
+          <li style="background: var(--cor-azul-400); color: #000000" title="Mistura com branco de 22% sobre cor.azul.500.">
             <span class="rotulo">400</span>
             <code>#508fc3</code>
             <code class="nome">cor.azul.400</code>
@@ -280,22 +284,22 @@
             <code>#1f6fb2</code>
             <code class="nome">cor.azul.500</code>
           </li>
-          <li style="background: var(--cor-azul-600); color: #ffffff" title="Escolha do modelo: mistura com preto de 18% sobre o 500.">
+          <li style="background: var(--cor-azul-600); color: #ffffff" title="Mistura com preto de 18% sobre cor.azul.500.">
             <span class="rotulo">600</span>
             <code>#195b92</code>
             <code class="nome">cor.azul.600</code>
           </li>
-          <li style="background: var(--cor-azul-700); color: #ffffff" title="Escolha do modelo: mistura com preto de 34% sobre o 500.">
+          <li style="background: var(--cor-azul-700); color: #ffffff" title="Mistura com preto de 34% sobre cor.azul.500.">
             <span class="rotulo">700</span>
             <code>#144975</code>
             <code class="nome">cor.azul.700</code>
           </li>
-          <li style="background: var(--cor-azul-800); color: #ffffff" title="Escolha do modelo: mistura com preto de 52% sobre o 500.">
+          <li style="background: var(--cor-azul-800); color: #ffffff" title="Mistura com preto de 52% sobre cor.azul.500.">
             <span class="rotulo">800</span>
             <code>#0f3555</code>
             <code class="nome">cor.azul.800</code>
           </li>
-          <li style="background: var(--cor-azul-900); color: #ffffff" title="Escolha do modelo: mistura com preto de 70% sobre o 500.">
+          <li style="background: var(--cor-azul-900); color: #ffffff" title="Mistura com preto de 70% sobre cor.azul.500.">
             <span class="rotulo">900</span>
             <code>#092135</code>
             <code class="nome">cor.azul.900</code>
@@ -449,6 +453,36 @@
       </div>
     </section>
 
+    <section aria-labelledby="t-layout">
+      <h2 id="t-layout">Layout e duração</h2>
+      <p class="sub">Medidas da norma de telas e durações de transição. Os cortes de largura não entram em media query (o CSS não lê variável ali): use o valor.</p>
+      <div class="grade">
+        <div>
+          <h3>Layout</h3>
+          <ul class="medidas">
+          <li><code>layout.alvo-toque</code> · 44px</li>
+          <li><code>layout.linha-densa</code> · 36px</li>
+          <li><code>layout.menu.largura</code> · 232px</li>
+          <li><code>layout.menu.largura-compacta</code> · 64px</li>
+          <li><code>layout.painel.largura</code> · 468px</li>
+          <li><code>layout.barra.altura</code> · 52px</li>
+          <li><code>layout.corte.estreito</code> · 640px</li>
+          <li><code>layout.corte.medio</code> · 1024px</li>
+          <li><code>layout.corte.largo</code> · 1280px</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Duração</h3>
+          <ul class="medidas">
+          <li><code>duracao.rapida</code> · 120ms</li>
+          <li><code>duracao.media</code> · 200ms</li>
+          <li><code>duracao.lenta</code> · 320ms</li>
+          <li><code>duracao.espera-agente</code> · 2400ms</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="t-comp">
       <h2 id="t-comp">Componentes</h2>
       <div class="grade">
@@ -458,6 +492,7 @@
           <div class="acoes">
             <button type="button" class="botao botao-primario">Confirmar</button>
             <button type="button" class="botao botao-destaque">Cancelar matrícula</button>
+            <button type="button" class="botao botao-destrutivo">Apagar rascunho</button>
             <button type="button" class="botao botao-neutro">Voltar</button>
           </div>
         </div>
@@ -472,6 +507,7 @@
           <div class="alerta estado-erro" role="alert">Erro: o arquivo não foi enviado.</div>
           <div class="alerta estado-aviso">Aviso: o prazo termina amanhã.</div>
           <div class="alerta estado-info">Informação: a aula de hoje é no laboratório.</div>
+          <div class="alerta agente">Sugerido por agente: resumo da entrega, para revisar antes de enviar.</div>
         </div>
       </div>
     </section>
@@ -501,6 +537,22 @@
           <tr><th scope="row"><code>estado.info.texto</code> sobre <code>estado.info.fundo</code></th><td>4,50:1</td><td class="ok">8,39:1</td><td class="ok">13,16:1</td></tr>
           <tr><th scope="row"><code>borda.foco</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">4,96:1</td><td class="ok">8,23:1</td></tr>
           <tr><th scope="row"><code>borda.foco</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">5,28:1</td><td class="ok">7,50:1</td></tr>
+          <tr><th scope="row"><code>texto.principal</code> sobre <code>interacao.hover</code></th><td>4,50:1</td><td class="ok">14,85:1</td><td class="ok">12,80:1</td></tr>
+          <tr><th scope="row"><code>texto.principal</code> sobre <code>interacao.pressionado</code></th><td>4,50:1</td><td class="ok">12,88:1</td><td class="ok">9,21:1</td></tr>
+          <tr><th scope="row"><code>acao.destrutiva.texto</code> sobre <code>acao.destrutiva.fundo</code></th><td>4,50:1</td><td class="ok">5,59:1</td><td class="ok">7,01:1</td></tr>
+          <tr><th scope="row"><code>acao.destrutiva.texto</code> sobre <code>acao.destrutiva.fundo-hover</code></th><td>4,50:1</td><td class="ok">7,54:1</td><td class="ok">10,28:1</td></tr>
+          <tr><th scope="row"><code>agente.texto</code> sobre <code>agente.fundo</code></th><td>4,50:1</td><td class="ok">8,39:1</td><td class="ok">13,16:1</td></tr>
+          <tr><th scope="row"><code>simbolo.cor</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">6,42:1</td><td class="ok">7,22:1</td></tr>
+          <tr><th scope="row"><code>simbolo.cor</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">6,83:1</td><td class="ok">6,58:1</td></tr>
+          <tr><th scope="row"><code>simbolo.cor</code> sobre <code>fundo.sutil</code></th><td>3,00:1</td><td class="ok">5,97:1</td><td class="ok">5,27:1</td></tr>
+          <tr><th scope="row"><code>simbolo.agente</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">4,96:1</td><td class="ok">8,23:1</td></tr>
+          <tr><th scope="row"><code>simbolo.agente</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">5,28:1</td><td class="ok">7,50:1</td></tr>
+          <tr><th scope="row"><code>simbolo.agente</code> sobre <code>fundo.sutil</code></th><td>3,00:1</td><td class="ok">4,62:1</td><td class="ok">6,01:1</td></tr>
+          <tr><th scope="row"><code>simbolo.trava</code> sobre <code>fundo.base</code></th><td>3,00:1</td><td class="ok">5,25:1</td><td class="ok">7,01:1</td></tr>
+          <tr><th scope="row"><code>simbolo.trava</code> sobre <code>fundo.elevado</code></th><td>3,00:1</td><td class="ok">5,59:1</td><td class="ok">6,39:1</td></tr>
+          <tr><th scope="row"><code>simbolo.trava</code> sobre <code>fundo.sutil</code></th><td>3,00:1</td><td class="ok">4,89:1</td><td class="ok">5,12:1</td></tr>
+          <tr><th scope="row"><code>texto.principal</code> sobre <code>agente.fundo</code></th><td>4,50:1</td><td class="ok">15,21:1</td><td class="ok">15,40:1</td></tr>
+          <tr><th scope="row"><code>texto.link</code> sobre <code>agente.fundo</code></th><td>4,50:1</td><td class="ok">6,11:1</td><td class="ok">8,72:1</td></tr>
         </tbody>
       </table>
       </div>

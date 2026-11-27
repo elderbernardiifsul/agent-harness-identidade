@@ -1,10 +1,12 @@
-// Monta o conteúdo de cada arquivo de dist/ a partir da identidade carregada.
+// Monta os arquivos de dist/ que vêm dos tokens (CSS, JSON, módulo e amostra), a partir da identidade carregada.
 // Funções puras: recebem o resultado de carregar() e devolvem texto.
 import { ehAlias, nomeCss } from './tokens.mjs';
 import { emCss, AVISO } from './formato.mjs';
 import { amostra } from './amostra.mjs';
 
 export { AVISO };
+// O registro de saídas mora em saidas.mjs; daqui, para quem já importava o gerarTudo deste arquivo.
+export { gerarTudo, GERADORES } from './saidas.mjs';
 
 const declaracao = (t, valorResolvido) => {
   const v = ehAlias(t.valor) ? `var(${nomeCss(t.valor.slice(1, -1))})` : emCss(t.tipo, valorResolvido);
@@ -68,9 +70,26 @@ export default { nome, primitivos, temas };
 `;
 }
 
-/** { 'identidade.css': texto, ... } — tudo o que vai para dist/. */
-export function gerarTudo(id) {
-  if (id.erros.length > 0) throw new Error('tokens com erro:\n' + id.erros.join('\n'));
+// Os tipos do identidade.mjs (dist/identidade.d.mts), para quem usa TypeScript: cada nome de token como união literal, para o editor completar
+// e o compilador acusar um nome que não existe (ou que sumiu numa versão maior).
+export function tipos(id) {
+  const d = dados(id);
+  // Os nomes de token só têm minúsculas, dígitos, ponto e hífen (tokens.mjs): entram entre aspas simples sem escape.
+  const uniao = nomes => (nomes.length ? nomes.map(n => `\n  | '${n}'`).join('') : ' never');
+  return `// ${AVISO}
+export type NomePrimitivo =${uniao(Object.keys(d.primitivos))};
+export type NomeSemantico =${uniao(Object.keys(d.temas.claro))};
+export type Tema = 'claro' | 'escuro';
+export declare const nome: string;
+export declare const primitivos: Readonly<Record<NomePrimitivo, string | number>>;
+export declare const temas: Readonly<Record<Tema, Readonly<Record<NomeSemantico, string>>>>;
+declare const identidade: { nome: typeof nome; primitivos: typeof primitivos; temas: typeof temas };
+export default identidade;
+`;
+}
+
+/** O gerador dos tokens: { 'identidade.css': texto, ... }. O registro de todas as saídas fica em saidas.mjs. */
+export function tokens(id) {
   return {
     'amostra.html': amostra(id, dados(id)),
     'identidade.css': css(id),
