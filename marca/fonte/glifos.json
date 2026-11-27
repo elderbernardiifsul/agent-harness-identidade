@@ -2434,7 +2434,7 @@
  "licenca": {
   "avisos": [
    "Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)",
-   "Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries."
+   "© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries."
   ],
   "texto": "Os contornos, os avanços e as métricas deste atlas são derivados da Open Sans e da fonte monoespaçada de dist/fontes/, e o atlas é distribuído sob a SIL Open Font License 1.1, cujo texto está em dist/fontes/. É obra derivada das fontes, não uma fonte, e não usa o nome reservado da monoespaçada. Os avisos de copyright das duas fontes vão em avisos."
  },

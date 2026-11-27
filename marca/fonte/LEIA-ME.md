@@ -12,6 +12,6 @@ Os contornos, os avanços e as métricas de `glifos.json` são derivados da Open
 Os avisos de copyright das duas fontes, como os autores os escreveram (também no campo `licenca.avisos` do atlas):
 
 - Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
-- Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.
+- © 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
 
 Os SVG de `dist/marca/` que levam a palavra ou a sigla (logotipo e sigla) usam esse contorno. O porquê está em `docs/fontes.md` e nas decisões 21 e 26 de `docs/decisoes.md`.

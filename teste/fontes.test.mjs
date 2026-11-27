@@ -6,8 +6,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { carregar } from '../geradores/lib/carregar.mjs';
-import { FONTES, COMMIT_DAS_FONTES, FAIXA_LATINA, fontesCss } from '../geradores/fontes.mjs';
-import { urlDe, comandos, faltando, interpretador, ambienteDoFontTools, cacheDaMaquina, noCache } from '../ferramentas/vendorizar-fontes.mjs';
+import zlib from 'node:zlib';
+import { FONTES, LICENCAS, COMMIT_DAS_FONTES, ADOBE, FAIXA_LATINA, fontesCss } from '../geradores/fontes.mjs';
+import { urlDe, comandos, faltando, interpretador, ambienteDoFontTools, cacheDaMaquina, noCache, sha256, blobDoGit } from '../ferramentas/vendorizar-fontes.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const id = carregar(RAIZ);
@@ -20,18 +21,31 @@ test('a lista das fontes: quatro arquivos, pesos que existem nos tokens, licenç
     assert.ok(pesos.includes(f.peso), `${f.arquivo}: peso ${f.peso} fora de fonte.peso.*`);
     assert.equal(f.eixos.wght, f.peso, `${f.arquivo}: a instância é a do peso`);
   }
-  for (const f of FONTES) assert.match(f.origem, /^ofl\/[a-z]+\/[A-Za-z]+\[[a-z,]+\]\.ttf$/);
+  for (const f of FONTES.filter(x => !x.inteira)) {
+    assert.match(f.origem, /^ofl\/[a-z]+\/[A-Za-z]+\[[a-z,]+\]\.ttf$/);
+    assert.deepEqual([f.repositorio, f.commit], ['google/fonts', COMMIT_DAS_FONTES]);
+  }
   assert.deepEqual([...new Set(FONTES.map(f => f.licenca))], ['OFL-open-sans.txt', 'OFL-source-code-pro.txt']);
-  assert.match(COMMIT_DAS_FONTES, /^[0-9a-f]{40}$/);
+  assert.deepEqual(Object.keys(LICENCAS), ['OFL-open-sans.txt', 'OFL-source-code-pro.txt']);
+  for (const f of FONTES) assert.deepEqual([LICENCAS[f.licenca].repositorio, LICENCAS[f.licenca].commit], [f.repositorio, f.commit], `${f.licenca}: do mesmo commit da fonte`);
+  for (const commit of [COMMIT_DAS_FONTES, ADOBE.commit]) assert.match(commit, /^[0-9a-f]{40}$/);
   assert.match(FAIXA_LATINA, /^U\+0000-00FF,/);
 });
 
-// A OFL da Source Code Pro reserva o nome "Source": versão modificada (instância, subconjunto) não pode usá-lo
-// (OFL-FAQ 2.6 a 2.8). Por isso ela vai inteira, a fonte variável do google/fonts só convertida para WOFF2.
-test('a monoespaçada vai inteira: sem instância, sem subconjunto, com a faixa do eixo wght', () => {
+// A OFL da Source Code Pro reserva o nome "Source": versão modificada (instância, subconjunto, conversão que não se
+// prova sem perda) não pode usá-lo (OFL-FAQ 2.2.1 e 2.6 a 2.8). Por isso ela vai como a Adobe a publica: o WOFF2
+// variável do repositório dela, num commit fixado, copiado byte a byte.
+test('a monoespaçada é o WOFF2 da Adobe: commit fixado do ramo release, sem instância, com o sha256 do arquivo', () => {
   const inteiras = FONTES.filter(f => f.inteira);
   assert.deepEqual(inteiras.map(f => f.familia), ['Source Code Pro']);
   const [mono] = inteiras;
+  assert.deepEqual(ADOBE, { repositorio: 'adobe-fonts/source-code-pro', ramo: 'release', commit: mono.commit });
+  assert.equal(mono.repositorio, 'adobe-fonts/source-code-pro');
+  assert.equal(mono.origem, 'WOFF2/VF/SourceCodeVF-Upright.ttf.woff2', 'a variável vertical (não a itálica), com contorno TrueType');
+  assert.match(mono.sha256, /^[0-9a-f]{64}$/);
+  assert.match(mono.blob, /^[0-9a-f]{40}$/);
+  assert.deepEqual(LICENCAS[mono.licenca], { repositorio: ADOBE.repositorio, commit: ADOBE.commit, origem: 'LICENSE.md', sha256: LICENCAS[mono.licenca].sha256 });
+  assert.match(LICENCAS[mono.licenca].sha256, /^[0-9a-f]{64}$/);
   assert.equal(mono.eixos, null, 'sem instância');
   assert.deepEqual(mono.faixa, [200, 900]);
   for (const p of ['regular', 'semibold', 'bold']) {
@@ -75,6 +89,10 @@ test('fontes.css recusa quando uma fonte da lista não é o primeiro nome de nen
 test('vendorizar: URL com colchetes codificados, comandos do instancer e do subconjunto', () => {
   assert.equal(urlDe('ofl/opensans/OpenSans[wdth,wght].ttf', 'abc'),
     'https://raw.githubusercontent.com/google/fonts/abc/ofl/opensans/OpenSans%5Bwdth,wght%5D.ttf');
+  assert.equal(urlDe('WOFF2/VF/SourceCodeVF-Upright.ttf.woff2', 'abc', 'adobe-fonts/source-code-pro'),
+    'https://raw.githubusercontent.com/adobe-fonts/source-code-pro/abc/WOFF2/VF/SourceCodeVF-Upright.ttf.woff2');
+  assert.equal(path.basename(noCache('/c', 'LICENSE.md', ADOBE.commit)), `${ADOBE.commit.slice(0, 12)}-LICENSE.md`);
+  assert.equal(path.basename(noCache('/c', 'ofl/opensans/OFL.txt')), `${COMMIT_DAS_FONTES.slice(0, 12)}-ofl_opensans_OFL.txt`);
   const f = FONTES.find(x => x.arquivo === 'open-sans-700.woff2');
   const [instancia, subconjunto] = comandos(f, '/c/OpenSans.ttf', '/s/open-sans-700.woff2', '/c/open-sans-700.ttf');
   assert.deepEqual(instancia.slice(0, 4), ['python3', '-m', 'fontTools.varLib.instancer', '/c/OpenSans.ttf']);
@@ -85,11 +103,14 @@ test('vendorizar: URL com colchetes codificados, comandos do instancer e do subc
   }
 });
 
-test('vendorizar: a monoespaçada só passa para WOFF2, sem instância, sem subconjunto e sem transformar o glyf', () => {
+test('vendorizar: a monoespaçada não passa pelo fontTools (nenhum comando: é copiada como veio)', () => {
   const mono = FONTES.find(x => x.inteira);
-  const argvs = comandos(mono, '/c/SourceCodePro.ttf', '/s/source-code-pro.woff2', '/c/nao-usado.ttf');
-  assert.deepEqual(argvs, [['python3', '-m', 'fontTools.ttLib.woff2', 'compress', '--no-glyf-transform', '-o', '/s/source-code-pro.woff2', '/c/SourceCodePro.ttf']]);
-  assert.ok(argvs.flat().every(a => !/instancer|subset/.test(a)));
+  assert.deepEqual(comandos(mono, '/c/SourceCodeVF.woff2', '/s/source-code-pro.woff2', '/c/nao-usado.ttf'), []);
+});
+
+test('vendorizar: o sha256 e o id do git de um conteúdo', () => {
+  assert.equal(sha256(Buffer.from('abc')), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+  assert.equal(blobDoGit(Buffer.from('')), 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391', 'o blob vazio do git');
 });
 
 test('vendorizar: o interpretador é o que existe no PATH (python3, python ou py), e os comandos o usam', () => {
@@ -140,49 +161,59 @@ test('vendorizar: a data gravada pelo fontTools é fixa, para o WOFF2 sair igual
   assert.equal(ambienteDoFontTools({ PATH: '/x' }).PATH, '/x');
 });
 
-// A prova de que a monoespaçada não foi modificada: descomprimir o WOFF2 e comparar cada tabela com o TTF de origem do
-// cache. O WOFF2 tem três diferenças que a conversão exige e que não mudam o que a fonte faz: o DSIG vazio (sem
-// assinatura nenhuma) cai, porque todo codificador WOFF2 o tira; a tabela head ganha o bit 11 de flags ("lossless",
-// convertida) e o checkSumAdjustment recalculado, sem o DSIG. Sem o fontTools ou sem o cache, pula.
-const COMPARAR = `
-import json, struct, sys
-from fontTools.ttLib import TTFont
-orig, conv = TTFont(sys.argv[1]), TTFont(sys.argv[2])
-o, c = orig.reader, conv.reader
-ho, hc = bytes(o["head"]), bytes(c["head"])
-flags = lambda h: struct.unpack(">H", h[16:18])[0]
-print(json.dumps({
-  "flavor": conv.flavor,
-  "faltam": sorted(set(o.keys()) - set(c.keys())),
-  "sobram": sorted(set(c.keys()) - set(o.keys())),
-  "diferentes": sorted(t for t in o.keys() if t in c.keys() and t != "head" and o[t] != c[t]),
-  "headFora": ho[:8] + ho[12:16] + ho[18:] == hc[:8] + hc[12:16] + hc[18:],
-  "flagsOrig": flags(ho), "flagsConv": flags(hc),
-  "assinaturas": orig["DSIG"].usNumSigs if "DSIG" in orig else None,
-  "transformacoes": {t: c.tables[t].transformVersion for t in ("glyf", "loca", "hmtx")},
-  "glifos": [orig["maxp"].numGlyphs, conv["maxp"].numGlyphs],
-  "eixos": [[a.axisTag, a.minValue, a.defaultValue, a.maxValue] for a in conv["fvar"].axes],
-}))
-`;
-
-test('a monoespaçada de dist/fontes é a fonte de origem sem modificação: cada tabela igual, byte a byte', t => {
+// A prova de que a monoespaçada não foi modificada: o arquivo de dist/fontes tem o sha256 registrado para o arquivo da
+// Adobe no commit fixado, e o mesmo id do git que o git ls-tree do repositório dela mostra. A licença, idem. Conferir
+// que o registro é o do arquivo da Adobe pede o download: sem o cache do vendorizar, essa parte pula.
+test('a monoespaçada e a licença dela em dist/fontes são os arquivos da Adobe, byte a byte', t => {
   const mono = FONTES.find(x => x.inteira);
-  const origem = noCache(cacheDaMaquina(), mono.origem);
-  if (!fs.existsSync(origem)) return t.skip(`sem ${origem}: rode node ferramentas/vendorizar-fontes.mjs`);
-  const python = interpretador();
-  if (!python || spawnSync(python, ['-c', 'import fontTools.ttLib.woff2, brotli']).status !== 0) {
-    return t.skip('sem Python com o fontTools e o brotli: rode este teste numa máquina com a ferramenta');
+  const woff2 = fs.readFileSync(path.join(RAIZ, 'dist/fontes', mono.arquivo));
+  assert.equal(sha256(woff2), mono.sha256, `${mono.arquivo}: sha256 do ${mono.origem} da Adobe`);
+  assert.equal(blobDoGit(woff2), mono.blob, `${mono.arquivo}: o blob do git no commit ${mono.commit}`);
+  const licenca = LICENCAS[mono.licenca];
+  const texto = fs.readFileSync(path.join(RAIZ, 'dist/fontes', mono.licenca));
+  assert.equal(sha256(texto), licenca.sha256, `${mono.licenca}: sha256 do LICENSE.md da Adobe`);
+  assert.match(texto.toString('utf8'), /^© 2023 Adobe .*Reserved Font Name 'Source'.*\r\n/, 'o aviso da Adobe, com o CRLF de lá');
+  const noCacheDaMaquina = [[mono, woff2], [licenca, texto]].map(([o, dados]) => [noCache(cacheDaMaquina(), o.origem, o.commit), dados]);
+  const faltam = noCacheDaMaquina.filter(([c]) => !fs.existsSync(c)).map(([c]) => c);
+  if (faltam.length) return t.skip(`sem ${faltam.join(' e ')}: rode node ferramentas/vendorizar-fontes.mjs`);
+  for (const [cache, dados] of noCacheDaMaquina) assert.ok(fs.readFileSync(cache).equals(dados), `${cache}: o download e o de dist/fontes, byte a byte`);
+});
+
+/** As tabelas de um WOFF2 (só a leitura de que o teste precisa: o diretório e o fluxo brotli, sem tabela transformada). */
+function tabelasDoWoff2(dados) {
+  assert.equal(dados.toString('latin1', 0, 4), 'wOF2');
+  const numero = dados.readUInt16BE(12);
+  const comprimido = dados.readUInt32BE(20);
+  const TAGS = ['cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2', 'post', 'cvt ', 'fpgm', 'glyf', 'loca', 'prep', 'CFF ', 'VORG', 'EBDT',
+    'EBLC', 'gasp', 'hdmx', 'kern', 'LTSH', 'PCLT', 'VDMX', 'vhea', 'vmtx', 'BASE', 'GDEF', 'GPOS', 'GSUB', 'EBSC', 'JSTF', 'MATH', 'CBDT',
+    'CBLC', 'COLR', 'CPAL', 'SVG ', 'sbix', 'acnt', 'avar', 'bdat', 'bloc', 'bsln', 'cvar', 'fdsc', 'feat', 'fmtx', 'fvar', 'gvar', 'hsty',
+    'just', 'lcar', 'mort', 'morx', 'opbd', 'prop', 'trak', 'Zapf', 'Silf', 'Glat', 'Gloc', 'Feat', 'Sill'];
+  let p = 48;
+  const base128 = () => { let v = 0; for (;;) { const b = dados[p++]; v = v * 128 + (b & 127); if (!(b & 128)) return v; } };
+  const diretorio = [];
+  for (let i = 0; i < numero; i++) {
+    const flags = dados[p++];
+    const tag = (flags & 63) === 63 ? dados.toString('latin1', p, (p += 4)) : TAGS[flags & 63];
+    const versao = flags >> 6;
+    const tamanho = base128();
+    const transformada = ['glyf', 'loca'].includes(tag) ? versao !== 3 : versao !== 0;
+    diretorio.push({ tag, tamanho: transformada ? base128() : tamanho });
   }
-  const r = spawnSync(python, ['-I', '-c', COMPARAR, origem, path.join(RAIZ, 'dist/fontes', mono.arquivo)], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stderr);
-  const v = JSON.parse(r.stdout);
-  assert.equal(v.flavor, 'woff2');
-  assert.deepEqual(v.diferentes, [], 'toda tabela, fora a head, com os mesmos bytes');
-  assert.deepEqual(v.sobram, []);
-  assert.deepEqual(v.faltam, v.assinaturas === 0 ? ['DSIG'] : [], 'só o DSIG vazio cai');
-  assert.ok(v.headFora, 'head igual, fora o checkSumAdjustment e as flags');
-  assert.equal(v.flagsConv, v.flagsOrig | (1 << 11), 'flags: só o bit 11 (convertida sem perda)');
-  assert.deepEqual(v.transformacoes, { glyf: 3, loca: 3, hmtx: 0 }, 'glyf e loca guardados como estão (transformação nula)');
-  assert.equal(v.glifos[0], v.glifos[1]);
-  assert.deepEqual(v.eixos.map(([eixo, min, , max]) => [eixo, min, max]), [['wght', ...mono.faixa]], 'a faixa de FONTES é a do fvar');
+  const fluxo = zlib.brotliDecompressSync(dados.subarray(p, p + comprimido));
+  const tabelas = {};
+  let inicio = 0;
+  for (const { tag, tamanho } of diretorio) { tabelas[tag] = fluxo.subarray(inicio, inicio + tamanho); inicio += tamanho; }
+  return tabelas;
+}
+
+// O font-weight do fontes.css é a faixa do eixo wght do arquivo: lida do fvar do WOFF2 de dist/fontes, só com o Node.
+test('a faixa de pesos da monoespaçada é a do eixo wght do fvar do arquivo', () => {
+  const mono = FONTES.find(x => x.inteira);
+  const { fvar } = tabelasDoWoff2(fs.readFileSync(path.join(RAIZ, 'dist/fontes', mono.arquivo)));
+  const inicio = fvar.readUInt16BE(4);
+  const eixos = Array.from({ length: fvar.readUInt16BE(8) }, (_, i) => {
+    const e = inicio + i * fvar.readUInt16BE(10);
+    return [fvar.toString('latin1', e, e + 4), fvar.readInt32BE(e + 4) / 65536, fvar.readInt32BE(e + 12) / 65536];
+  });
+  assert.deepEqual(eixos, [['wght', ...mono.faixa]]);
 });

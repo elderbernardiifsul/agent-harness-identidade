@@ -36,14 +36,14 @@ test('atlas: as duas fontes, do commit fixado, com as métricas', () => {
 
 // O atlas é obra derivada das duas fontes (o contorno delas), sob a OFL: leva o aviso de copyright de cada uma, palavra
 // por palavra, e não leva o nome reservado da monoespaçada como nome seu (a chave e a origem são neutras).
-const AVISOS = ['OFL-open-sans.txt', 'OFL-source-code-pro.txt'].map(l => fs.readFileSync(path.join(RAIZ, 'dist/fontes', l), 'utf8').split('\n')[0]);
+const AVISOS = ['OFL-open-sans.txt', 'OFL-source-code-pro.txt'].map(l => fs.readFileSync(path.join(RAIZ, 'dist/fontes', l), 'utf8').split(/\r?\n/)[0]);
 
 test('atlas: os avisos de copyright das duas fontes e a OFL, sem o nome reservado como nome do atlas', () => {
   assert.equal(typeof glifos.licenca?.texto, 'string');
   assert.match(glifos.licenca.texto, /SIL Open Font License 1\.1/);
   assert.match(glifos.licenca.texto, /dist\/fontes\//);
   assert.deepEqual(glifos.licenca.avisos, AVISOS, 'a primeira linha de cada OFL, sem mudar uma letra');
-  assert.ok(AVISOS[0].startsWith('Copyright 2020 The Open Sans Project Authors') && AVISOS[1].startsWith('Copyright 2010, 2012 Adobe Systems Incorporated'));
+  assert.ok(AVISOS[0].startsWith('Copyright 2020 The Open Sans Project Authors') && AVISOS[1].startsWith('© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name'));
   for (const chave of Object.keys(glifos.fontes)) assert.doesNotMatch(chave, /source/i, chave);
   assert.doesNotMatch(JSON.stringify(glifos.origem), /source/i, 'a origem não chama o atlas pelo nome reservado');
   assert.doesNotMatch(glifos.licenca.texto, /source/i);
