@@ -137,6 +137,12 @@ export function sigla({ texto, fonte, cores, partes, nome }) {
     + `<path fill="${corTexto}" d="${letras.d}"/></svg>\n`;
 }
 
+// A tinta mais alta e a mais baixa entre todos os glifos do atlas, em unidades da fonte (y para cima).
+function extremosDoAtlas(fonte) {
+  const caixas = Object.values(fonte.glifos).map(g => g.caixa).filter(Boolean);
+  return { alto: Math.max(...caixas.map(c => c[3])), baixo: Math.min(0, ...caixas.map(c => c[1])) };
+}
+
 /**
  * O logotipo: o símbolo (estado pessoa) à esquerda e o nome em uma linha, com o `espacamento` em em. Tudo é medido na
  * tinta do símbolo (de 1 a 15 na grade 16), não na caixa de 16: a tinta mede `alturaDoSimbolo` vezes a altura das
@@ -154,8 +160,12 @@ export function logotipo({ nome, fonte, cores, partes, proporcoes }) {
   const topoDaTinta = -maiuscula / 2 - tinta / 2;
   const medida = palavra(nome, fonte, { tamanho: TAMANHO_DO_LOGOTIPO, espacamento: proporcoes.espacamento });
   const inicio = margem + tinta * (1 + proporcoes.espaco) - medida.caixa[0];
-  const topo = Math.min(topoDaTinta, medida.caixa[1]);
-  const fundo = Math.max(topoDaTinta + tinta, medida.caixa[3]);
+  // A altura vem da fonte, não do nome (a aplicação reserva o lugar pela altura): o fundo é o descendente mais baixo do
+  // atlas, haja ou não descendente no nome. O topo é o da tinta do símbolo; se uma letra do nome passa dele (a maiúscula
+  // acentuada, na Open Sans), o topo vai ao glifo mais alto do atlas, para não cortar o acento.
+  const extremos = extremosDoAtlas(fonte);
+  const topo = medida.caixa[1] < topoDaTinta ? Math.min(topoDaTinta, -extremos.alto * escala) : topoDaTinta;
+  const fundo = Math.max(topoDaTinta + tinta, -extremos.baixo * escala);
   const base = margem - topo;
   const altura = fundo - topo + 2 * margem;
   const largura = Math.max(margem + tinta, inicio + medida.caixa[2]) + margem;

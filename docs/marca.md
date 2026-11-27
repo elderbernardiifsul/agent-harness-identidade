@@ -53,9 +53,10 @@ As partes têm nome, para o CSS de quem põe o SVG inline (o livro, por exemplo)
 - **Logotipo**: o símbolo (estado pessoa) à esquerda e o nome em Open Sans Bold 700, espacamento −0,01 em, numa linha. Tudo se mede na tinta do símbolo, de 1 a 15 na grade (14/16 da caixa), e não na caixa de 16, que tem uma unidade vazia em volta:
   - a tinta do símbolo mede 1,25 vez a altura das maiúsculas e fica centrada nelas;
   - o espaço entre a tinta do símbolo e a tinta da primeira letra é metade da largura da tinta do símbolo;
-  - a margem do `viewBox` é a mesma nos quatro lados, uma unidade da grade do símbolo (1/14 da tinta), contada da tinta mais externa (o símbolo, a letra mais alta, o descendente, a última letra).
+  - a margem do `viewBox` é a mesma nos quatro lados, uma unidade da grade do símbolo (1/14 da tinta);
+  - a altura não depende do nome: em cima, a margem conta da tinta do símbolo; embaixo, do descendente mais baixo do atlas, mesmo num nome sem descendente. Só a largura muda com o nome (da última letra). Exceção: uma letra que passa do topo do símbolo (as maiúsculas acentuadas, na Open Sans) leva o topo ao glifo mais alto do atlas, para o acento não ser cortado; todo nome com ela tem essa outra altura.
 
-  O teste confere as três razões no `viewBox` e no `transform` gerados. A palavra fica em `texto.principal`. Arquivos: `logotipo.svg`, `logotipo-negativo.svg`, `logotipo-mono.svg`. Os parâmetros ficam em `marca/marca.json`; o nome, em `identidade.config.json`.
+  O teste confere as três razões e a altura fixa no `viewBox` e no `transform` gerados. A palavra fica em `texto.principal`. Arquivos: `logotipo.svg`, `logotipo-negativo.svg`, `logotipo-mono.svg`. Os parâmetros ficam em `marca/marca.json`; o nome, em `identidade.config.json`.
 - **Respiro**: em volta do símbolo e do logotipo, livre de outro elemento, no mínimo a largura de um braço de canto: 5 unidades da grade, cerca de um terço do símbolo.
 - **Redução mínima**: o símbolo e o favicon, 16 px; o logotipo, 24 px de altura.
 

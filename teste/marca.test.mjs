@@ -241,6 +241,29 @@ test('logotipo: "Baia Harness" composto com o atlas de verdade cabe no viewBox, 
   assert.ok(sb.x0 > 0 && sb.y0 > 0 && sb.y1 < altura, 'a tinta do símbolo dentro do viewBox');
 });
 
+// A aplicação reserva o lugar do logotipo pela altura (decisão 19): a altura vem da fonte, não do nome. O fundo é o do
+// descendente mais baixo do atlas, haja ou não descendente no nome; o topo é o da tinta do símbolo.
+test('logotipo: a altura não depende do nome; só a largura muda', () => {
+  const comNome = nome => medidasDoLogotipo(logotipo({ nome, fonte: glifos.fontes['open-sans-700'], cores: CORES, partes, proporcoes: marcaJson.logotipo }));
+  const [agent, baia, aaaa] = ['Agent Harness', 'Baia Harness', 'aaaa'].map(comNome);
+  assert.equal(baia.altura, agent.altura, '"Baia Harness" (sem descendente) e "Agent Harness" (com o g)');
+  assert.equal(aaaa.altura, agent.altura, '"aaaa" (só altura de x)');
+  assert.ok(aaaa.largura < baia.largura && baia.largura < agent.largura, `larguras ${aaaa.largura}, ${baia.largura}, ${agent.largura}`);
+});
+
+// A maiúscula acentuada passa do topo da tinta do símbolo. Cortar o acento não pode: com ela no nome, o topo sobe até o
+// glifo mais alto do atlas, e a altura continua uma só para todos esses nomes.
+test('logotipo: com maiúscula acentuada, o topo vai ao glifo mais alto do atlas, sem cortar tinta', () => {
+  const comNome = nome => medidasDoLogotipo(logotipo({ nome, fonte: glifos.fontes['open-sans-700'], cores: CORES, partes, proporcoes: marcaJson.logotipo }));
+  const padrao = comNome('Agora');
+  const [agora, otica] = ['Ágora', 'Ótica Ü'].map(comNome);
+  assert.ok(agora.altura > padrao.altura, `${agora.altura} > ${padrao.altura}`);
+  assert.equal(otica.altura, agora.altura);
+  for (const m of [agora, otica]) {
+    for (const [x, y] of pontos(m.d)) assert.ok(x >= 0 && x <= m.largura && y >= 0 && y <= m.altura, `ponto (${x}, ${y}) fora do viewBox`);
+  }
+});
+
 test('ícones: o ladrilho de 32 com o símbolo dentro da zona segura; favicon em coordenadas inteiras; mono vazado', () => {
   const c = { ladrilho: '#204060', simbolo: '#ffffff' };
   const any = icone({ cores: c, partes, nome: 'Baia Harness' });
