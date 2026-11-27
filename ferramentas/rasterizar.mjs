@@ -154,4 +154,6 @@ function principal() {
   console.log(`rasterizado com ${r.nome}: ${[...PNGS.map(p => p.arquivo), ICO.arquivo].join(', ')} e o png.json.`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) principal();
+// Chamada direta, também por um caminho com link simbólico (no macOS, /var é link para /private/var).
+const chamadaDireta = () => { try { return fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); } catch { return false; } };
+if (process.argv[1] && chamadaDireta()) principal();

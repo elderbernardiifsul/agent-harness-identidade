@@ -195,7 +195,9 @@ async function principal() {
   return 0;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Chamada direta, também por um caminho com link simbólico (no macOS, /var é link para /private/var).
+const chamadaDireta = () => { try { return fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); } catch { return false; } };
+if (process.argv[1] && chamadaDireta()) {
   try {
     process.exitCode = await principal();
   } catch (e) {

@@ -8,11 +8,13 @@ import { carregar } from '../../geradores/lib/carregar.mjs';
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
+const CONFIG_VAZIA = fileURLToPath(new URL('./gitconfig-vazio', import.meta.url));
 const ENV_GIT = {
   ...process.env,
   GIT_AUTHOR_NAME: 'Teste', GIT_AUTHOR_EMAIL: 'teste@exemplo.invalid',
   GIT_COMMITTER_NAME: 'Teste', GIT_COMMITTER_EMAIL: 'teste@exemplo.invalid',
-  GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: os.devNull,
+  // Um arquivo vazio, e não os.devNull: o git do Windows não abre o \\.\nul como configuração.
+  GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: CONFIG_VAZIA,
 };
 
 export function rodar(cmd, args, cwd) {

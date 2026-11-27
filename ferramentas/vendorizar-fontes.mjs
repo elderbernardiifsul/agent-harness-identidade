@@ -16,7 +16,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { FONTES, LICENCAS, COMMIT_DAS_FONTES, FAIXA_LATINA } from '../geradores/fontes.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -181,4 +181,6 @@ async function principal() {
   console.log(`fontes em ${path.relative(process.cwd(), saida) || '.'}: ${FONTES.length} WOFF2, ${Object.keys(LICENCAS).length} licenças e o LEIA-ME.md.`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await principal();
+// Chamada direta, também por um caminho com link simbólico (no macOS, /var é link para /private/var).
+const chamadaDireta = () => { try { return fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); } catch { return false; } };
+if (process.argv[1] && chamadaDireta()) await principal();

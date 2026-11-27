@@ -136,4 +136,6 @@ function principal(argv) {
   return 1;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = principal(process.argv.slice(2));
+// Chamada direta, também por um caminho com link simbólico (no macOS, /var é link para /private/var).
+const chamadaDireta = () => { try { return fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); } catch { return false; } };
+if (process.argv[1] && chamadaDireta()) process.exitCode = principal(process.argv.slice(2));
