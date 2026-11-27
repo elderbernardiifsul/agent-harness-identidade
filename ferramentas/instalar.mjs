@@ -59,7 +59,8 @@ function origemLocal(dir) {
   return abs;
 }
 
-const real = p => { try { return fs.realpathSync(p); } catch { return path.resolve(p); } };
+// .native: no Windows, expande nomes curtos (RUNNER~1) da pasta temporária; o git devolve o nome longo.
+const real = p => { try { return fs.realpathSync.native(p); } catch { return path.resolve(p); } };
 
 // Sem --origem: o clone do modelo onde este arquivo está, mas só se for mesmo o modelo
 // (<raiz>/ferramentas/instalar.mjs, com geradores/). Uma cópia dentro da aplicação apontaria

@@ -155,5 +155,5 @@ function principal() {
 }
 
 // Chamada direta, também por um caminho com link simbólico (no macOS, /var é link para /private/var).
-const chamadaDireta = () => { try { return fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url); } catch { return false; } };
+const chamadaDireta = () => { try { return fs.realpathSync.native(process.argv[1]) === fs.realpathSync.native(fileURLToPath(import.meta.url)); } catch { return false; } };
 if (process.argv[1] && chamadaDireta()) principal();
