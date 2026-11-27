@@ -149,20 +149,20 @@ test('palavra: avanço, kerning e espacamento; caixa em coordenadas de tela; car
 });
 
 test('símbolo: os quatro estados pela forma, nas cores do tema ou em currentColor, sem fundo', () => {
-  const livre = simbolo({ estado: 'livre', cores: CORES, partes, nome: 'Agent Harness' });
+  const livre = simbolo({ estado: 'livre', cores: CORES, partes, nome: 'Baia Harness' });
   assert.match(livre, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 16 16" role="img">/);
   assert.equal((livre.match(/<path /g) || []).length, 1);
   assert.ok(livre.includes(`<path class="ah-moldura" fill="${CORES.cor}" fill-rule="evenodd" d="${partes.cantos}"/>`));
-  const pessoa = simbolo({ estado: 'pessoa', cores: CORES, partes, nome: 'Agent Harness' });
+  const pessoa = simbolo({ estado: 'pessoa', cores: CORES, partes, nome: 'Baia Harness' });
   assert.ok(pessoa.includes(`<path class="ah-peca" fill="${CORES.cor}" d="${partes.pessoa}"/>`));
-  const agente = simbolo({ estado: 'agente', cores: CORES, partes, nome: 'Agent Harness' });
+  const agente = simbolo({ estado: 'agente', cores: CORES, partes, nome: 'Baia Harness' });
   assert.ok(agente.includes(`<path class="ah-peca" fill="${CORES.agente}" d="${partes.agente}"/>`));
   assert.ok(agente.includes(`fill="${CORES.cor}" fill-rule="evenodd" d="${partes.cantos}"`));
-  const trava = simbolo({ estado: 'trava', cores: CORES, partes, nome: 'Agent Harness' });
+  const trava = simbolo({ estado: 'trava', cores: CORES, partes, nome: 'Baia Harness' });
   assert.ok(trava.includes(`<path class="ah-moldura" fill="${CORES.trava}" fill-rule="evenodd" d="${partes.moldura}"/>`));
   assert.ok(trava.includes(`<path class="ah-peca" fill="${CORES.cor}" d="${partes.pessoa}"/>`));
   assert.ok(!trava.includes(partes.cantos), 'a moldura entra no lugar dos cantos');
-  const mono = simbolo({ estado: 'agente', cores: 'currentColor', partes, nome: 'Agent Harness' });
+  const mono = simbolo({ estado: 'agente', cores: 'currentColor', partes, nome: 'Baia Harness' });
   assert.doesNotMatch(mono, /#[0-9a-f]{6}/);
   assert.equal((mono.match(/fill="currentColor"/g) || []).length, 2);
   for (const s of [livre, pessoa, agente, trava, mono]) assert.doesNotMatch(s, /<rect/);
@@ -170,7 +170,7 @@ test('símbolo: os quatro estados pela forma, nas cores do tema ou em currentCol
 });
 
 test('sigla: colchetes da moldura alongada, as letras centradas, largura pinada', () => {
-  const s = sigla({ texto: 'ah', fonte: FONTE_TESTE, cores: CORES, partes, nome: 'Agent Harness' });
+  const s = sigla({ texto: 'ah', fonte: FONTE_TESTE, cores: CORES, partes, nome: 'Baia Harness' });
   assert.match(s, /viewBox="0 0 28 16"/);
   assert.ok(s.includes(`<path fill="${CORES.cor}" d="${partes.colchetes}"/>`));
   assert.ok(s.includes(`<path fill="${CORES.cor}" transform="matrix(-1 0 0 1 28 0)" d="${partes.colchetes}"/>`));
@@ -178,7 +178,7 @@ test('sigla: colchetes da moldura alongada, as letras centradas, largura pinada'
 });
 
 test('sigla: a linha de base é fixa, com a altura das maiúsculas centrada em 8; letra com descendente não sobe', () => {
-  const letras = t => sigla({ texto: t, fonte: FONTE_TESTE, cores: CORES, partes, nome: 'Agent Harness' }).match(/<path fill="#101010" d="([^"]+)"/)[1];
+  const letras = t => sigla({ texto: t, fonte: FONTE_TESTE, cores: CORES, partes, nome: 'Baia Harness' }).match(/<path fill="#101010" d="([^"]+)"/)[1];
   // O "a" vai de 0 a 50 na fonte: o primeiro M dele está na linha de base, 8 + 70 · 0,11 / 2 = 11,85.
   assert.equal(letras('ah').split(' ').slice(0, 2).join(' '), 'M7.95 11.85H13.45V6.35H7.95Z');
   assert.equal(letras('ag').split(' ').slice(0, 2).join(' '), 'M7.95 11.85H13.45V6.35H7.95Z', 'o "a" de "ag" na mesma linha de base do de "ah"');
@@ -232,8 +232,8 @@ test('logotipo: medido na tinta do símbolo: 1,25 maiúscula, espaço de meia ti
   assert.match(l, /<title>AB<\/title>/);
 });
 
-test('logotipo: "Agent Harness" composto com o atlas de verdade cabe no viewBox, com a margem em volta', () => {
-  const l = logotipo({ nome: 'Agent Harness', fonte: glifos.fontes['open-sans-700'], cores: CORES, partes, proporcoes: marcaJson.logotipo });
+test('logotipo: "Baia Harness" composto com o atlas de verdade cabe no viewBox, com a margem em volta', () => {
+  const l = logotipo({ nome: 'Baia Harness', fonte: glifos.fontes['open-sans-700'], cores: CORES, partes, proporcoes: marcaJson.logotipo });
   const { largura, altura, d, simbolo: sb } = medidasDoLogotipo(l);
   for (const [x, y] of pontos(d)) {
     assert.ok(x >= 0 && x <= largura && y >= 0 && y <= altura, `ponto (${x}, ${y}) fora do viewBox 0 0 ${largura} ${altura}`);
@@ -243,29 +243,29 @@ test('logotipo: "Agent Harness" composto com o atlas de verdade cabe no viewBox,
 
 test('ícones: o ladrilho de 32 com o símbolo dentro da zona segura; favicon em coordenadas inteiras; mono vazado', () => {
   const c = { ladrilho: '#204060', simbolo: '#ffffff' };
-  const any = icone({ cores: c, partes, nome: 'Agent Harness' });
+  const any = icone({ cores: c, partes, nome: 'Baia Harness' });
   assert.match(any, /viewBox="0 0 32 32"/);
   assert.ok(any.includes(`<rect width="32" height="32" rx="7" fill="${c.ladrilho}"/>`));
   assert.ok(any.includes(`<g transform="translate(6 6) scale(1.25)" fill="${c.simbolo}">`));
-  const maskable = iconeMaskable({ cores: c, partes, nome: 'Agent Harness' });
+  const maskable = iconeMaskable({ cores: c, partes, nome: 'Baia Harness' });
   assert.ok(maskable.includes(`<rect width="32" height="32" fill="${c.ladrilho}"/>`));
   // A peça vai de 1 a 15 na grade; com translate(6 6) scale(1.25), o canto mais distante fica a 12,37 do centro.
   const [, tx, ty, s] = maskable.match(/translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)/).map(Number);
   const longe = Math.hypot(tx + 1 * s - 16, ty + 1 * s - 16);
   assert.ok(longe <= 0.4 * 32, `canto a ${longe.toFixed(2)} do centro, fora do círculo de 80 %`);
-  const fav = favicon({ cores: c, partes, nome: 'Agent Harness' });
+  const fav = favicon({ cores: c, partes, nome: 'Baia Harness' });
   assert.match(fav, /viewBox="0 0 16 16"/);
   // rx 1.5: com rx 3, o arco passa a 0,12 do canto do L, e o canto branco encosta no arredondamento (decisão 24).
   assert.ok(fav.includes(`<rect width="16" height="16" rx="1.5" fill="${c.ladrilho}"/>`));
   assert.ok(!/transform/.test(fav), 'o favicon usa a grade nativa');
   for (const [, d] of fav.matchAll(/ d="([^"]+)"/g)) assert.doesNotMatch(d, /\./, 'coordenadas inteiras a 16 px');
-  const mono = iconeMono({ partes, nome: 'Agent Harness' });
+  const mono = iconeMono({ partes, nome: 'Baia Harness' });
   assert.ok(mono.includes('<mask id="ah-icone-mono-vazado"'));
   assert.ok(mono.includes('fill="currentColor" mask="url(#ah-icone-mono-vazado)"'));
 });
 
 // Uma identidade de teste com os tokens que a marca lê (simbolo.* entram com a frente motor).
-function idDeTeste(nome = 'Agent Harness') {
+function idDeTeste(nome = 'Baia Harness') {
   const tema = (cor, agente, trava, texto) => new Map([['simbolo.cor', cor], ['simbolo.agente', agente], ['simbolo.trava', trava], ['texto.principal', texto]]);
   return {
     config: { nome },
@@ -305,7 +305,7 @@ test('saidasDaMarca: os 22 arquivos, cores só dos tokens, tema escuro no negati
   assert.ok(saidas['marca/sigla-negativo.svg'].includes(`fill="${id.valores.escuro.get('texto.principal')}"`), '"ah" no texto.principal do escuro');
   assert.ok(!saidas['marca/sigla-negativo.svg'].includes(id.valores.claro.get('texto.principal')));
   assert.ok(saidas['marca/icone.svg'].includes(`fill="${id.valores.claro.get('simbolo.cor')}"`), 'o ladrilho na cor do símbolo');
-  assert.match(saidas['marca/logotipo.svg'], /<title>Agent Harness<\/title>/);
+  assert.match(saidas['marca/logotipo.svg'], /<title>Baia Harness<\/title>/);
   for (const nome of ARQUIVOS.filter(a => a.includes('-mono'))) assert.doesNotMatch(saidas[nome], /#[0-9a-f]{3,8}\b/, nome);
 });
 
@@ -512,6 +512,22 @@ test('o logotipo e o título de cada SVG da marca são o nome de identidade.conf
 test('o nome da marca não é o da instituição do manual', () => {
   assert.doesNotMatch(CONFIG.nome, /ifsul|instituto federal/i, 'o logotipo da instituição não entra (docs/marca.md); troque o nome em identidade.config.json');
   for (const arquivo of ARQUIVOS) assert.doesNotMatch(fs.readFileSync(path.join(RAIZ, 'dist', arquivo), 'utf8'), /ifsul/i, arquivo);
+});
+
+// A história do nome mora num lugar só, docs/marca.md; o README e o capítulo 1 do livro apontam para ela. Vale para a
+// marca do modelo: o grupo que troca a marca reescreve a história (docs/trocar-a-identidade.md, passo 8).
+test('a história do nome Baia Harness está em docs/marca.md, e o README e o capítulo 1 apontam para ela', t => {
+  if (CONFIG.nome !== 'Baia Harness') return t.skip(`a marca é "${CONFIG.nome}", não a do modelo`);
+  const ler = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
+  const marca = ler('docs/marca.md');
+  assert.match(marca.match(/^## .*$/m)?.[0] ?? '', /^## O nome e a mascote$/, 'a primeira seção de docs/marca.md');
+  const historia = marca.split(/^## O nome e a mascote$/m)[1].split(/^## /m)[0];
+  for (const [o, que] of [[/pelo pardo/, 'o pelo'], [/leão baio/, 'o puma'], [/onde cada animal fica/, 'o lugar'], [/termina em "ia"/, 'o fim da palavra'],
+    [/IFSul – Câmpus Passo Fundo/, 'a origem'], [/puma programadora/, 'a mascote'], [/"BAI-a"/, 'a pronúncia']]) {
+    assert.match(historia, o, `docs/marca.md, "O nome e a mascote": ${que}`);
+  }
+  assert.ok(ler('README.md').includes('](docs/marca.md#o-nome-e-a-mascote)'), 'o README aponta para a história');
+  assert.ok(ler('livro/capitulos/01-marca.html').includes('<code>docs/marca.md</code>'), 'o capítulo 1 aponta para a história');
 });
 
 function coresDoClaro() {

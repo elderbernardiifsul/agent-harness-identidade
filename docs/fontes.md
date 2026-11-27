@@ -1,6 +1,6 @@
 # Fontes da identidade de exemplo
 
-Consulta feita em 12/11/2026. Do IFSul, a identidade de exemplo usa só **valores** (cores e família tipográfica). O logotipo, a assinatura e os arquivos de marca do IFSul não estão neste repositório: a marca pertence ao IFSul e se usa a partir dos arquivos oficiais, conforme as regras do próprio IFSul. A marca do exemplo é a do Agent Harness ([marca.md](marca.md)), e as fontes embutidas estão na seção "Fontes embutidas", abaixo.
+Consulta feita em 12/11/2026. Do IFSul, a identidade de exemplo usa só **valores** (cores e família tipográfica). O logotipo, a assinatura e os arquivos de marca do IFSul não estão neste repositório: a marca pertence ao IFSul e se usa a partir dos arquivos oficiais, conforme as regras do próprio IFSul. A marca do exemplo é a do Baia Harness ([marca.md](marca.md)), e as fontes embutidas estão na seção "Fontes embutidas", abaixo.
 
 ## Fontes oficiais
 

@@ -1,5 +1,5 @@
 {
-  "nome": "Agent Harness",
+  "nome": "Baia Harness",
   "aviso": "Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar.",
   "primitivos": {
     "cor.verde.50": "#eef7f0",

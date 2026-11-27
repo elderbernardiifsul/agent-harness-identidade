@@ -1,4 +1,4 @@
-// A marca Agent Harness (direção Gabarito), composta em Node: símbolo nos quatro estados, sigla, logotipo e ícones.
+// A marca Baia Harness (direção Gabarito), composta em Node: símbolo nos quatro estados, sigla, logotipo e ícones.
 //
 // A dor: ícone de app, favicon e logotipo refeitos à mão em cada projeto, com tamanho e zona segura errados, e a
 // palavra do logotipo presa a uma ferramenta de fonte. Aqui tudo sai de três fontes, em texto puro:

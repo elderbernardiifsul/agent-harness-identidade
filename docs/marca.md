@@ -1,6 +1,22 @@
-# A marca Agent Harness
+# A marca Baia Harness
 
-O exemplo deste modelo traz uma marca própria, a do Agent Harness, nas cores e na fonte do manual do IFSul. O logotipo do IFSul não está aqui (é marca da instituição; veja [fontes.md](fontes.md)). Este documento diz como a marca é construída, o que se gera dela e como trocá-la.
+O exemplo deste modelo traz uma marca própria, a do Baia Harness, nas cores e na fonte do manual do IFSul. O logotipo do IFSul não está aqui (é marca da instituição; veja [fontes.md](fontes.md)). Este documento conta de onde vem o nome, diz como a marca é construída, o que se gera dela e como trocá-la.
+
+## O nome e a mascote
+
+Baia Harness é a marca do harness da disciplina de Programação Agêntica ([agent-harness](https://github.com/elderbernardiifsul/agent-harness)), um agent harness para equipes de agentes de código. Lê-se "BAI-a", como em "baia" de cavalo, não "Baía".
+
+A palavra "baia" junta três sentidos:
+
+- **o pelo:** no Rio Grande do Sul, baio (baia, no feminino) é o animal de pelo pardo, como o leão baio, nome gaúcho do puma;
+- **o lugar:** baia é o compartimento onde cada animal fica, e dá a ideia de organização e controle, o que o harness faz com as sessões de agente;
+- **o fim da palavra:** termina em "ia".
+
+A mascote é a Baia, uma puma programadora que segura as rédeas dos agentes para que sigam as determinações e cheguem aos objetivos. Ela é personagem; o sinal da marca continua o símbolo Gabarito, descrito abaixo.
+
+A Baia é do IFSul – Câmpus Passo Fundo, onde a disciplina acontece. A lembrança fica nesta história: o logotipo do IFSul não entra na marca.
+
+O nome anterior, Agent Harness, saiu porque colide com a marca registrada HARNESS, de uma empresa de software, e porque *agent harness* é termo técnico genérico; o termo continua na descrição, dizendo o que o projeto é.
 
 ## Conceito: o gabarito
 

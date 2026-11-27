@@ -1,5 +1,5 @@
 // Gerado por geradores/gerar.mjs a partir de tokens/. Não edite à mão: troque os tokens e rode npm run gerar.
-export const nome = "Agent Harness";
+export const nome = "Baia Harness";
 export const primitivos = {
   "cor.verde.50": "#eef7f0",
   "cor.verde.100": "#deefe1",

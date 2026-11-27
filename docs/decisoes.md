@@ -132,7 +132,7 @@ Acrescenta à decisão 9: o contrato com a aplicação deixa de ser só os nomes
 
 Por quê: a aplicação reserva lugar para o símbolo e o logotipo pelo tamanho e carrega arquivos pelo nome. Um `viewBox` que muda quebra o encaixe sem mudar nenhum token.
 
-## 20. Marca própria e fontes embutidas (27/11/2026)
+## 20. Marca própria e fontes embutidas (27/11/2026; o nome da marca substituído pela decisão 34)
 
 Substitui a 11. O exemplo passa a ter uma marca própria, a do Agent Harness (direção Gabarito), com símbolo, sigla, logotipo e ícones em `dist/marca/`, e as fontes embutidas em `dist/fontes/` (Open Sans 400, 600 e 700; Source Code Pro inteira, variável, pela decisão 26), com o `dist/fontes.css`. O logotipo e os arquivos de marca do IFSul continuam fora: pertencem à instituição ([fontes.md](fontes.md)).
 
@@ -230,3 +230,9 @@ Por quê: `npm test` e a geração não podem depender de ferramenta de sistema;
 Sem as peças de `dist/marca/`, `dist/fontes/` ou dos tokens de layout e duração, `npm run livro` sai com 1 e lista o que falta, com o próximo passo. `--rascunho` monta assim mesmo, com "peça ausente" no lugar. O cliente de exemplo é outro caso: o grupo pode apagar `exemplos/clientes/loja/`, e então o capítulo do cliente diz que segue sem o exemplo, e os testes que leem o exemplo (em `teste/clientes.test.mjs`, `teste/livro.test.mjs` e `teste/mudanca.test.mjs`) pulam e dizem por quê; se a pasta existe, o livro a lê e deriva pelas funções do motor (`lerCliente` e `derivarCliente`), e um contrato quebrado é erro. Os clientes de verdade, em `clientes/`, não quebram teste: cada pasta vira `dist/clientes/<slug>/`, e o teste confere só isso.
 
 Por quê: uma versão publicada não leva livro com buraco; quem só quer olhar o andamento tem o rascunho.
+
+## 34. A marca do exemplo se chama Baia Harness (27/11/2026)
+
+Substitui o nome da decisão 20: a marca do exemplo passa de Agent Harness a Baia Harness, e ganha uma mascote, a Baia (ordem do autor de 27/11). Ficam o símbolo Gabarito, a sigla `[ah]`, o comando `tools/ah` e os nomes dos repositórios (`agent-harness`, `agent-harness-identidade`); "agent harness" continua na descrição, como o que o projeto é. O nome muda só em `identidade.config.json`, e o logotipo se recompõe do atlas.
+
+Por quê: na seção "O nome e a mascote" de [marca.md](marca.md#o-nome-e-a-mascote).

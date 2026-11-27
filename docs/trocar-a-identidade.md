@@ -1,6 +1,6 @@
 # Trocar a identidade: passo a passo para o grupo
 
-O modelo vem com uma identidade de exemplo: a marca Agent Harness, nas cores e na fonte do manual do IFSul. Siga na ordem; cada passo termina com um comando que diz se deu certo.
+O modelo vem com uma identidade de exemplo: a marca Baia Harness, nas cores e na fonte do manual do IFSul. Siga na ordem; cada passo termina com um comando que diz se deu certo.
 
 ## 1. Clonar e rodar uma vez
 
@@ -43,7 +43,7 @@ Em `tokens/primitivos/cor.json`:
 
 ## 5. Ajustar os semânticos e os dois temas
 
-`tokens/semanticos/claro.json` e `escuro.json` dão o **papel** de cada cor (fundo, texto, ação, estado, interação, agente, símbolo). Em geral você só troca o **alvo** do alias (`"{cor.verde.700}"` → `"{cor.laranja.700}"`), não o nome. Os papéis que vieram com a marca Agent Harness:
+`tokens/semanticos/claro.json` e `escuro.json` dão o **papel** de cada cor (fundo, texto, ação, estado, interação, agente, símbolo). Em geral você só troca o **alvo** do alias (`"{cor.verde.700}"` → `"{cor.laranja.700}"`), não o nome. Os papéis que vieram com a marca Baia Harness:
 
 - `interacao.hover`, `.pressionado`, `.esqueleto`: fundos de linha, item de menu e bloco que carrega; aponte para os neutros vizinhos do fundo.
 - `acao.destrutiva.*`: apagar e cancelar de vez, que pode repetir na tela; `acao.destaque.*` aparece no máximo uma vez por tela.
@@ -64,7 +64,7 @@ Se a aplicação atende um cliente que quer aparecer nela (o logotipo no cabeça
 
 ## 6. Trocar a marca e as fontes
 
-O exemplo traz a marca Agent Harness ([marca.md](marca.md)). Para a do seu projeto:
+O exemplo traz a marca Baia Harness ([marca.md](marca.md)). Para a do seu projeto:
 
 - **Nome:** já trocado no passo 2. O logotipo se recompõe sozinho, com a palavra composta do atlas de glifos (`marca/fonte/glifos.json`). Se o nome tiver um caractere fora do atlas (fora do ASCII e das letras do português), o `npm run gerar` para e diz qual.
 - **Sigla e proporções do logotipo:** `marca/marca.json` (`sigla`, a altura do símbolo, o espaço e o espacamento).
@@ -103,7 +103,7 @@ Escreve `livro/dist/livro.html`, um arquivo só, que abre sem rede: a marca, as 
 - `$description` que citam o manual do IFSul.
 - O README: a seção "Identidade de exemplo".
 - O livro: os capítulos de `livro/capitulos/` que contam a identidade de exemplo. Releia-os e troque o texto pelo da sua: `01-marca.html` (a história da marca), `02-simbolo-e-logotipo.html` (a construção do símbolo, a sigla e os usos errados, que falam da assinatura institucional), `03-cor.html` (quais cores primitivas vêm do manual e quais são escolha do modelo), `06-icones.html` (o ícone de aplicação, se a construção mudou) e `12-colofao.html` (a origem das cores e da fonte).
-- A marca Agent Harness, se você não a trocou no passo 6: ela é do exemplo, não do seu projeto, e o `docs/marca.md` a descreve.
+- A marca Baia Harness, se você não a trocou no passo 6: ela é do exemplo, não do seu projeto, e o `docs/marca.md` a descreve, com a história do nome e a mascote.
 
 Rode `npm run gerar` e confira com `git grep -i -w ifsul` (palavra inteira: a chave `io.github.elderbernardiifsul` das misturas não conta; funciona em qualquer terminal). Sobram, porque falam do modelo: `AGENTS.md` (a regra de não trazer marca de terceiro), a abertura do `README.md`, `docs/decisoes.md`, `docs/desenho.md`, este passo a passo e `teste/marca.test.mjs` (o teste que impede o nome da marca de ser o da instituição); e `docs/marca.md`, se a marca de exemplo ficou. Mantenha-os ou adapte.
 

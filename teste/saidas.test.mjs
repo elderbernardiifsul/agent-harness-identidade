@@ -97,8 +97,8 @@ test('conferirDist: SVG de origem mudou e o PNG não foi refeito: desatualizado,
 
 test('shaDoDesenho: o sha256 do SVG sem o <title>; o mesmo nos dois lados (o gerador e a ferramenta de rasterizar)', () => {
   const com = nome => `<svg viewBox="0 0 16 16" role="img"><title>${nome}: ícone</title><rect fill="#1f682b"/></svg>\n`;
-  assert.equal(shaDoDesenho(com('Agent Harness')), shaDoDesenho(com('Outra Marca')));
-  assert.equal(shaDoDesenho(com('Agent Harness')), sha('<svg viewBox="0 0 16 16" role="img"><rect fill="#1f682b"/></svg>\n'));
+  assert.equal(shaDoDesenho(com('Baia Harness')), shaDoDesenho(com('Outra Marca')));
+  assert.equal(shaDoDesenho(com('Baia Harness')), sha('<svg viewBox="0 0 16 16" role="img"><rect fill="#1f682b"/></svg>\n'));
   assert.notEqual(shaDoDesenho(com('A')), shaDoDesenho(com('A').replace('#1f682b', '#2f9e41')));
 });
 

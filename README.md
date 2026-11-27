@@ -2,7 +2,9 @@
 
 Repositório-modelo de identidade visual. Resolve uma dor: a aplicação copia cor à mão, não sabe qual versão da identidade usa e não percebe quando alguém edita um arquivo gerado. Aqui a identidade é feita de tokens de design, geradores, testes, CI e versão por tag, e uma ferramenta a leva para a aplicação travada numa versão.
 
-O exemplo é a identidade do Agent Harness: o símbolo "Gabarito" e a palavra são do próprio projeto, e as cores e a tipografia vêm do manual de aplicação da marca do IFSul. O logotipo do IFSul não está aqui. Feito para os grupos da disciplina de Programação Agêntica (IFSul), que clonam o modelo e trocam a identidade pela do seu projeto. Requer Node 22 ou mais novo; não tem dependências de npm.
+O exemplo é a identidade do Baia Harness, um agent harness para equipes de agentes de código: o símbolo "Gabarito" e a palavra são do próprio projeto, e as cores e a tipografia vêm do manual de aplicação da marca do IFSul. O logotipo do IFSul não está aqui. Feito para os grupos da disciplina de Programação Agêntica (IFSul), que clonam o modelo e trocam a identidade pela do seu projeto. Requer Node 22 ou mais novo; não tem dependências de npm.
+
+O nome junta o baio dos gaúchos (o pelo pardo do leão baio, o puma) com a baia onde cada animal fica; a mascote é a Baia, uma puma programadora do IFSul – Câmpus Passo Fundo que segura as rédeas dos agentes. A história está em [docs/marca.md](docs/marca.md#o-nome-e-a-mascote).
 
 ```
 tokens/        a fonte única (JSON no formato do Design Tokens Community Group)
@@ -112,7 +114,7 @@ node ../identidade/ferramentas/conferir-cores.mjs .
 
 Sai com 1 e lista `arquivo:linha` de cada achado; o que conta como cor e como marcar uma exceção está em [docs/trocar-a-identidade.md](docs/trocar-a-identidade.md#na-aplicação-cor-só-pelos-tokens).
 
-Com o [Agent Harness](https://github.com/elderbernardiifsul/agent-harness), a extensão `identidade` faz o mesmo pelo agente: `tools/ah identidade instalar`, `conferir` e `cores` (o README do harness diz como ligá-la).
+Com o harness ([agent-harness](https://github.com/elderbernardiifsul/agent-harness)), a extensão `identidade` faz o mesmo pelo agente: `tools/ah identidade instalar`, `conferir` e `cores` (o README do harness diz como ligá-la).
 
 ## Normas e livro
 
@@ -127,7 +129,7 @@ Uma aplicação pode servir a um cliente que quer o logotipo e a cor dele na tel
 
 ## Identidade de exemplo
 
-As cores (verde `#2f9e41`, vermelho `#cd191e`, preto) e a família Open Sans são do manual de aplicação da marca do IFSul; o resto é escolha do modelo, marcada como tal. Fontes, páginas e data da consulta em [docs/fontes.md](docs/fontes.md), com o endereço dos arquivos oficiais da marca do IFSul. A marca do exemplo é a do Agent Harness ([docs/marca.md](docs/marca.md)).
+As cores (verde `#2f9e41`, vermelho `#cd191e`, preto) e a família Open Sans são do manual de aplicação da marca do IFSul; o resto é escolha do modelo, marcada como tal. Fontes, páginas e data da consulta em [docs/fontes.md](docs/fontes.md), com o endereço dos arquivos oficiais da marca do IFSul. A marca do exemplo é a do Baia Harness ([docs/marca.md](docs/marca.md)).
 
 ## Ferramentas de sistema (opcionais)
 

@@ -225,7 +225,7 @@ test('o nome da marca vem de identidade.config.json: os capítulos 2 e 4 dizem o
     assert.ok(sa.includes(a), `${ancora}: o nome configurado`);
     assert.equal(sa.replaceAll(a, '§'), sb.replaceAll(b, '§'), `${ancora}: o nome vem só da configuração`);
     // No modelo, o nome dele escrito à mão também é pego (os dois livros o teriam igual).
-    if (id.config.nome === 'Agent Harness') assert.ok(!sa.includes(id.config.nome), `${ancora}: ${id.config.nome} escrito à mão`);
+    if (id.config.nome === 'Baia Harness') assert.ok(!sa.includes(id.config.nome), `${ancora}: ${id.config.nome} escrito à mão`);
   }
   assert.ok(secao(livroA.html, 'simbolo-e-logotipo').includes(`"${a}" em `), 'o capítulo 2 diz o nome na frase do logotipo');
 });
