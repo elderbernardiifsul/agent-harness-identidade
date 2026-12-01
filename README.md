@@ -2,6 +2,8 @@
 
 Repositório-modelo de identidade visual. Resolve uma dor: a aplicação copia cor à mão, não sabe qual versão da identidade usa e não percebe quando alguém edita um arquivo gerado. Aqui a identidade é feita de tokens de design, geradores, testes, CI e versão por tag, e uma ferramenta a leva para a aplicação travada numa versão.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="dist/marca/mascote-cabeca-neutra-negativo.svg"><img src="dist/marca/mascote-cabeca-neutra.svg" alt="A Baia, mascote do Baia Harness: cabeça de puma nos cantos do símbolo" width="112" align="right"></picture>
+
 O exemplo é a identidade do Baia Harness, um agent harness para equipes de agentes de código: o símbolo "Gabarito" e a palavra são do próprio projeto, e as cores e a tipografia vêm do manual de aplicação da marca do IFSul. O logotipo do IFSul não está aqui. Feito para os grupos da disciplina de Programação Agêntica (IFSul), que clonam o modelo e trocam a identidade pela do seu projeto. Requer Node 22 ou mais novo; não tem dependências de npm.
 
 O nome junta o baio dos gaúchos (o pelo pardo do leão baio, o puma) com a baia onde cada animal fica; a mascote é a Baia, uma puma programadora do IFSul – Câmpus Passo Fundo que segura as rédeas dos agentes. A história está em [docs/marca.md](docs/marca.md#o-nome-e-a-mascote).

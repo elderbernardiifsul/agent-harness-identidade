@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { carregar } from '../geradores/lib/carregar.mjs';
 import { css as cssDaIdentidade } from '../geradores/lib/gerar.mjs';
-import { montarLivro, foraDoLivro, versaoDoGit, lerEntradas, clienteDeExemplo, PECAS_DA_MARCA } from '../geradores/livro.mjs';
+import { montarLivro, foraDoLivro, versaoDoGit, lerEntradas, clienteDeExemplo, PECAS_DA_MARCA, MARCADORES } from '../geradores/livro.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -364,4 +364,21 @@ test('o cliente de exemplo passa pelo contrato do motor; sem a pasta, o livro se
   const dados = JSON.parse(fs.readFileSync(path.join(loja, 'cliente.json'), 'utf8'));
   fs.writeFileSync(path.join(loja, 'cliente.json'), JSON.stringify({ ...dados, slogan: 'x' }));
   assert.throws(() => clienteDeExemplo(pasta, id), /exemplos\/clientes\/loja[\s\S]*"slogan" não faz parte do contrato/);
+});
+
+// A mascote (docs/marca.md, "A mascote") aparece no capítulo 1, com a peça de cor no claro e a negativa no escuro, pelo
+// mesmo imgTema do logotipo. O grupo que apaga a mascote tira o marcador do capítulo (docs/trocar-a-identidade.md, passo 8).
+test('capítulo 1: a cabeça da mascote nos três estados e a bancada, cada uma em cor e negativa', t => {
+  const capitulo = fs.readFileSync(path.join(RAIZ, 'livro/capitulos/01-marca.html'), 'utf8');
+  if (!fs.existsSync(path.join(RAIZ, 'marca/fonte/mascote'))) return t.skip('sem marca/fonte/mascote/ (a mascote foi apagada)');
+  assert.match(capitulo, /<!-- livro:mascote -->/);
+  const pecas = ['mascote-cabeca-neutra', 'mascote-cabeca-atenta', 'mascote-cabeca-firme', 'mascote-bancada'];
+  for (const p of pecas) for (const v of ['', '-negativo']) assert.ok(PECAS_DA_MARCA.includes(`${p}${v}.svg`), `${p}${v}.svg nas peças do livro`);
+  const { html } = montarLivro(entradas({ capitulos: [{ nome: '01-marca.html', html: capitulo }] }));
+  const imgs = pecasEmImg(html).map(p => `${p.nome} ${p.classe}`);
+  for (const p of pecas) {
+    assert.ok(imgs.includes(`${p}.svg so-claro`), `${p}.svg no claro`);
+    assert.ok(imgs.includes(`${p}-negativo.svg so-escuro`), `${p}-negativo.svg no escuro`);
+  }
+  assert.equal(typeof MARCADORES.mascote, 'function');
 });

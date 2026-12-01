@@ -84,6 +84,38 @@ Só tokens, nunca hex num gerador (o teste confere o código-fonte). O critério
 - Não mude a cor de uma parte do símbolo fora dos tokens, nem a distinga de outra só pela cor.
 - Não deforme nem gire o símbolo; não acrescente contorno nem sombra.
 
+## A mascote
+
+A Baia é personagem, não sinal da marca: o sinal é o símbolo. A cabeça dela fica nos cantos do Gabarito e muda com o estado do harness, como a peça do símbolo.
+
+| Estado | Quando | Olhos | Orelhas | Boca | Nariz | Moldura | Arquivo |
+|---|---|---|---|---|---|---|---|
+| neutra | em repouso | círculos escuros com brilho | em pé | "ω" | `mascote.nariz.repouso` | cantos, `simbolo.cor` | `mascote-cabeca-neutra.svg` |
+| atenta | um agente trabalhando | esclera clara, pupila e brilho | erguidas e abertas | "ω" | `mascote.nariz.agente` | cantos, `simbolo.cor` | `mascote-cabeca-atenta.svg` |
+| firme | uma trava recusou | o círculo da neutra com o alto reto, e o brilho | em pé | reta | `mascote.tinta` | moldura fechada, `simbolo.trava` | `mascote-cabeca-firme.svg` |
+
+Como no símbolo, o estado se lê pela forma (olhos, orelhas, boca e moldura), também em uma cor; a cor do nariz só reforça.
+
+**Construção.** Grade 64 (`viewBox="0 0 64 64"`, 4 × a grade 16 do símbolo), escrita à mão em `marca/fonte/mascote/`, sem texto e sem fonte. Na fonte, cada cor é `currentColor` com o nome do token em `data-token`, e `geradores/mascote.mjs` troca uma pelo valor do outro em cada tema (decisão 35). Saem em `dist/marca/`:
+
+- as três cabeças em cor (tema claro) e `-negativo` (tema escuro);
+- `mascote-cabeca-mono.svg`: a neutra em `currentColor`, com o interior das orelhas, o focinho e os olhos vazados por máscara;
+- `mascote-bancada.svg` e `mascote-bancada-negativo.svg`: a cabeça neutra, sem os cantos, sobre o corpo sentado atrás do notebook, com a cauda em L de ponta escura e o Gabarito na tampa.
+
+Os IDs levam o prefixo `ah-mascote-`, e as partes, classes próprias (`ah-mascote-moldura`, `ah-mascote-rosto`, `ah-mascote-focinho`, `ah-mascote-nariz`, `ah-mascote-boca`, `ah-mascote-olhos`, `ah-mascote-corpo`): o CSS que mexe em `ah-peca` e `ah-moldura` do símbolo não pega a mascote.
+
+**Cores.** O pelo é a família `cor.baio`, o baio dos gaúchos (escolha do modelo: o manual não tem marrom), e a mascote só usa os tokens `mascote.*` e, nos cantos e na moldura, `simbolo.cor` e `simbolo.trava`. O focinho e os dois narizes coloridos têm o mesmo valor nos dois temas, porque o nariz se mede contra o focinho. O que dá forma é objeto gráfico, a 3:1, conferido pelo teste de contraste: o pelo e o notebook contra os três fundos, o nariz dos três estados contra o focinho, os olhos contra o pelo e o selo contra o notebook. O interior das orelhas e as manchas dos bigodes (`mascote.sombra`) são decorativos.
+
+**No terminal.** `marca/fonte/mascote/cabeca.txt` é a cabeça em 12 linhas de até 34 colunas, só ASCII, para a abertura do harness; cada linha é o espelho dela mesma, e o teste confere. Fica no repositório como referência e não vai para `dist/`. Numa fonte com ligaduras (a JetBrains Mono, por exemplo), `<>` e `/\` podem sair unidos.
+
+Uso:
+
+- A mascote nunca é favicon, ícone de aplicação, símbolo nem parte do logotipo ou da sigla.
+- **Respiro:** os cantos da cabeça a aproximam do símbolo. Entre a mascote e o logotipo ou o símbolo, deixe no mínimo o respiro do logotipo: 5 unidades da grade do símbolo (um braço de canto), no tamanho em que o logotipo está.
+- O estado é verdadeiro: a atenta só com um agente trabalhando, a firme só quando uma trava recusou.
+- Não mude uma cor fora dos tokens, não pinte o nariz com a cor de outro estado, não deforme nem gire a mascote.
+- Em uma cor, use `mascote-cabeca-mono.svg` inline, como o símbolo mono: `currentColor` não atravessa `<img>`.
+
 ## Trocar a marca
 
 O que pede só Node (`npm run gerar`, `npm test`):

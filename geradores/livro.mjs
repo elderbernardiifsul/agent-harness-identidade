@@ -33,10 +33,18 @@ const ESTADOS = [
   ['simbolo-agente', 'agente', 'cantos e losango'],
   ['simbolo-trava', 'trava recusou', 'a moldura fechada e o quadrado'],
 ];
+// A mascote (geradores/mascote.mjs; docs/marca.md, "A mascote"): a cabeça nos três estados e a cena da bancada.
+const MASCOTE = [
+  ['mascote-cabeca-neutra', 'neutra', 'em repouso'],
+  ['mascote-cabeca-atenta', 'atenta', 'agente trabalhando'],
+  ['mascote-cabeca-firme', 'firme', 'trava recusou'],
+  ['mascote-bancada', 'na bancada', 'a cena'],
+];
 export const PECAS_DA_MARCA = [
   ...ESTADOS.flatMap(([n]) => [`${n}.svg`, `${n}-negativo.svg`, `${n}-mono.svg`]),
   'logotipo.svg', 'logotipo-negativo.svg', 'logotipo-mono.svg', 'sigla.svg', 'sigla-negativo.svg', 'sigla-mono.svg',
   'icone.svg', 'icone-maskable.svg', 'icone-mono.svg', 'favicon.svg',
+  ...MASCOTE.flatMap(([n]) => [`${n}.svg`, `${n}-negativo.svg`]),
 ];
 
 // O portão de autocontenção: tudo o que faria o navegador buscar algo fora do arquivo. Vale qualquer caixa, valor
@@ -258,6 +266,12 @@ export const MARCADORES = {
   'simbolo-estados': ({ imgTema }) => `
     <div class="estados">${ESTADOS.map(([arquivo, estado, forma]) => `
       <figure>${imgTema(arquivo, `símbolo, estado ${estado}`)}<figcaption><strong>${esc(estado)}</strong><br>${esc(forma)}<br><code>${arquivo}.svg</code></figcaption></figure>`).join('')}
+    </div>`,
+
+  // A mascote, como o símbolo: a peça de cor no claro e a negativa no escuro.
+  mascote: ({ imgTema }) => `
+    <div class="estados">${MASCOTE.map(([arquivo, estado, quando]) => `
+      <figure>${imgTema(arquivo, `a Baia, ${estado}`)}<figcaption><strong>${esc(estado)}</strong><br>${esc(quando)}<br><code>${arquivo}.svg</code></figcaption></figure>`).join('')}
     </div>`,
 };
 

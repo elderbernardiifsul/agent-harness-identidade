@@ -554,6 +554,20 @@ test('a história do nome Baia Harness está em docs/marca.md, e o README e o ca
   assert.ok(ler('livro/capitulos/01-marca.html').includes('<code>docs/marca.md</code>'), 'o capítulo 1 aponta para a história');
 });
 
+// As regras de uso da mascote moram em docs/marca.md, seção "A mascote"; o README mostra a cabeça ao lado da história.
+test('docs/marca.md tem as regras de uso da mascote, e o README mostra a cabeça', t => {
+  if (CONFIG.nome !== 'Baia Harness' || !fs.existsSync(path.join(RAIZ, 'marca/fonte/mascote'))) return t.skip('a marca não é a do modelo, ou a mascote foi apagada');
+  const ler = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
+  const secao = ler('docs/marca.md').split(/^## A mascote$/m)[1]?.split(/^## /m)[0];
+  assert.ok(secao, 'docs/marca.md: falta a seção "## A mascote"');
+  for (const [o, que] of [[/favicon/, 'nunca é favicon'], [/respiro/i, 'o respiro em relação ao logotipo'], [/personagem/, 'é personagem, não sinal'],
+    [/`mascote\.nariz\.repouso`/, 'o nariz em repouso'], [/`mascote\.nariz\.agente`/, 'o nariz com agente']]) {
+    assert.match(secao, o, `docs/marca.md, "A mascote": ${que}`);
+  }
+  assert.ok(ler('README.md').includes('<img src="dist/marca/mascote-cabeca-neutra.svg"'), 'o README mostra a cabeça');
+  assert.ok(fs.existsSync(path.join(RAIZ, 'dist/marca/mascote-cabeca-neutra.svg')));
+});
+
 function coresDoClaro() {
   const m = idReal.valores.claro;
   return { cor: m.get('simbolo.cor'), agente: m.get('simbolo.agente'), trava: m.get('simbolo.trava'), texto: m.get('texto.principal') };
