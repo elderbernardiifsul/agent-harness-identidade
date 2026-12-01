@@ -234,3 +234,25 @@ test('dist/marca/ tem a mascote em dia, com as cores dos tokens reais', { skip: 
   const permitidas = new Set([...id.valores.claro.values(), ...id.valores.escuro.values()]);
   for (const c of ARQUIVOS) for (const [hex] of tudo[c].matchAll(HEX)) assert.ok(permitidas.has(hex), `${c}: ${hex} não vem dos tokens`);
 });
+
+// No escuro, mascote.tinta é a cor do fundo: a ponta escura da cauda fica dentro do contorno do pelo, que tem 3:1 contra
+// os fundos. O traço da ponta é mais fino que o do pelo e acaba no mesmo ponto, e a ponta redonda do pelo a emoldura.
+test('bancada: a ponta escura da cauda fica dentro do contorno do pelo', { skip: SEM_MASCOTE }, () => {
+  const tracos = etiquetas(fontes.bancada).filter(e => e.nome === 'path' && e.atributos.fill === 'none' && e.atributos.stroke === 'currentColor');
+  const pelo = tracos.find(e => e.atributos['data-token'] === 'mascote.pelo');
+  const ponta = tracos.find(e => e.atributos['data-token'] === 'mascote.tinta');
+  assert.ok(pelo && ponta, 'a cauda (pelo) e a ponta (tinta) em bancada.svg');
+  assert.ok(Number(ponta.atributos['stroke-width']) < Number(pelo.atributos['stroke-width']), `a ponta (${ponta.atributos['stroke-width']}) mais fina que o pelo (${pelo.atributos['stroke-width']})`);
+  const fim = d => d.match(/[A-Za-z][^A-Za-z]*$/)[0].trim();
+  assert.equal(fim(ponta.atributos.d), fim(pelo.atributos.d), 'a ponta acaba onde a cauda acaba');
+  assert.equal(pelo.atributos['stroke-linecap'], 'round');
+});
+
+test('trocar-a-identidade, passo 8: tudo o que é da mascote está na lista do que apagar', { skip: SEM_MASCOTE }, t => {
+  const passo = ler('docs/trocar-a-identidade.md').split(/^## \d+\. Apagar o que é /m)[1]?.split('\n## ')[0];
+  if (passo === undefined) return t.skip('docs/trocar-a-identidade.md sem o passo "Apagar o que é …"');
+  for (const item of ['`marca/fonte/mascote/`', '`dist/marca/mascote-*.svg`', '`mascote.*`', '`tokens/pares-de-contraste.json`', '`cor.baio`', '`docs/fontes.md`',
+    '`docs/interface.md`', '`marca/fonte/LEIA-ME.md`', '"A mascote"', '`README.md`', '`<!-- livro:mascote -->`', '`01-marca.html`', '`03-cor.html`']) {
+    assert.ok(passo.includes(item), `passo 8 sem ${item}`);
+  }
+});

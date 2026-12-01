@@ -196,6 +196,8 @@ test('trocar só o nome deixa o --conferir --estrito em 0; trocar a cor do símb
   const raiz = path.join(base, 'modelo');
   fs.cpSync(RAIZ, raiz, { recursive: true, filter: f => !['.git', 'node_modules'].includes(path.basename(f)) });
   const rodar = (...args) => spawnSync(process.execPath, [path.join(raiz, 'geradores/gerar.mjs'), ...args], { cwd: raiz, encoding: 'utf8' });
+  // PNG ou ICO desatualizado não falha o npm test (AGENTS.md, regra 2): só a release recusa. O teste parte de um clone em dia.
+  if (rodar('--conferir', '--estrito').status !== 0) return t.skip('PNG ou ICO já desatualizado neste clone: rode node ferramentas/rasterizar.mjs');
   const editar = (rel, mudar) => {
     const arquivo = path.join(raiz, rel);
     const j = JSON.parse(fs.readFileSync(arquivo, 'utf8'));

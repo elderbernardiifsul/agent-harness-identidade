@@ -43,9 +43,9 @@ export function viewBoxDe(svg) {
   return m ? m[1].trim().split(/[\s,]+/).join(' ') : null;
 }
 
-// Os SVG de dist/marca/ que a aplicação encaixa pelo tamanho: o viewBox inteiro conta (símbolo, ícone, favicon), ou só a
-// altura (logotipo e sigla, cuja largura muda com o nome da marca).
-const VIEWBOX_INTEIRO = /^marca\/(simbolo|icone|favicon)[^/]*\.svg$/;
+// Os SVG de dist/marca/ que a aplicação encaixa pelo tamanho: o viewBox inteiro conta (símbolo, ícone, favicon,
+// mascote), ou só a altura (logotipo e sigla, cuja largura muda com o nome da marca).
+const VIEWBOX_INTEIRO = /^marca\/(simbolo|icone|favicon|mascote)[^/]*\.svg$/;
 const SO_A_ALTURA = /^marca\/(logotipo|sigla)[^/]*\.svg$/;
 
 // Os quatro números de um viewBox. "16" e "16.0" são o mesmo número: o arquivo mudou, o encaixe não.

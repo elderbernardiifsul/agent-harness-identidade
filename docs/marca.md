@@ -100,11 +100,11 @@ Como no símbolo, o estado se lê pela forma (olhos, orelhas, boca e moldura), t
 
 - as três cabeças em cor (tema claro) e `-negativo` (tema escuro);
 - `mascote-cabeca-mono.svg`: a neutra em `currentColor`, com o interior das orelhas, o focinho e os olhos vazados por máscara;
-- `mascote-bancada.svg` e `mascote-bancada-negativo.svg`: a cabeça neutra, sem os cantos, sobre o corpo sentado atrás do notebook, com a cauda em L de ponta escura e o Gabarito na tampa.
+- `mascote-bancada.svg` e `mascote-bancada-negativo.svg`: a cabeça neutra, sem os cantos, sobre o corpo sentado atrás do notebook, com a cauda em L, de ponta escura dentro do contorno do pelo (a silhueta é sempre o pelo, que tem 3:1 contra os fundos), e o Gabarito na tampa.
 
 Os IDs levam o prefixo `ah-mascote-`, e as partes, classes próprias (`ah-mascote-moldura`, `ah-mascote-rosto`, `ah-mascote-focinho`, `ah-mascote-nariz`, `ah-mascote-boca`, `ah-mascote-olhos`, `ah-mascote-corpo`): o CSS que mexe em `ah-peca` e `ah-moldura` do símbolo não pega a mascote.
 
-**Cores.** O pelo é a família `cor.baio`, o baio dos gaúchos (escolha do modelo: o manual não tem marrom), e a mascote só usa os tokens `mascote.*` e, nos cantos e na moldura, `simbolo.cor` e `simbolo.trava`. O focinho e os dois narizes coloridos têm o mesmo valor nos dois temas, porque o nariz se mede contra o focinho. O que dá forma é objeto gráfico, a 3:1, conferido pelo teste de contraste: o pelo e o notebook contra os três fundos, o nariz dos três estados contra o focinho, os olhos contra o pelo e o selo contra o notebook. O interior das orelhas e as manchas dos bigodes (`mascote.sombra`) são decorativos.
+**Cores.** O pelo é a família `cor.baio`, o baio dos gaúchos (escolha do modelo: o manual não tem marrom), e a mascote só usa os tokens `mascote.*` e, nos cantos e na moldura, `simbolo.cor` e `simbolo.trava`. O focinho e os dois narizes coloridos têm o mesmo valor nos dois temas, porque o nariz se mede contra o focinho. O que dá forma é objeto gráfico, a 3:1, conferido pelo teste de contraste: o pelo e o notebook contra os três fundos, o nariz dos três estados contra o focinho, os olhos contra o pelo e o selo contra o notebook. A ponta escura da cauda fica dentro do contorno do pelo: no escuro, a `mascote.tinta` é a cor do fundo. O focinho fica dentro do pelo e não se mede contra o fundo (no escuro, focinho e pelo dão 2,34:1). O interior das orelhas e as manchas dos bigodes (`mascote.sombra`) são decorativos.
 
 **No terminal.** `marca/fonte/mascote/cabeca.txt` é a cabeça em 12 linhas de até 34 colunas, só ASCII, para a abertura do harness; cada linha é o espelho dela mesma, e o teste confere. Fica no repositório como referência e não vai para `dist/`. Numa fonte com ligaduras (a JetBrains Mono, por exemplo), `<>` e `/\` podem sair unidos.
 
@@ -123,7 +123,8 @@ O que pede só Node (`npm run gerar`, `npm test`):
 - o nome: `nome` em `identidade.config.json`. O logotipo se recompõe com o atlas. Dois testes prendem o nome: o logotipo e o título de cada SVG da marca seguem o `identidade.config.json`, e o nome nunca é o da instituição do manual;
 - a sigla e as proporções do logotipo: `marca/marca.json`;
 - as cores: os tokens `simbolo.*` (e os primitivos que eles apontam);
-- o símbolo: os caminhos em `marca/fonte/`, na grade 16, com coordenadas inteiras. Os testes que pinam os caminhos do Gabarito mudam junto, porque são da marca de exemplo.
+- o símbolo: os caminhos em `marca/fonte/`, na grade 16, com coordenadas inteiras. Os testes que pinam os caminhos do Gabarito mudam junto, porque são da marca de exemplo;
+- a mascote: redesenhe `marca/fonte/mascote/` com as mesmas regras (grade 64, `currentColor` e `data-token`), ou apague-a ([trocar-a-identidade.md](trocar-a-identidade.md), passo 8).
 
 O que pede ferramenta de sistema (opcional; os arquivos commitados continuam valendo):
 

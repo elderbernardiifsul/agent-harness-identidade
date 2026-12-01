@@ -10,7 +10,7 @@ O nome junta o baio dos gaúchos (o pelo pardo do leão baio, o puma) com a baia
 
 ```
 tokens/        a fonte única (JSON no formato do Design Tokens Community Group)
-marca/         as partes do símbolo e o atlas de glifos da palavra (marca/fonte/), as proporções (marca.json)
+marca/         as partes do símbolo, a mascote e o atlas de glifos da palavra (marca/fonte/), as proporções (marca.json)
 clientes/      o cliente da aplicação, se houver (vazio no modelo; exemplo em exemplos/clientes/loja/)
 geradores/     leem tokens/, marca/ e clientes/ e escrevem dist/; livro.mjs monta o livro da identidade
 dist/          gerado e versionado: o que vai para a aplicação
@@ -50,7 +50,7 @@ Desfaça com `git checkout -- tokens dist`. (Sem o `npm run gerar`, falha també
 - `identidade.json` e `identidade.mjs`: os valores resolvidos, `{ primitivos, temas: { claro, escuro } }`; `identidade.d.mts`: os nomes dos tokens para o TypeScript.
 - `amostra.html`: a vitrine dos tokens.
 - `fontes.css` e `fontes/`: a Open Sans (400, 600, 700) e a Source Code Pro em WOFF2, com as licenças.
-- `marca/`: o símbolo nos quatro estados (`simbolo-livre`, `simbolo`, `simbolo-agente`, `simbolo-trava`), cada um em cor, `-negativo` e `-mono`; o logotipo e a sigla, nas mesmas três variantes; os ícones (`icone.svg`, `icone-maskable.svg`, `icone-mono.svg`, `favicon.svg`), os PNG da instalação como aplicativo e o `favicon.ico`.
+- `marca/`: o símbolo nos quatro estados (`simbolo-livre`, `simbolo`, `simbolo-agente`, `simbolo-trava`), cada um em cor, `-negativo` e `-mono`; o logotipo e a sigla, nas mesmas três variantes; os ícones (`icone.svg`, `icone-maskable.svg`, `icone-mono.svg`, `favicon.svg`), os PNG da instalação como aplicativo e o `favicon.ico`; a mascote Baia (`mascote-cabeca-{neutra,atenta,firme}` em cor e `-negativo`, `mascote-cabeca-mono.svg` e `mascote-bancada`).
 - `clientes/<slug>/`: quando existe um cliente em `clientes/`, o `cliente.css`, o `cliente.json` e os dois logotipos dele.
 
 Os PNG, o ICO e as fontes são feitos por ferramenta de sistema e commitados (ver "Ferramentas de sistema", abaixo). A construção da marca está em [docs/marca.md](docs/marca.md).
@@ -66,8 +66,8 @@ A versão é a tag do git, `vMAIOR.MENOR.CORRECAO`; o que cada mudança pede est
 ```
 npm test
 node ferramentas/mudanca.mjs            # diz o mínimo que a mudança pede e sugere a próxima versão
-git tag -a v0.2.0 -m "v0.2.0: <o que mudou>"
-git push origin main v0.2.0
+git tag -a v0.3.0 -m "v0.3.0: <o que mudou>"
+git push origin main v0.3.0
 ```
 
 A CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) roda os testes e a geração em Linux, macOS e Windows, em todo push e PR. Numa tag `v*`, confere se a tag sobe o bastante, recusa PNG ou ICO desatualizado, monta o livro e cria a release com um zip só, `identidade-<tag>.zip`: o `dist/` inteiro, subpastas incluídas, e o `livro.html`.
@@ -77,10 +77,10 @@ A CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) roda os testes e a g
 Na pasta da aplicação, com um clone do repositório de identidade (do grupo) ao lado:
 
 ```
-node ../identidade/ferramentas/instalar.mjs . --versao v0.2.0
+node ../identidade/ferramentas/instalar.mjs . --versao v0.3.0
 ```
 
-Isso copia o `dist/` da tag `v0.2.0` para `identidade/` e grava `identidade.trava.json` (versão, commit da tag, sha256 de cada arquivo). Faça commit dos dois na aplicação. A aplicação não precisa ser repositório git, e o caminho pode ser relativo ou ter espaço (entre aspas). Opções: `--destino <pasta>` (padrão `identidade`), `--origem <clone ou URL do git>` (padrão: o clone onde o instalador está; se você copiou o `instalar.mjs` para dentro da aplicação, `--origem` é obrigatório), `--forcar` (sobrescreve arquivo alterado à mão ou trava ilegível).
+Isso copia o `dist/` da tag `v0.3.0` para `identidade/` e grava `identidade.trava.json` (versão, commit da tag, sha256 de cada arquivo). Faça commit dos dois na aplicação. A aplicação não precisa ser repositório git, e o caminho pode ser relativo ou ter espaço (entre aspas). Opções: `--destino <pasta>` (padrão `identidade`), `--origem <clone ou URL do git>` (padrão: o clone onde o instalador está; se você copiou o `instalar.mjs` para dentro da aplicação, `--origem` é obrigatório), `--forcar` (sobrescreve arquivo alterado à mão ou trava ilegível).
 
 Uso na aplicação:
 
@@ -102,8 +102,8 @@ Atualizar: o mesmo comando com a nova tag. Ele recusa se alguém editou os arqui
 Na CI da aplicação, para falhar se a identidade estiver fora da versão travada ou com arquivo alterado à mão:
 
 ```yaml
-- run: git clone --quiet --depth 1 --branch v0.2.0 <url do repositório de identidade> "$RUNNER_TEMP/identidade"
-- run: node "$RUNNER_TEMP/identidade/ferramentas/instalar.mjs" . --conferir --versao v0.2.0
+- run: git clone --quiet --depth 1 --branch v0.3.0 <url do repositório de identidade> "$RUNNER_TEMP/identidade"
+- run: node "$RUNNER_TEMP/identidade/ferramentas/instalar.mjs" . --conferir --versao v0.3.0
 ```
 
 O `--conferir` sai com 1 se falta, sobra ou mudou um arquivo, se a trava não corresponde à tag (trava mexida à mão ou tag movida) ou se a versão travada não é a do `--versao`.
@@ -152,7 +152,7 @@ PNG ou ICO desatualizado (o SVG mudou e o binário não foi refeito) não falha 
 - [docs/decisoes.md](docs/decisoes.md): o que foi decidido e por quê.
 - [docs/versoes.md](docs/versoes.md): o que cada mudança pede de versão.
 - [docs/trocar-a-identidade.md](docs/trocar-a-identidade.md): o passo a passo da troca.
-- [docs/marca.md](docs/marca.md): a construção da marca, os estados, os ícones e os usos errados.
+- [docs/marca.md](docs/marca.md): de onde vem o nome, a construção da marca, os estados, os ícones, os usos errados e a mascote.
 - [docs/fontes.md](docs/fontes.md): de onde vêm as cores, a tipografia e as fontes embutidas.
 - [docs/interface.md](docs/interface.md), [docs/normas/participacao-de-agente.md](docs/normas/participacao-de-agente.md), [docs/normas/telas-de-computador.md](docs/normas/telas-de-computador.md): as normas de interface.
 - [clientes/LEIA-ME.md](clientes/LEIA-ME.md): o contrato do cliente.

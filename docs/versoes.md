@@ -24,7 +24,7 @@ A aplicação também usa arquivos de `dist/` pelo nome e pelo tamanho (o símbo
 |---|---|---|
 | Remover ou renomear um arquivo de `dist/` | **maior** | A aplicação que o carregava fica sem ele. |
 | Acrescentar um arquivo | **menor** | Nada que a aplicação usa quebra. |
-| Mudar o `viewBox` de `simbolo*`, `icone*` ou `favicon*` (em `dist/marca/`) | **maior** | O desenho muda de proporção, e o lugar que a aplicação reservou para ele deixa de servir. |
+| Mudar o `viewBox` de `simbolo*`, `icone*`, `favicon*` ou `mascote*` (em `dist/marca/`) | **maior** | O desenho muda de proporção, e o lugar que a aplicação reservou para ele deixa de servir. |
 | Mudar a altura do `viewBox` de `logotipo*` ou `sigla*` | **maior** | Idem, para a altura do cabeçalho. |
 | Mudar só a largura do `viewBox` de `logotipo*` ou `sigla*` | **correção** | A largura muda com o nome da marca; o encaixe é pela altura. |
 | Tirar o `viewBox` de um SVG de `dist/marca/` | **maior** | Sem `viewBox`, o desenho perde a proporção. |

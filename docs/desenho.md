@@ -13,7 +13,7 @@ tokens/            fonte única (JSON no formato do DTCG)
   primitivos/      valores crus: cor (escalas com a mistura em $extensions), tipografia, espaço, raio, sombra, layout, duração
   semanticos/      papéis por tema: claro.json e escuro.json, com alias para os primitivos
   pares-de-contraste.json   pares que o teste confere (WCAG AA: 4,5:1 texto, 3:1 foco e símbolo)
-marca/             fonte da marca: as partes do símbolo e o atlas de glifos (fonte/), as proporções (marca.json)
+marca/             fonte da marca: as partes do símbolo, a mascote e o atlas de glifos (fonte/), as proporções (marca.json)
 clientes/          o cliente da aplicação, clientes/<slug>/cliente.json (vazio no modelo; exemplo em exemplos/clientes/)
 geradores/         leem tokens/, marca/ e clientes/ e escrevem dist/, pelo registro lib/saidas.mjs;
                    binarios.json lista o que vem de ferramenta de sistema; livro.mjs monta o livro
@@ -49,7 +49,7 @@ teste/             node --test
 - `identidade.json` e `identidade.mjs`: valores resolvidos e planos, `{ primitivos, temas: { claro, escuro } }`; `identidade.d.mts`, os nomes dos tokens para o TypeScript.
 - `amostra.html`: paleta, tipos, espaço, raio, sombra, componentes básicos e a tabela de contraste, nos dois temas.
 - `fontes.css` e `fontes/`: as fontes em WOFF2 e as licenças OFL ([fontes.md](fontes.md)).
-- `marca/`: o símbolo nos quatro estados, o logotipo e a sigla, cada um em cor, negativo e mono; os ícones, os PNG e o `favicon.ico` ([marca.md](marca.md)).
+- `marca/`: o símbolo nos quatro estados, o logotipo e a sigla, cada um em cor, negativo e mono; os ícones, os PNG e o `favicon.ico`; a mascote Baia (`mascote-cabeca-{neutra,atenta,firme}` em cor e `-negativo`, `mascote-cabeca-mono.svg` e `mascote-bancada`) ([marca.md](marca.md)).
 - `clientes/<slug>/`: `cliente.css`, `cliente.json` e os logotipos, quando há cliente ([../clientes/LEIA-ME.md](../clientes/LEIA-ME.md)).
 
 Geração determinística: mesma entrada, mesmos bytes (sem data, sem caminho absoluto). Os binários de ferramenta de sistema (PNG, ICO, WOFF2) são conferidos sem comparar bytes (decisão 13).

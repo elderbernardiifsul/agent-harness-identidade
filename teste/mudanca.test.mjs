@@ -57,6 +57,9 @@ test('classificarArquivos: arquivo removido é maior, novo é menor; viewBox do 
   assert.equal(classificarArquivos(base, altura).nivel, 'maior');
   const favicon = comoArquivos(new Map([['marca/favicon.svg', '0 0 16 16']]));
   assert.equal(classificarArquivos(favicon, comViewBox(favicon, 'marca/favicon.svg', '0 0 32 32')).nivel, 'maior');
+  // A mascote também é encaixada pelo tamanho: o viewBox inteiro conta.
+  const mascote = comoArquivos(new Map([['marca/mascote-bancada.svg', '0 0 64 64']]));
+  assert.equal(classificarArquivos(mascote, comViewBox(mascote, 'marca/mascote-bancada.svg', '0 0 64 72')).nivel, 'maior');
 });
 
 test('classificarArquivos: conteúdo mudado com o contrato igual é correção, em "alterados"', () => {
@@ -73,7 +76,7 @@ test('classificarArquivos: viewBox comparado como número; símbolo, ícone ou f
   assert.deepEqual(r.viewBox, []);
   assert.equal(r.nivel, 'correcao');
   assert.equal(classificarArquivos(arq('marca/logotipo.svg', '0 0 180 24'), arq('marca/logotipo.svg', '0 0 200 24.0')).nivel, 'correcao');
-  for (const c of ['marca/simbolo.svg', 'marca/icone-48.svg', 'marca/favicon-32.svg']) {
+  for (const c of ['marca/simbolo.svg', 'marca/icone-48.svg', 'marca/favicon-32.svg', 'marca/mascote-cabeca-neutra.svg']) {
     const p = classificarArquivos(arq(c, '0 0 16 16'), arq(c, null));
     assert.equal(p.nivel, 'maior', c);
     assert.deepEqual(p.viewBox, [{ arquivo: c, de: '0 0 16 16', para: null, nivel: 'maior' }]);

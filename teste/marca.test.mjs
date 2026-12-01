@@ -561,7 +561,8 @@ test('docs/marca.md tem as regras de uso da mascote, e o README mostra a cabeça
   const secao = ler('docs/marca.md').split(/^## A mascote$/m)[1]?.split(/^## /m)[0];
   assert.ok(secao, 'docs/marca.md: falta a seção "## A mascote"');
   for (const [o, que] of [[/favicon/, 'nunca é favicon'], [/respiro/i, 'o respiro em relação ao logotipo'], [/personagem/, 'é personagem, não sinal'],
-    [/`mascote\.nariz\.repouso`/, 'o nariz em repouso'], [/`mascote\.nariz\.agente`/, 'o nariz com agente']]) {
+    [/`mascote\.nariz\.repouso`/, 'o nariz em repouso'], [/`mascote\.nariz\.agente`/, 'o nariz com agente'],
+    [/ponta escura dentro do contorno do pelo/, 'a ponta da cauda dentro do pelo'], [/focinho fica dentro do pelo/, 'o focinho não se mede contra o fundo']]) {
     assert.match(secao, o, `docs/marca.md, "A mascote": ${que}`);
   }
   assert.ok(ler('README.md').includes('<img src="dist/marca/mascote-cabeca-neutra.svg"'), 'o README mostra a cabeça');

@@ -20,9 +20,9 @@
     </mask>
   </defs>
   <g id="ah-mascote-bancada-neutra-corpo" class="ah-mascote-corpo" mask="url(#ah-mascote-bancada-vaos-corpo)">
-    <!-- cauda em L, ponta preta -->
+    <!-- cauda em L, ponta escura mais fina que o pelo: a ponta redonda do pelo a emoldura, também no escuro -->
     <path fill="none" stroke="currentColor" data-token="mascote.pelo" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M34 57.5H56.5V42Q56.5 38.5 59.5 37"/>
-    <path fill="none" stroke="currentColor" data-token="mascote.tinta" stroke-width="5" stroke-linecap="round" d="M56.5 41.6Q56.5 38.5 59.5 37"/>
+    <path fill="none" stroke="currentColor" data-token="mascote.tinta" stroke-width="3" stroke-linecap="round" d="M56.5 41.6Q56.5 38.5 59.5 37"/>
     <!-- corpo sentado e peito claro -->
     <path fill="currentColor" data-token="mascote.pelo" d="M16 60V41c0-9 4.5-17 11-17s11 8 11 17v19z"/>
     <path fill="currentColor" data-token="mascote.focinho" d="M27 30c2.6 0 4 3 4 7.5S29.4 46 27 46s-4-4-4-8.5S24.4 30 27 30z"/>
