@@ -489,7 +489,8 @@ const BINARIOS = lerBinarios(path.join(RAIZ, 'geradores/binarios.json')).arquivo
 test('registro: a marca e as fontes são geradores, e o dist/ tem os 22 SVG e o fontes.css', () => {
   assert.ok(GERADORES.some(g => g.nome === 'marca') && GERADORES.some(g => g.nome === 'fontes'));
   const tudo = gerarTudo(idReal);
-  assert.deepEqual(Object.keys(tudo).filter(c => c.startsWith('marca/')), ARQUIVOS);
+  // A mascote (marca/mascote-*) tem gerador próprio e teste próprio (teste/mascote.test.mjs).
+  assert.deepEqual(Object.keys(tudo).filter(c => c.startsWith('marca/') && !c.startsWith('marca/mascote-')), ARQUIVOS);
   assert.ok(Object.hasOwn(tudo, 'fontes.css'));
   for (const c of [...ARQUIVOS, 'fontes.css']) assert.equal(fs.readFileSync(path.join(RAIZ, 'dist', c), 'utf8'), tudo[c], `${c} em dia`);
 });

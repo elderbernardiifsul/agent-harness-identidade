@@ -41,6 +41,16 @@ export const primitivos = {
   "cor.azul.700": "#144975",
   "cor.azul.800": "#0f3555",
   "cor.azul.900": "#092135",
+  "cor.baio.50": "#f8f5f0",
+  "cor.baio.100": "#f2ebe1",
+  "cor.baio.200": "#e3d4c0",
+  "cor.baio.300": "#d3bb9b",
+  "cor.baio.400": "#bf9d6f",
+  "cor.baio.500": "#ad8146",
+  "cor.baio.600": "#8e6a39",
+  "cor.baio.700": "#72552e",
+  "cor.baio.800": "#533e22",
+  "cor.baio.900": "#342715",
   "cor.cinza.50": "#f7f8f7",
   "cor.cinza.100": "#eef0ef",
   "cor.cinza.200": "#dde1df",
@@ -136,7 +146,15 @@ export const temas = {
     "agente.borda": "#86b1d5",
     "simbolo.cor": "#1f682b",
     "simbolo.agente": "#1f6fb2",
-    "simbolo.trava": "#cd191e"
+    "simbolo.trava": "#cd191e",
+    "mascote.pelo": "#ad8146",
+    "mascote.sombra": "#533e22",
+    "mascote.focinho": "#f8f5f0",
+    "mascote.tinta": "#1a1d1b",
+    "mascote.nariz.repouso": "#1f682b",
+    "mascote.nariz.agente": "#1f6fb2",
+    "mascote.maquina": "#3f4542",
+    "mascote.selo": "#f8f5f0"
   },
   "escuro": {
     "fundo.base": "#111312",
@@ -176,7 +194,15 @@ export const temas = {
     "agente.borda": "#144975",
     "simbolo.cor": "#5db36b",
     "simbolo.agente": "#86b1d5",
-    "simbolo.trava": "#e48386"
+    "simbolo.trava": "#e48386",
+    "mascote.pelo": "#bf9d6f",
+    "mascote.sombra": "#72552e",
+    "mascote.focinho": "#f8f5f0",
+    "mascote.tinta": "#111312",
+    "mascote.nariz.repouso": "#1f682b",
+    "mascote.nariz.agente": "#1f6fb2",
+    "mascote.maquina": "#c3c9c6",
+    "mascote.selo": "#111312"
   }
 };
 export default { nome, primitivos, temas };

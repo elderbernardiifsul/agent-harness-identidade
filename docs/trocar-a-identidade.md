@@ -49,6 +49,7 @@ Em `tokens/primitivos/cor.json`:
 - `acao.destrutiva.*`: apagar e cancelar de vez, que pode repetir na tela; `acao.destaque.*` aparece no máximo uma vez por tela.
 - `agente.*`: o que um agente sugeriu ou escreveu; fica na família da informação, não do aviso.
 - `simbolo.cor`, `.agente`, `.trava`: as cores do símbolo da marca, julgadas como objeto gráfico (3:1).
+- `mascote.*`: as cores da mascote Baia, que é do exemplo (passo 8).
 
 Regras que o teste confere:
 

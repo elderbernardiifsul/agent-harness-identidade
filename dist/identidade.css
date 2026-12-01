@@ -42,6 +42,16 @@
   --cor-azul-700: #144975;
   --cor-azul-800: #0f3555;
   --cor-azul-900: #092135;
+  --cor-baio-50: #f8f5f0;
+  --cor-baio-100: #f2ebe1;
+  --cor-baio-200: #e3d4c0;
+  --cor-baio-300: #d3bb9b;
+  --cor-baio-400: #bf9d6f;
+  --cor-baio-500: #ad8146;
+  --cor-baio-600: #8e6a39;
+  --cor-baio-700: #72552e;
+  --cor-baio-800: #533e22;
+  --cor-baio-900: #342715;
   --cor-cinza-50: #f7f8f7;
   --cor-cinza-100: #eef0ef;
   --cor-cinza-200: #dde1df;
@@ -136,6 +146,14 @@
   --simbolo-cor: var(--cor-verde-700);
   --simbolo-agente: var(--cor-azul-500);
   --simbolo-trava: var(--cor-vermelho-500);
+  --mascote-pelo: var(--cor-baio-500);
+  --mascote-sombra: var(--cor-baio-800);
+  --mascote-focinho: var(--cor-baio-50);
+  --mascote-tinta: var(--cor-cinza-900);
+  --mascote-nariz-repouso: var(--cor-verde-700);
+  --mascote-nariz-agente: var(--cor-azul-500);
+  --mascote-maquina: var(--cor-cinza-700);
+  --mascote-selo: var(--cor-baio-50);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -179,6 +197,14 @@
     --simbolo-cor: var(--cor-verde-400);
     --simbolo-agente: var(--cor-azul-300);
     --simbolo-trava: var(--cor-vermelho-300);
+    --mascote-pelo: var(--cor-baio-400);
+    --mascote-sombra: var(--cor-baio-700);
+    --mascote-focinho: var(--cor-baio-50);
+    --mascote-tinta: var(--cor-cinza-950);
+    --mascote-nariz-repouso: var(--cor-verde-700);
+    --mascote-nariz-agente: var(--cor-azul-500);
+    --mascote-maquina: var(--cor-cinza-300);
+    --mascote-selo: var(--cor-cinza-950);
   }
 }
 
@@ -222,6 +248,14 @@
   --simbolo-cor: var(--cor-verde-400);
   --simbolo-agente: var(--cor-azul-300);
   --simbolo-trava: var(--cor-vermelho-300);
+  --mascote-pelo: var(--cor-baio-400);
+  --mascote-sombra: var(--cor-baio-700);
+  --mascote-focinho: var(--cor-baio-50);
+  --mascote-tinta: var(--cor-cinza-950);
+  --mascote-nariz-repouso: var(--cor-verde-700);
+  --mascote-nariz-agente: var(--cor-azul-500);
+  --mascote-maquina: var(--cor-cinza-300);
+  --mascote-selo: var(--cor-cinza-950);
 }
 
 :root[data-tema="claro"] {

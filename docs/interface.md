@@ -32,6 +32,7 @@ Use o token semântico, nunca o primitivo (`cor.verde.700`) nem um hex. O primit
 | `simbolo.cor` | o símbolo da marca, nos cantos e na peça "pessoa" |
 | `simbolo.agente` | o losango do símbolo em estado de agente |
 | `simbolo.trava` | a moldura do símbolo quando uma trava recusou |
+| `mascote.pelo`, `mascote.sombra`, `mascote.focinho`, `mascote.tinta`, `mascote.nariz.repouso`, `mascote.nariz.agente`, `mascote.maquina`, `mascote.selo` | a mascote Baia, e só ela (`docs/marca.md`, "A mascote"): nunca pintam texto, botão nem fundo de tela |
 
 Cada token existe nos dois temas, com o mesmo nome; o contraste dos pares de texto é conferido em `tokens/pares-de-contraste.json`.
 

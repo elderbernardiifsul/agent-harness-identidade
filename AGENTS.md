@@ -19,6 +19,7 @@ Repositório de identidade visual: tokens de design e marca → geradores → `d
 - `geradores/lib/saidas.mjs`: o registro do que vai para `dist/` (cada peça é uma linha de `GERADORES`). `geradores/binarios.json`: os arquivos de `dist/` feitos por ferramenta de sistema (PNG, ICO, WOFF2, licenças), que o teste confere sem comparar bytes.
 - `geradores/lib/tokens.mjs`: esquema DTCG, alias, ciclos e as escalas (`conferirEscalas`). `carregar.mjs`: leitura do disco. `gerar.mjs`: CSS, JSON, módulo e `.d.mts`. `amostra.mjs`: a página. `cor.mjs`: contraste e mistura. `formato.mjs`: valor em texto CSS.
 - `geradores/marca.mjs`: símbolo, logotipo, sigla e ícones em `dist/marca/`, a partir de `marca/fonte/` e `marca/marca.json` (`docs/marca.md`).
+- `geradores/mascote.mjs`: a mascote Baia em `dist/marca/mascote-*.svg`, a partir de `marca/fonte/mascote/`, com cada `data-token` trocado pelo valor do token no tema (`docs/marca.md`, "A mascote").
 - `geradores/fontes.mjs`: a lista das fontes (um lugar só) e o `dist/fontes.css`.
 - `geradores/clientes.mjs`: o cliente na aplicação, em `dist/clientes/<slug>/` (contrato em `clientes/LEIA-ME.md`, exemplo em `exemplos/clientes/loja/`).
 - `geradores/livro.mjs`: `npm run livro`, o livro autocontido em `livro/dist/livro.html` (fora do git), a partir de `livro/capitulos/`.

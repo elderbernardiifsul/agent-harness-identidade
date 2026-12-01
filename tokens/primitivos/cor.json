@@ -458,6 +458,120 @@
         }
       }
     },
+    "baio": {
+      "50": {
+        "$value": "#f8f5f0",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.92
+            }
+          }
+        }
+      },
+      "100": {
+        "$value": "#f2ebe1",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.84
+            }
+          }
+        }
+      },
+      "200": {
+        "$value": "#e3d4c0",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.66
+            }
+          }
+        }
+      },
+      "300": {
+        "$value": "#d3bb9b",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.46
+            }
+          }
+        }
+      },
+      "400": {
+        "$value": "#bf9d6f",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "branco",
+              "proporcao": 0.22
+            }
+          }
+        }
+      },
+      "500": {
+        "$value": "#ad8146",
+        "$description": "Escolha do modelo: o pelo da mascote Baia, o baio dos gaúchos (decisão 35). O manual não define marrom; esta família só pinta a mascote, pelos tokens mascote.*."
+      },
+      "600": {
+        "$value": "#8e6a39",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "preto",
+              "proporcao": 0.18
+            }
+          }
+        }
+      },
+      "700": {
+        "$value": "#72552e",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "preto",
+              "proporcao": 0.34
+            }
+          }
+        }
+      },
+      "800": {
+        "$value": "#533e22",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "preto",
+              "proporcao": 0.52
+            }
+          }
+        }
+      },
+      "900": {
+        "$value": "#342715",
+        "$extensions": {
+          "io.github.elderbernardiifsul": {
+            "mistura": {
+              "base": "{cor.baio.500}",
+              "com": "preto",
+              "proporcao": 0.7
+            }
+          }
+        }
+      }
+    },
     "cinza": {
       "50": {
         "$value": "#f7f8f7"

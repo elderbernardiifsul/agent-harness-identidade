@@ -22,6 +22,7 @@ Consulta feita em 12/11/2026. Do IFSul, a identidade de exemplo usa só **valore
 | `cor.branco` | `#ffffff` | Do manual (versões negativas da marca), sem especificação própria |
 | `cor.verde.*`, `cor.vermelho.*` fora do 500 | derivados | Escolha do modelo: mistura do oficial com branco ou preto |
 | `cor.amarelo.*`, `cor.azul.*`, `cor.cinza.*` | | Escolha do modelo: o manual não define cores de aviso, informação, foco nem cinzas |
+| `cor.baio.*` | âncora `#ad8146` | Escolha do modelo: o pelo da mascote; o manual não define marrom (decisão 35) |
 | `fonte.familia.base` | Open Sans e a pilha do sistema | Open Sans: oficial (IFSul p. 26). Pilha de reserva: escolha do modelo |
 | `fonte.peso.regular`, `fonte.peso.bold` | 400, 700 | Oficial: regular e bold, os pesos da marca (IFSul p. 26) |
 | `fonte.peso.semibold` | 600 | Escolha do modelo, dentro da família que o manual libera para textos complementares (IFSul p. 26) |

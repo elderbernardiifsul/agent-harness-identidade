@@ -147,6 +147,61 @@
     {
       "texto": "texto.link",
       "fundo": "agente.fundo"
+    },
+    {
+      "texto": "mascote.pelo",
+      "fundo": "fundo.base",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.pelo",
+      "fundo": "fundo.elevado",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.pelo",
+      "fundo": "fundo.sutil",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.nariz.repouso",
+      "fundo": "mascote.focinho",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.nariz.agente",
+      "fundo": "mascote.focinho",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.tinta",
+      "fundo": "mascote.focinho",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.tinta",
+      "fundo": "mascote.pelo",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.maquina",
+      "fundo": "fundo.base",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.maquina",
+      "fundo": "fundo.elevado",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.maquina",
+      "fundo": "fundo.sutil",
+      "minimo": 3
+    },
+    {
+      "texto": "mascote.selo",
+      "fundo": "mascote.maquina",
+      "minimo": 3
     }
   ]
 }

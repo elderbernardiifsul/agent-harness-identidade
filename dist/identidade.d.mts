@@ -40,6 +40,16 @@ export type NomePrimitivo =
   | 'cor.azul.700'
   | 'cor.azul.800'
   | 'cor.azul.900'
+  | 'cor.baio.50'
+  | 'cor.baio.100'
+  | 'cor.baio.200'
+  | 'cor.baio.300'
+  | 'cor.baio.400'
+  | 'cor.baio.500'
+  | 'cor.baio.600'
+  | 'cor.baio.700'
+  | 'cor.baio.800'
+  | 'cor.baio.900'
   | 'cor.cinza.50'
   | 'cor.cinza.100'
   | 'cor.cinza.200'
@@ -133,7 +143,15 @@ export type NomeSemantico =
   | 'agente.borda'
   | 'simbolo.cor'
   | 'simbolo.agente'
-  | 'simbolo.trava';
+  | 'simbolo.trava'
+  | 'mascote.pelo'
+  | 'mascote.sombra'
+  | 'mascote.focinho'
+  | 'mascote.tinta'
+  | 'mascote.nariz.repouso'
+  | 'mascote.nariz.agente'
+  | 'mascote.maquina'
+  | 'mascote.selo';
 export type Tema = 'claro' | 'escuro';
 export declare const nome: string;
 export declare const primitivos: Readonly<Record<NomePrimitivo, string | number>>;

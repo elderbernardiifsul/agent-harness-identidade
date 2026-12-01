@@ -162,5 +162,44 @@
       "$value": "{cor.vermelho.300}",
       "$description": "A moldura fechada do estado em que uma trava recusou."
     }
+  },
+  "mascote": {
+    "$type": "color",
+    "$description": "Cores da mascote Baia (marca/fonte/mascote/, docs/marca.md, \"A mascote\"). Personagem, não sinal da marca: os cantos e a moldura dela usam simbolo.cor e simbolo.trava.",
+    "pelo": {
+      "$value": "{cor.baio.400}",
+      "$description": "O pelo: crânio, orelhas, corpo, patas e cauda. Objeto gráfico: 3:1 contra os fundos."
+    },
+    "sombra": {
+      "$value": "{cor.baio.700}",
+      "$description": "O interior das orelhas e as manchas na base dos bigodes. Decorativo: a forma não depende dele."
+    },
+    "focinho": {
+      "$value": "{cor.baio.50}",
+      "$description": "O focinho claro, o brilho dos olhos, a esclera da atenta e o peito."
+    },
+    "tinta": {
+      "$value": "{cor.cinza.950}",
+      "$description": "Olhos, boca, nariz da firme (trava recusou) e ponta da cauda."
+    },
+    "nariz": {
+      "$description": "O nariz em losango, na cor do estado; mede-se contra o focinho, que é o mesmo nos dois temas. Na firme (trava recusou), o nariz é mascote.tinta.",
+      "repouso": {
+        "$value": "{cor.verde.700}",
+        "$description": "A neutra: em repouso."
+      },
+      "agente": {
+        "$value": "{cor.azul.500}",
+        "$description": "A atenta: agente trabalhando."
+      }
+    },
+    "maquina": {
+      "$value": "{cor.cinza.300}",
+      "$description": "O notebook da cena da bancada."
+    },
+    "selo": {
+      "$value": "{cor.cinza.950}",
+      "$description": "O Gabarito na tampa do notebook."
+    }
   }
 }

@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { tipos, tokens } from './gerar.mjs';
 import { clientes } from '../clientes.mjs';
 import { marca } from '../marca.mjs';
+import { mascote } from '../mascote.mjs';
 import { fontes } from '../fontes.mjs';
 
 /** Os geradores, em ordem. Peça nova: uma linha aqui, com uma função (id, { raiz }) → { caminho: conteúdo }. */
@@ -23,6 +24,7 @@ export const GERADORES = [
   // .d.mts: o TypeScript lê os tipos de um .mjs só num .d.mts com o mesmo nome.
   { nome: 'tipos', gerar: id => ({ 'identidade.d.mts': tipos(id) }) },
   { nome: 'marca', gerar: marca },
+  { nome: 'mascote', gerar: mascote },
   { nome: 'fontes', gerar: fontes },
   { nome: 'clientes', gerar: (id, contexto) => clientes(id, contexto) },
 ];
